@@ -10,10 +10,11 @@ Script.Init = function(Systems)
     Script.__Systems = Systems
     Systems.Light = Script
 
-    -- Используется Realistic тип света!
-
-    local S = Script.__Service
+    local S = game:GetService("Lighting")
+    Script.__Service = S
     Script.__Bloom = S:WaitForChild("Bloom")
+
+-- Используется Realistic тип света!
 
     S.ClockTime = 0
     S.OutdoorAmbient = Color3.new(0, 0, 0)
@@ -24,7 +25,7 @@ Script.Init = function(Systems)
 end
 
 -- Сервис света
-Script.__Service = game:GetService("Lighting")
+Script.__Service = nil
 
 -- Сервис Bloom
 Script.__Bloom = nil

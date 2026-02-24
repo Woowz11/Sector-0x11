@@ -4,26 +4,28 @@
     "$className": "DataModel",
 
     "ServerScriptService": {
-        "$path": "Assets/Server"
-    },
+      "$path": "Assets/Server",
 
-    "StarterPlayer": {
-      "StarterCharacterScripts": {
-        "Character": {
-          "$path": "Assets/Prefabs/Character.rbxm"
-        }
-      },
-
-      "StarterPlayerScripts": {
-          "$path": "Assets/Client"
+      "Shared": {
+        "$path": "Assets/Shared"
       }
     },
 
-    "Workspace": {
-      "$properties": {
-        
-      },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "$path": "Assets/Client",
 
+        "Shared": {
+          "$path": "Assets/Shared"
+        }
+      }
+    },
+
+    "ReplicatedStorage": {
+      "$path": "Assets/Prefabs/Shared"
+    },
+    
+    "Workspace": {
       "Map": {
         "$className": "Folder",
 
