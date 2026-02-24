@@ -3,23 +3,13 @@
   "tree": {
     "$className": "DataModel",
 
-    "ReplicatedStorage": {
-      "Shared": {
-        "$path": "src/shared"
-      }
-    },
-
     "ServerScriptService": {
-      "Server": {
-        "$path": "src/server"
-      }
+        "$path": "Assets/Server"
     },
 
     "StarterPlayer": {
       "StarterPlayerScripts": {
-        "Client": {
-          "$path": "src/client"
-        }
+          "$path": "Assets/Client"
       }
     },
 
@@ -28,21 +18,25 @@
         "$path": "src/Scene.rbxm"
       },
       "$properties": {
-        "FilteringEnabled": true
+        
       },
       "Baseplate": {
         "$className": "Part",
         "$properties": {
+
         }
       }
     },
+    
     "Lighting": {
       "$properties": {
+
       }
     },
+
     "SoundService": {
       "$properties": {
-        "RespectFilteringEnabled": true
+        
       }
     }
   }
