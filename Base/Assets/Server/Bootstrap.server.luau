@@ -9,6 +9,4 @@ function Init(System)
     print("SERVER system [\"" .. System .. "\"] loaded!")
 end
 
-Init("Light")
-
 print("SERVER systems loaded!")

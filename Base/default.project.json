@@ -8,6 +8,12 @@
     },
 
     "StarterPlayer": {
+      "StarterCharacterScripts": {
+        "Character": {
+          "$path": "Assets/Prefabs/Character.rbxm"
+        }
+      },
+
       "StarterPlayerScripts": {
           "$path": "Assets/Client"
       }

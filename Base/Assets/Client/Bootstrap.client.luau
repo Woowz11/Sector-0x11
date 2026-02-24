@@ -2,10 +2,12 @@
 
 print("Start loading CLIENT systems!")
 
-local Systems = script.Parent:WaitForChild("Systems")
+local SystemsFolder = script.Parent:WaitForChild("Systems")
+
+local Systems = {}
 
 function Init(System)
-    require(Systems:WaitForChild("C_" .. System)).Init()
+    require(SystemsFolder:WaitForChild("C_" .. System)).Init(Systems)
     print("CLIENT system [\"" .. System .. "\"] loaded!")
 end
 
