@@ -14,29 +14,16 @@
     },
 
     "Workspace": {
-      "Scene": {
-        "$path": "src/Scene.rbxm"
-      },
       "$properties": {
         
       },
-      "Baseplate": {
-        "$className": "Part",
-        "$properties": {
 
+      "Map": {
+        "$className": "Folder",
+
+        "Sector1": {
+          "$path": "Assets/Prefabs/Map/Sector1.rbxm"
         }
-      }
-    },
-    
-    "Lighting": {
-      "$properties": {
-
-      }
-    },
-
-    "SoundService": {
-      "$properties": {
-        
       }
     }
   }
