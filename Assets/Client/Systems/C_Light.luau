@@ -16,7 +16,7 @@ Script.Init = function(Systems__)
     Script.__Service = S
     Script.__Bloom = S:WaitForChild("Bloom")
 
--- Используется Realistic тип света!
+    -- Используется Realistic тип света!
 
     S.ClockTime = 14
     S.Brightness = 10

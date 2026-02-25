@@ -10,7 +10,7 @@ local Systems = nil
 
 -- Загрузка системы
 Script.Init = function(Systems__)
-    Logger = _G.Utills.Logger
+    Logger = _G.Logger
 
     Script.__Systems = Systems__
     Systems = Systems__
@@ -23,7 +23,7 @@ Script.Init = function(Systems__)
     S.CharacterAutoLoads = false
 
     Systems.Storage.RemoteConnect_CtS(Systems.Data.Remote_CtS_ClientLoaded, function(Player, Packet)
-
+        
     end)
 
     -- Замена игроков своими игроками
@@ -37,17 +37,25 @@ Script.__Service = nil
 
 -- Создание игрока
 Script.CreateCharacter = function(Player)
-    local CharacterSource = Script.__Systems.Storage.Get("Character")
+    _G.Try(function()
+        local CharacterSource = Script.__Systems.Storage.Get("Character")
 
-    local Character = CharacterSource:Clone()
+        local Character = CharacterSource:Clone()
 
-    Character.Parent = workspace
+        Character.Parent = workspace
 
-    Player.Character = Character
-    
-    Logger.Info("На сервере персонаж [\"" .. Player.Name .. "\"] загрузился!")
+        Player.Character = Character
+        
+        local testA = Instance.new("Part", Player.Character.PrimaryPart)
+        local testB = Instance.new("Part", Player.Character.PrimaryPart)
+        _G.Utills.Weld(testA, testB)
 
-    Systems.Storage.RemoteFire_StC(Systems.Data.Remote_StC_CharacterCreated, Player, {Character})
+        Logger.Info("На сервере персонаж [\"" .. Player.Name .. "\"] загрузился!")
+
+        Systems.Storage.RemoteFire_StC(Systems.Data.Remote_StC_CharacterCreated, Player, {Character})
+    end):Catch(function(e)
+        Logger.Error("Произошла ошибка при создании персонажа [\"" .. Player.Name .. "\"]!", e)
+    end)
 end
 
 return Script

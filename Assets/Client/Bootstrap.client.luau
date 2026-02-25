@@ -6,9 +6,9 @@ local SystemsFolder = script.Parent:WaitForChild("Systems")
 -- Загрузка утилит
 _G.Utills = require(SharedFolder:WaitForChild("Utills"))
 _G.Utills.Init(false)
-local Logger = _G.Utills.Logger
+local Logger = _G.Logger
 
-_G.Utills.Try(function()
+_G.Try(function()
     Logger.Info("Начало загрузки КЛИЕТСКИХ систем!")
 
     local Systems = {}

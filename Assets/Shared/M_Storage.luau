@@ -10,7 +10,7 @@ local Systems = nil
 
 -- Загрузка системы
 Script.Init = function(Systems__)
-    Logger = _G.Utills.Logger
+    Logger = _G.Logger
     
     Script.__Systems = Systems__
     Systems = Systems__
@@ -26,11 +26,9 @@ Script.Init = function(Systems__)
         Script.__RemoteFolder = S:WaitForChild("Remotes")
     end
 
-    -- Клиент загрузился
-    Script.RemoteCreate(Systems.Data.Remote_CtS_ClientLoaded, "CtS_ClientLoaded")
-
-    -- Тело игрока создано
-    Script.RemoteCreate(Systems.Data.Remote_StC_CharacterCreated, "StC_CharacterCreated")
+    -- Создание Remotes
+    for Key, Value in pairs(Systems.Data.Remotes) do Script.RemoteCreate(Value, Key) end
+    Logger.Info("Создано [" .. _G.Utills.Count(Systems.Data.Remotes) .. "] Remotes!")
 end
 
 -- Сервис хранилища
@@ -65,47 +63,37 @@ Script.RemoteGet = function(ID)
     if Remote then
         return Remote
     else
-        error("Не найден Remote [" .. (ID or "NIL") .. "]!")
+        Logger.Error("Не найден Remote [" .. (ID or "NIL") .. "]!")
     end
-end
-
--- Ошибка, можно вызывать только с сервера!
-Script.AssertServer = function(FuncName)
-    assert(_G.Utills.InServer, "[" .. FuncName .. "] можно вызывать только с сервера!")
-end
-
--- Ошибка, можно вызывать только с клиента!
-Script.AssertClient = function(FuncName)
-    assert(_G.Utills.InClient, "[" .. FuncName .. "] можно вызывать только с клиента!")
 end
 
 -- Присоеденить ивент к серверу (Игрок, Пакет)
 Script.RemoteConnect_CtS = function(ID, Func)
-    Script.AssertServer("RemoteConnect_CtS")
+    _G.Utills.AssertServer("RemoteConnect_CtS")
     Script.RemoteGet(ID).OnServerEvent:Connect(Func)
 end
 
 -- Присоеденить ивент к клиенту (Пакет)
 Script.RemoteConnect_StC = function(ID, Func)
-    Script.AssertClient("RemoteConnect_StC")
+    _G.Utills.AssertClient("RemoteConnect_StC")
     Script.RemoteGet(ID).OnClientEvent:Connect(Func)
 end
 
 -- Отправляет пакет на сервер
 Script.RemoteFire_CtS = function(ID, Packet)
-    Script.AssertClient("RemoveFire_CtS")
+    _G.Utills.AssertClient("RemoveFire_CtS")
     Script.RemoteGet(ID):FireServer(Packet)
 end
 
 -- Отправляет пакет клиенту
 Script.RemoteFire_StC = function(ID, Player, Packet)
-    Script.AssertServer("RemoveFire_StC")
+    _G.Utills.AssertServer("RemoveFire_StC")
     Script.RemoteGet(ID):FireClient(Player, Packet)
 end
 
 -- Отправляет пакет всем клиентам
 Script.RemoteFire_StA = function(ID, Packet)
-    Script.AssertServer("RemoveFire_StA")
+    _G.Utills.AssertServer("RemoveFire_StA")
     Script.RemoteGet(ID):FireAllClients(Packet)
 end
 

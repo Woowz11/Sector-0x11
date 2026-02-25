@@ -10,7 +10,7 @@ local Systems = nil
 
 -- Загрузка системы
 Script.Init = function(Systems__)
-    Logger = _G.Utills.Logger
+    Logger = _G.Logger
     
     Script.__Systems = Systems__
     Systems = Systems__
@@ -36,11 +36,9 @@ Script.Player = nil
 
 -- Создание игрока
 Script.CreateCharacter = function(Character)
-    task.wait(0.15)
-
-    if not Character.Parent then Character:GetPropertyChangedSignal("Parent"):Wait() end
-
+    workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
     workspace.CurrentCamera.CameraSubject = Character.PrimaryPart
+    workspace.CurrentCamera.CFrame = Character.PrimaryPart.CFrame
 
     Logger.Info("На клиенте персонаж загрузился!")
 end
