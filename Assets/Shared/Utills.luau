@@ -54,7 +54,7 @@ Script.Try = function(Func)
     local Try = {}
 
     function Try:Catch(Catcher)
-        local s, e = pcall(Func)
+        local s, e = xpcall(Func, function(Message) return debug.traceback(Message) end)
         if not s then return Catcher(e) end
         return e
     end
@@ -84,13 +84,13 @@ Script.Logger.Warn = function(Message)
 end
 
 -- Ошибка (остановит поток)
-Script.Logger.Error = function(Message)
-    error(Message)
+Script.Logger.Error = function(Message, e)
+    error(Message .. "\n" .. e)
 end
 
 -- Фатальная ошибка (остановит поток)
-Script.Logger.Fatal = function(Message)
-    error(Message)
+Script.Logger.Fatal = function(Message, e)
+    error(Message .. "\n" .. e)
 end
 
 -- Отладочное сообщение
