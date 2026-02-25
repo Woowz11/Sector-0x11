@@ -11,6 +11,10 @@
       }
     },
 
+    "ReplicatedStorage": {
+      "$path": "Assets/Prefabs/Shared",
+    },
+
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "$path": "Assets/Client",
@@ -21,8 +25,10 @@
       }
     },
 
-    "ReplicatedStorage": {
-      "$path": "Assets/Prefabs/Shared"
+    "StarterGui": {
+      "UI": {
+        "$path": "Assets/Prefabs/UI.rbxm"
+      }
     },
     
     "Workspace": {

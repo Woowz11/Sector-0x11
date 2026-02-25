@@ -4,10 +4,12 @@ local Script = {}
 
 -- Остальные системы
 Script.__Systems = nil
+local Systems = nil
 
 -- Загрузка системы
-Script.Init = function(Systems)
-    Script.__Systems = Systems
+Script.Init = function(Systems__)
+    Script.__Systems = Systems__
+    Systems = Systems__
     Systems.Light = Script
 
     local S = game:GetService("Lighting")
@@ -16,7 +18,8 @@ Script.Init = function(Systems)
 
 -- Используется Realistic тип света!
 
-    S.ClockTime = 0
+    S.ClockTime = 14
+    S.Brightness = 10
     S.OutdoorAmbient = Color3.new(0, 0, 0)
     S.EnvironmentSpecularScale = 1
     S.EnvironmentDiffuseScale = 0

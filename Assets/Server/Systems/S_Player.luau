@@ -1,27 +1,34 @@
+local Logger = nil
+
 -- Работа с игроками
 
 local Script = {}
 
 -- Остальные системы
 Script.__Systems = nil
+local Systems = nil
 
 -- Загрузка системы
-Script.Init = function(Systems)
-    Script.__Systems = Systems
+Script.Init = function(Systems__)
+    Logger = _G.Utills.Logger
+
+    Script.__Systems = Systems__
+    Systems = Systems__
     Systems.Player = Script
     
     local S = game:GetService("Players")
     Script.__Service = S
 
-    Script.__Systems.Storage.RemoteConnect_CtS("CtS_ClientLoaded", function(Player, Packet)
+    -- Отключение автоспавна
+    S.CharacterAutoLoads = false
+
+    Systems.Storage.RemoteConnect_CtS(Systems.Data.Remote_CtS_ClientLoaded, function(Player, Packet)
+
     end)
 
     -- Замена игроков своими игроками
     S.PlayerAdded:Connect(function(Player)
-        Player.CharacterAdded:Connect(function(Character)
-            Character:Destroy()
-            Script.CreateCharacter(Player)
-        end)
+        Script.CreateCharacter(Player)
     end)
 end
 
@@ -30,7 +37,7 @@ Script.__Service = nil
 
 -- Создание игрока
 Script.CreateCharacter = function(Player)
-    local CharacterSource = Script.__Systems.Storage.Get("test")
+    local CharacterSource = Script.__Systems.Storage.Get("Character")
 
     local Character = CharacterSource:Clone()
 
@@ -38,7 +45,9 @@ Script.CreateCharacter = function(Player)
 
     Player.Character = Character
     
-    Script.__Systems.Storage.RemoteFire_StC("StC_CharacterCreated", Player, {Character})
+    Logger.Info("На сервере персонаж [\"" .. Player.Name .. "\"] загрузился!")
+
+    Systems.Storage.RemoteFire_StC(Systems.Data.Remote_StC_CharacterCreated, Player, {Character})
 end
 
 return Script
