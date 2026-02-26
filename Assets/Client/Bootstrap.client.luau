@@ -2,6 +2,7 @@
 require("./Shared/M_Base")(false)
 
 _G.Base.LoadScript("Client"   )
+_G.Base.LoadScript("Input"    )
 _G.Base.LoadScript("UI"       )
 _G.Base.LoadScript("Light"    )
 _G.Base.LoadScript("Character")

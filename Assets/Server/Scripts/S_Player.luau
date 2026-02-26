@@ -2,14 +2,10 @@
 
 _G.Player = {}
 
--- Устанавливает ивенты
-_G.Player.SetEvents = function()
+-- Устанавливает значения
+_G.Player.SetParams = function()
     -- Отключение автозагрузку персонажей
     _G.Service.Players.CharacterAutoLoads = false
-
-    _G.Service.Players.PlayerAdded:Connect(function(Player)
-        _G.Player.CreateCharacter(Player)
-    end)
 end
 
 -- Создаёт персонажа
