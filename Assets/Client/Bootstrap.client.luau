@@ -6,19 +6,15 @@ local SystemsFolder = script.Parent:WaitForChild("Systems")
 -- Загрузка утилит
 _G.Utills = require(SharedFolder:WaitForChild("Utills"))
 _G.Utills.Init(false)
-local Logger = _G.Logger
 
 _G.Try(function()
-    Logger.Info("Начало загрузки КЛИЕТСКИХ систем!")
-
-    local Systems = {}
-    _G.Systems = Systems
+    _G.Logger.Info("Начало загрузки КЛИЕТСКИХ систем!")
 
     local Init = function(System, ThatShared)
         if(ThatShared == nil)then ThatShared = false end
 
-        require((ThatShared and SharedFolder or SystemsFolder):WaitForChild((ThatShared and "M" or "C") .. "_" .. System)).Init(Systems)
-        Logger.Info("КЛИЕНТСКАЯ система [\"" .. System .. "\"] загрузилась!")
+        require((ThatShared and SharedFolder or SystemsFolder):WaitForChild((ThatShared and "M" or "C") .. "_" .. System)).Init()
+        _G.Logger.Info("КЛИЕНТСКАЯ система [\"" .. System .. "\"] загрузилась!")
     end
 
     Init("Data"   , true)
@@ -26,7 +22,7 @@ _G.Try(function()
     Init("Light"        )
     Init("Player"       )
 
-    Logger.Info("КЛИЕНТСКИЕ системы загрузились!")
+    _G.Logger.Info("КЛИЕНТСКИЕ системы загрузились!")
 end):Catch(function(e)
-    Logger.Fatal("Произошла ошибка при загрузке клиента!", e)
+    _G.Logger.Fatal("Произошла ошибка при загрузке клиента!", e)
 end)

@@ -1,61 +1,51 @@
-local Logger = nil
-
 -- Работа с игроками
 
-local Script = {}
-
--- Остальные системы
-Script.__Systems = nil
-local Systems = nil
+local Player = {}
 
 -- Загрузка системы
-Script.Init = function(Systems__)
-    Logger = _G.Logger
-
-    Script.__Systems = Systems__
-    Systems = Systems__
-    Systems.Player = Script
+Player.Init = function(Systems__)
+    _G.Player = Player
     
     local S = game:GetService("Players")
-    Script.__Service = S
+    Player.__Service = S
 
     -- Отключение автоспавна
     S.CharacterAutoLoads = false
 
-    Systems.Storage.RemoteConnect_CtS(Systems.Data.Remote_CtS_ClientLoaded, function(Player, Packet)
+    _G.Storage.RemoteConnect_CtS(_G.Data.Remote_CtS_ClientLoaded, function(Player, Packet)
         
     end)
 
     -- Замена игроков своими игроками
-    S.PlayerAdded:Connect(function(Player)
-        Script.CreateCharacter(Player)
+    S.PlayerAdded:Connect(function(Player__)
+        Player.CreateCharacter(Player__)
     end)
 end
 
 -- Сервис игроков
-Script.__Service = nil
+Player.__Service = nil
 
 -- Создание игрока
-Script.CreateCharacter = function(Player)
+Player.CreateCharacter = function(Player__)
     _G.Try(function()
-        local CharacterSource = Script.__Systems.Storage.Get("Character")
+        local CharacterSource = _G.Storage.Get("Character")
 
         local Character = CharacterSource:Clone()
 
         Character.Parent = workspace
 
-        Player.Character = Character
+        Player__.Character = Character
         
-        local testA = Instance.new("Part", Player.Character.PrimaryPart)
-        local testB = Instance.new("Part", Player.Character.PrimaryPart)
+        local testA = Instance.new("Part", Player__.Character.PrimaryPart)
+        local testB = Instance.new("Part", Player__.Character.PrimaryPart)
         _G.Utills.Weld(testA, testB)
 
-        Logger.Info("На сервере персонаж [\"" .. Player.Name .. "\"] загрузился!")
+        _G.Logger.Info("На сервере персонаж [\"" .. Player__.Name .. "\"] загрузился!")
 
-        Systems.Storage.RemoteFire_StC(Systems.Data.Remote_StC_CharacterCreated, Player, {Character})
+        _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_CharacterCreated, Player__, {Character})
     end):Catch(function(e)
-        Logger.Error("Произошла ошибка при создании персонажа [\"" .. Player.Name .. "\"]!", e)
+        _G.Logger.Error("Произошла ошибка при создании персонажа [\"" .. Player__.Name .. "\"]!", e)
     end)
 end
 
-return Script
+return Player

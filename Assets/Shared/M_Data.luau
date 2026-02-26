@@ -1,26 +1,20 @@
 -- Работа с информацией
 
-local Script = {}
-
--- Остальные системы
-Script.__Systems = nil
-local Systems = nil
+local Data = {}
 
 -- Загрузка системы
-Script.Init = function(Systems__)
-    Script.__Systems = Systems__
-    Systems = Systems__
-    Systems.Data = Script
+Data.Init = function()
+    _G.Data = Data
 end
 
 -- Клиент загрузился
-Script.Remote_CtS_ClientLoaded     = 0
+Data.Remote_CtS_ClientLoaded     = 0
 -- Тело игрока создано
-Script.Remote_StC_CharacterCreated = 1
+Data.Remote_StC_CharacterCreated = 1
 
-Script.Remotes = {
-    ["CtS_ClientLoaded"    ] = Script.Remote_CtS_ClientLoaded,
-    ["StC_CharacterCreated"] = Script.Remote_StC_CharacterCreated
+Data.Remotes = {
+    ["CtS_ClientLoaded"    ] = Data.Remote_CtS_ClientLoaded,
+    ["StC_CharacterCreated"] = Data.Remote_StC_CharacterCreated
 }
 
-return Script
+return Data

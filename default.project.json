@@ -12,7 +12,7 @@
     },
 
     "ReplicatedStorage": {
-      "$path": "Assets/Prefabs/Shared",
+      "$path": "Assets/Prefabs/Shared"
     },
 
     "StarterPlayer": {

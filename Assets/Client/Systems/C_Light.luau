@@ -1,20 +1,14 @@
 -- Работа со светом
 
-local Script = {}
-
--- Остальные системы
-Script.__Systems = nil
-local Systems = nil
+local Light = {}
 
 -- Загрузка системы
-Script.Init = function(Systems__)
-    Script.__Systems = Systems__
-    Systems = Systems__
-    Systems.Light = Script
+Light.Init = function()
+    _G.Light = Light
 
     local S = game:GetService("Lighting")
-    Script.__Service = S
-    Script.__Bloom = S:WaitForChild("Bloom")
+    Light.__Service = S
+    Light.__Bloom = S:WaitForChild("Bloom")
 
     -- Используется Realistic тип света!
 
@@ -24,13 +18,13 @@ Script.Init = function(Systems__)
     S.EnvironmentSpecularScale = 1
     S.EnvironmentDiffuseScale = 0
 
-    Script.__Bloom.Intensity = 0
+    Light.__Bloom.Intensity = 0
 end
 
 -- Сервис света
-Script.__Service = nil
+Light.__Service = nil
 
--- Сервис Bloom
-Script.__Bloom = nil
+-- Bloom
+Light.__Bloom = nil
 
-return Script
+return Light
