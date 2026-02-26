@@ -18,6 +18,7 @@ _G.Base.__LoadAll = function(ThatServer : boolean)
 
     _G.Logger.Info("[ --------- [ Загрузка скриптов (" .. (ThatServer and "S" or "C") .. ") ] --------- ]")
 
+    _G.Base.__LoadScriptMessage("Base")
     _G.Base.__LoadScriptMessage("Table")
     _G.Base.__LoadScriptMessage("Service")
     _G.Base.__LoadScriptMessage("Constant")
