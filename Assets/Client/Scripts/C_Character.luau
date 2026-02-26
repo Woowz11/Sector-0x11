@@ -2,6 +2,9 @@
 
 _G.Character = {}
 
+-- Персонаж загружен?
+_G.Character.Loaded = false
+
 -- Персонаж
 _G.Character.Character = nil
 
@@ -22,9 +25,14 @@ _G.Character.LegLU = nil
 _G.Character.LegL  = nil
 _G.Character.LegLD = nil
 
+-- Коллайдер
+_G.Character.Collider = nil
+
 -- Применяет персонажа
 _G.Character.ApplyCharacter = function()
     _G.Character.Character = _G.Client.Player.Character
+
+    _G.Character.Collider = _G.Character.Character:WaitForChild("Collider")
 
     _G.Character.Head  = _G.Character.Character:WaitForChild("Head"   )
     _G.Character.BodyU = _G.Character.Character:WaitForChild("Body U" )
@@ -43,6 +51,8 @@ _G.Character.ApplyCharacter = function()
     _G.Character.LegLD = _G.Character.Character:WaitForChild("Leg L D")
 
     _G.Client.CreateCamera()
+
+    _G.Character.Loaded = true
 end
 
 return nil

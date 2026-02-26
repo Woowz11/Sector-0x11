@@ -2,20 +2,11 @@
 
 _G.Logger = {}
 
--- Пробел
-_G.Logger.Space = ' '
-
--- Длина Pad
-_G.Logger.PadLength = 64
-
--- Применяет Pad сообщению
-_G.Logger.PadMessage = function(Message) : string return _G.String.__PadFast(Message, _G.Logger.PadLength, _G.Logger.Space) end
-
 -- Префикс
 _G.Logger.Prefix = (_G.Constant.InServer and "🟧" or "🟦") .. " "
 
 -- Создаёт сообщение
-_G.Logger.MakeMessage = function(Message) : string return _G.Logger.Prefix .. _G.Logger.PadMessage(Message) end
+_G.Logger.MakeMessage = function(Message) : string return _G.Logger.Prefix .. tostring(Message) end
 
 -- Информационное сообщение (показывается в любом случае)
 _G.Logger.InfoAnyway = function(Message)

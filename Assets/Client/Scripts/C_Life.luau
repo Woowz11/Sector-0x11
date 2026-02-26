@@ -8,7 +8,7 @@ _G.Life.Dead  = nil
 
 -- Обновление
 _G.Life.Update = function(DT)
-    _G.Life.Alive = _G.Character.Character ~= nil
+    _G.Life.Alive = _G.Character.Loaded
     _G.Life.Dead  = not _G.Life.Alive
 
     if _G.Life.Dead then return end
@@ -36,8 +36,13 @@ _G.Life.Moving = function()
     )
 
     _G.Life.MovingRotatedDirection = _G.Character.BodyD.CFrame:VectorToWorldSpace(Vector3.new(_G.Life.MovingDirection.X, 0, _G.Life.MovingDirection.Y))
+end
 
-    _G.Logger.Info(_G.Life.MovingRotatedDirection)
+-- Мышь двигается
+_G.Life.MouseMoving = function(Delta : Vector2)
+    local Sensitivity = 0.01
+
+    _G.Character.BodyD.CFrame = _G.CFrame.Rotate(_G.Character.BodyD.CFrame, Vector3.new(0, -Delta.X * Sensitivity, 0))
 end
 
 return nil

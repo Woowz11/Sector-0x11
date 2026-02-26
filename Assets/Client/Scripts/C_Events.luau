@@ -4,9 +4,14 @@ _G.Events = {}
 
 -- Соеденить все ивенты
 _G.Events.Connect = function()
-    -- Вызывается каждый кадр (рендера)
+    -- Вызывается каждый кадр
     _G.Service.Run.Heartbeat:Connect(function(DT)
         _G.Life.Update(DT)
+    end)
+
+    -- Вызывается каждый кадр рендера
+    _G.Service.Run.RenderStepped:Connect(function()
+        _G.Input.__MouseUpdate()
     end)
 
     -- Клавиша нажата
@@ -21,6 +26,11 @@ _G.Events.Connect = function()
         if Input.UserInputType == Enum.UserInputType.Keyboard then
             _G.Input.KeyUp(Input.KeyCode)
         end
+    end)
+
+    -- Клавиша изменена
+    _G.Service.UserInputService.InputChanged:Connect(function(Input)
+        
     end)
 
     -- Персонаж создан
