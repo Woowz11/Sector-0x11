@@ -1,10 +1,15 @@
--- Работа с сервисами
+-- Работа с сервисами Roblox
 
-local Service = {}
+_G.Service = {}
 
--- Загрузка системы
-Service.Init = function()
-    _G.Serivce = Service
-end
+-- Загрузка сервиса
+_G.Service.__Load = function(Service) return game:GetService(Service) end
 
-return Service
+_G.Service.Run               = _G.Service.__Load("RunService"       )
+_G.Service.Test              = _G.Service.__Load("TestService"      )
+_G.Service.Lighting          = _G.Service.__Load("Lighting"         )
+_G.Service.ReplicatedStorage = _G.Service.__Load("ReplicatedStorage")
+
+-- Что-бы нельзя было изменять
+_G.Table.MakeConstantTable(_G.Service)
+return nil

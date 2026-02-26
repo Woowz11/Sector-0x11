@@ -1,0 +1,77 @@
+_G.Base = {}
+
+-- Загрузка всего
+_G.Base.__LoadAll = function(ThatServer : boolean)
+    _G.Base.ThatServer = ThatServer
+    _G.Base.__FolderShared = script.Parent
+    _G.Base.__FolderScripts = script.Parent.Parent:WaitForChild("Scripts")
+
+    _G.Base.LoadScript("Table"   , true)
+    _G.Base.LoadScript("Service" , true)
+    _G.Base.LoadScript("Constant", true)
+    _G.Base.LoadScript("String"  , true)
+    _G.Base.LoadScript("Logger"  , true)
+    _G.Base.__LoggerLoaded = true
+
+    _G.Logger.Info("[ --------- [ Загрузка скриптов (" .. (ThatServer and "S" or "C") .. ") ] --------- ]")
+
+    _G.Base.__LoadScriptMessage("Table")
+    _G.Base.__LoadScriptMessage("Service")
+    _G.Base.__LoadScriptMessage("Constant")
+    _G.Base.__LoadScriptMessage("String")
+    _G.Base.__LoadScriptMessage("Logger" )
+
+    _G.Base.LoadScript("Data"    , true)
+    _G.Base.LoadScript("Storage" , true)
+end
+
+-- Вызывается после загрузки всего
+_G.Base.AllLoaded = function()
+    _G.Logger.Info("[ ----------- [ Скрипты загружены ] ----------- ]")
+
+    _G.Storage.__CreateAllRemotes()
+end
+
+-- Загружает скрипт
+_G.Base.LoadScript = function(Script : string, Shared : boolean?)
+    Shared = Shared or false
+    local Prefix = Shared and "M" or (_G.Base.ThatServer and "S" or "C")
+    require((Shared and _G.Base.__FolderShared or _G.Base.__FolderScripts):WaitForChild(Prefix .. "_" .. Script))
+
+    if _G.Base.__LoggerLoaded then _G.Base.__LoadScriptMessage(Script) end
+end
+
+-- Сообщение об загрузки скрипта
+_G.Base.__LoadScriptMessage = function(Script : string)
+    _G.Logger.Info("[" .. _G.String.__PadFast("\"" .. Script .. "\"", 10, ' ') .. "]")
+end
+
+-- Если (Variant == false or Variant == nil), тогда выдаёт ошибку
+_G.Assert = function(Variant : boolean?, ErrorMessage : string)
+    if Variant == nil or Variant == false then _G.Logger.Error(ErrorMessage) end
+end
+
+-- Ошибка, можно вызывать только с сервера!
+_G.AssertServer = function(FuncName : string)
+    _G.Assert(_G.Base.InServer, "[" .. FuncName .. "] можно вызывать только с сервера!")
+end
+
+-- Ошибка, можно вызывать только с клиента!
+_G.AssertClient = function(FuncName : string)
+    _G.Assert(not _G.Base.InServer, "[" .. FuncName .. "] можно вызывать только с клиента!")
+end
+
+-- Try/Catch, пример: Try(function() error("EXAMPLE ERROR") end):Cach(function(e) print(e) end)
+_G.Try = function(Func)
+    local Try = {}
+
+    function Try:Catch(Catcher)
+        local s, e = xpcall(Func, function(Message) return debug.traceback(Message) end)
+        if not s then return Catcher(e) end
+        return e
+    end
+
+    return Try
+end
+
+return _G.Base.__LoadAll

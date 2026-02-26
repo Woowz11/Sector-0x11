@@ -1,20 +1,15 @@
 -- Работа с информацией
 
-local Data = {}
-
--- Загрузка системы
-Data.Init = function()
-    _G.Data = Data
-end
+_G.Data = {}
 
 -- Клиент загрузился
-Data.Remote_CtS_ClientLoaded     = 0
+_G.Data.Remote_CtS_ClientLoaded     = 0
 -- Тело игрока создано
-Data.Remote_StC_CharacterCreated = 1
+_G.Data.Remote_StC_CharacterCreated = 1
 
-Data.Remotes = {
-    ["CtS_ClientLoaded"    ] = Data.Remote_CtS_ClientLoaded,
-    ["StC_CharacterCreated"] = Data.Remote_StC_CharacterCreated
+_G.Data.Remotes = {
+    ["CtS_ClientLoaded"    ] = _G.Data.Remote_CtS_ClientLoaded,
+    ["StC_CharacterCreated"] = _G.Data.Remote_StC_CharacterCreated
 }
 
-return Data
+return nil
