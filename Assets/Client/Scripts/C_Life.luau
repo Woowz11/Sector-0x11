@@ -43,6 +43,20 @@ _G.Life.MouseMoving = function(Delta : Vector2)
     local Sensitivity = 0.01
 
     _G.Character.BodyD.CFrame = _G.CFrame.Rotate(_G.Character.BodyD.CFrame, Vector3.new(0, -Delta.X * Sensitivity, 0))
+    
+     -- === ПОВОРОТ ГОЛОВЫ ЧЕРЕЗ MOTOR ===
+    local MotorHead = _G.Character.Motor_Head
+
+    -- накапливаем наклон
+    _G.Life.HeadPitch -= Delta.Y * Sensitivity
+
+    -- ограничение угла (пример: -80° до 80°)
+    local Limit = math.rad(80)
+    _G.Life.HeadPitch = math.clamp(_G.Life.HeadPitch, -Limit, Limit)
+
+    -- применяем к мотору
+    MotorHead.Transform = CFrame.Angles(_G.Life.HeadPitch, 0, 0)
 end
+_G.Life.HeadPitch = 0
 
 return nil

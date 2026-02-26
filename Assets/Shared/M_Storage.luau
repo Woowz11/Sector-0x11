@@ -51,36 +51,45 @@ _G.Storage.RemoteGet = function(ID : number)
     if Remote then
         return Remote
     else
-        _G.Logger.Error("Не найден Remote [" .. ID .. "]!")
+        _G.Logger.Error("Не найден Remote [" .. tostring(ID) .. "]!")
     end
 end
 
 -- Присоеденить ивент к серверу (Игрок, Пакет)
 _G.Storage.RemoteConnect_CtS = function(ID : number, Func)
     _G.Base.AssertServer("RemoteConnect_CtS")
-    _G.Storage.RemoteGet(ID).OnServerEvent:Connect(Func)
+    _G.Storage.RemoteGet(ID).OnServerEvent:Connect(function(Player, Packet)
+        if _G.Constant.Debug_ShowPackets then _G.Logger.Debug("Получен   пакет C -> S [" .. ID .. "]") end
+        Func(Player, Packet)
+    end)
 end
 
 -- Присоеденить ивент к клиенту (Пакет)
 _G.Storage.RemoteConnect_StC = function(ID : number, Func)
     _G.Base.AssertClient("RemoteConnect_StC")
-    _G.Storage.RemoteGet(ID).OnClientEvent:Connect(Func)
+    _G.Storage.RemoteGet(ID).OnClientEvent:Connect(function(Packet)
+        if _G.Constant.Debug_ShowPackets then _G.Logger.Debug("Получен   пакет S -> C [" .. ID .. "]") end
+        Func(Packet)
+    end)
 end
 
 -- Отправляет пакет на сервер
 _G.Storage.RemoteFire_CtS = function(ID : number, Packet)
+    if _G.Constant.Debug_ShowPackets then _G.Logger.Debug("Отправлен пакет C -> S [" .. ID .. "]") end
     _G.Base.AssertClient("RemoveFire_CtS")
     _G.Storage.RemoteGet(ID):FireServer(Packet)
 end
 
 -- Отправляет пакет клиенту
 _G.Storage.RemoteFire_StC = function(ID : number, Player, Packet)
+    if _G.Constant.Debug_ShowPackets then _G.Logger.Debug("Отправлен пакет S -> C [" .. ID .. "]") end
     _G.Base.AssertServer("RemoveFire_StC")
     _G.Storage.RemoteGet(ID):FireClient(Player, Packet)
 end
 
 -- Отправляет пакет всем клиентам
 _G.Storage.RemoteFire_StA = function(ID : number, Packet)
+    if _G.Constant.Debug_ShowPackets then _G.Logger.Debug("Отправлен пакет S -> A [" .. ID .. "]") end
     _G.Base.AssertServer("RemoveFire_StA")
     _G.Storage.RemoteGet(ID):FireAllClients(Packet)
 end

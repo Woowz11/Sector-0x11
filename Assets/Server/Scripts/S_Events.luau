@@ -6,16 +6,29 @@ _G.Events = {}
 _G.Events.Connect = function()
     -- Вызывается каждый кадр (физики)
     _G.Service.Run.Heartbeat:Connect(function(DT)
-        
+        _G.Events.__Timer01Sec += DT
+        if _G.Events.__Timer01Sec >= 0.1 then
+            _G.Events.__Timer01Sec -= 0.1
+            _G.Events.Fire_ServerInfo()
+        end
     end)
+    _G.Events.__Timer01Sec = 0
 
     -- Игрок зашёл на сервер
     _G.Service.Players.PlayerAdded:Connect(function(Player)
+        _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_ServerInfo, Player, _G.Server.GenerateInfo())
+
         _G.Player.CreateCharacter(Player)
     end)
 
     -- Персонаж создан?
     _G.Events.Fire_CharacterCreated = function(Player : Player) _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_CharacterCreated, Player) end
+
+    -- Получена информация об клиенте
+    _G.Storage.RemoteConnect_CtS(_G.Data.Remote_CtS_ClientInfo, function(Player, Packet) print(Packet) _G.Server.ClientInfo[Player.UserId] = Packet end)
+
+    -- Отправляет информацию об сервере
+    _G.Events.Fire_ServerInfo = function() _G.Storage.RemoteFire_StA(_G.Data.Remote_StC_ServerInfo, _G.Server.GenerateInfo()) end
 
     _G.Logger.Info("Ивенты загружены!")
 end

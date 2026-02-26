@@ -17,6 +17,9 @@ _G.Constant.InStudio = _G.Service.Run:IsStudio()
 -- Показывать отладку?
 _G.Constant.ShowDebug = _G.Constant.InStudio or _G.Constant.Dev
 
+-- Показывать отправку пакетов?
+_G.Constant.Debug_ShowPackets = _G.Constant.ShowDebug and false
+
 -- На сервере?
 _G.Constant.InServer = _G.Base.ThatServer
 

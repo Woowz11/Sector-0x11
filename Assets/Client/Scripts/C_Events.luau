@@ -7,7 +7,14 @@ _G.Events.Connect = function()
     -- Вызывается каждый кадр
     _G.Service.Run.Heartbeat:Connect(function(DT)
         _G.Life.Update(DT)
+
+        _G.Events.__Timer01Sec += DT
+        if _G.Events.__Timer01Sec >= 0.1 then
+            _G.Events.__Timer01Sec -= 0.1
+            _G.Events.Fire_ClientInfo()
+        end
     end)
+    _G.Events.__Timer01Sec = 0
 
     -- Вызывается каждый кадр рендера
     _G.Service.Run.RenderStepped:Connect(function()
@@ -36,7 +43,14 @@ _G.Events.Connect = function()
     -- Персонаж создан
     _G.Storage.RemoteConnect_StC(_G.Data.Remote_StC_CharacterCreated, function(Packet)
         _G.Character.ApplyCharacter()
+        _G.Events.Fire_ClientInfo()
     end)
+
+    -- Отправляет информацию об игроке
+    _G.Events.Fire_ClientInfo = function() _G.Storage.RemoteFire_CtS(_G.Data.Remote_CtS_ClientInfo, _G.Client.GenerateInfo()) end
+
+    -- Получена информация об сервере
+    _G.Storage.RemoteConnect_StC(_G.Data.Remote_StC_ServerInfo, function(Packet) _G.Client.ServerInfo = Packet end)
 
     _G.Logger.Info("Ивенты загружены!")
 end
