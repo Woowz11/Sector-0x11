@@ -2,7 +2,7 @@
 
 _G.String = {}
 
--- Быстро заполняет символами справа
+-- Быстро заполняет символами справа, определённой длины
 _G.String.__PadFast = function(String : string, TargetLength : number, FillChar : symbol) : string
     FillChar = FillChar or " "
     local PadCount = TargetLength - _G.String.Length(String)

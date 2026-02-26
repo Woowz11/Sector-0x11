@@ -51,17 +51,17 @@ _G.Base.__LoadScriptMessage = function(Script : string)
 end
 
 -- Если (Variant == false or Variant == nil), тогда выдаёт ошибку
-_G.Assert = function(Variant : boolean?, ErrorMessage : string)
+_G.Base.Assert = function(Variant : boolean?, ErrorMessage : string)
     if Variant == nil or Variant == false then _G.Logger.Error(ErrorMessage) end
 end
 
 -- Ошибка, можно вызывать только с сервера!
-_G.AssertServer = function(FuncName : string)
+_G.Base.AssertServer = function(FuncName : string)
     _G.Assert(_G.Base.InServer, "[" .. FuncName .. "] можно вызывать только с сервера!")
 end
 
 -- Ошибка, можно вызывать только с клиента!
-_G.AssertClient = function(FuncName : string)
+_G.Base.AssertClient = function(FuncName : string)
     _G.Assert(not _G.Base.InServer, "[" .. FuncName .. "] можно вызывать только с клиента!")
 end
 
