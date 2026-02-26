@@ -9,7 +9,7 @@ _G.Constant.Dev = true
 _G.Constant.PlaceName = "Sector 0x11"
 
 -- Версия плейса
-_G.Constant.PlaceVersion = "0.0.1"
+_G.Constant.PlaceVersion = "0.0.2"
 
 -- В студии?
 _G.Constant.InStudio = _G.Service.Run:IsStudio()

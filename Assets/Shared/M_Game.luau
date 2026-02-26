@@ -12,4 +12,12 @@ _G.Game.PlayerFromUserID = function(UserID : number) : Player
     end
 end
 
+-- Обновляет визуал игрока
+_G.Game.CharacterVisual = function(Character, Motors)
+    local Neck       = Character:FindFirstChild("Neck")
+    local Motor_Head = Neck:FindFirstChild("Motor Head")
+
+    _G.Joint.MotorInfo_Set(Motor_Head, Motors[1])
+end
+
 return nil

@@ -20,7 +20,7 @@ _G.Client.GenerateInfo = function() : table
         [1 --[[Character]]] = {
             [1 --[[Character]]] = _G.Character.Character,
             [2 --[["Motors"]]] = {
-                [1 --[["Head"]]] = _G.Character.MotorInfo(_G.Character.Motor_Head)
+                [1 --[["Head"]]] = _G.Joint.MotorInfo(_G.Character.Motor_Head)
             }
         }
     }
@@ -34,12 +34,12 @@ end
 
 -- Обновляет камеру
 _G.Client.UpdateCamera = function()
-    _G.Client.Camera.CFrame = _G.Character.Head.CFrame
+    _G.Client.Camera.CFrame = _G.Character.Attachment_Eyes.WorldCFrame
 end
 
 -- Обновляет другого игрока на клиенте
 _G.Client.UpdateOtherPlayer = function(Player, ClientInfo)
-    _G.Character.UpdateOtherCharacter(Player.Character, ClientInfo[1][2])
+    _G.Game.CharacterVisual(Player.Character, ClientInfo[1][2])
 end
 
 return nil

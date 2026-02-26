@@ -10,6 +10,10 @@ _G.Events.Connect = function()
         if _G.Events.__Timer01Sec >= 0.1 then
             _G.Events.__Timer01Sec -= 0.1
             _G.Events.Fire_ServerInfo()
+
+            for UserID, ClientInfo in pairs(_G.Server.ClientInfo) do
+                _G.Game.CharacterVisual(_G.Game.PlayerFromUserID(UserID).Character, ClientInfo[1][2])
+            end
         end
     end)
     _G.Events.__Timer01Sec = 0

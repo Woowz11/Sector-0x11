@@ -28,6 +28,7 @@ _G.Base.__LoadAll = function(ThatServer : boolean)
     _G.Base.LoadScript("Data"    , true)
     _G.Base.LoadScript("Storage" , true)
     _G.Base.LoadScript("CFrame"  , true)
+    _G.Base.LoadScript("Joint"   , true)
     _G.Base.LoadScript("Game"    , true)
 end
 
@@ -51,7 +52,7 @@ end
 
 -- Сообщение об загрузки скрипта
 _G.Base.__LoadScriptMessage = function(Script : string)
-    _G.Logger.Info("[" .. _G.String.__PadFast("\"" .. Script .. "\"", 10, ' ') .. "]")
+    _G.Logger.Info("[" .. _G.String.__PadFast("\"" .. Script .. "\"", 15, ' ') .. "]")
 end
 
 -- Если (Variant == false or Variant == nil), тогда выдаёт ошибку
