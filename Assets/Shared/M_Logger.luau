@@ -12,13 +12,18 @@ _G.Logger.PadLength = 64
 _G.Logger.PadMessage = function(Message) : string return _G.String.__PadFast(Message, _G.Logger.PadLength, _G.Logger.Space) end
 
 -- Информационное сообщение (показывается в любом случае)
-_G.Logger.AnywayInfo = function(Message)
+_G.Logger.InfoAnyway = function(Message)
     _G.Service.Test:Message(_G.Logger.PadMessage(Message))
 end
 
 -- Информационное сообщение
 _G.Logger.Info = function(Message)
     if _G.Constant.ShowDebug then _G.Service.Test:Message(_G.Logger.PadMessage(Message)) end
+end
+
+-- Предупреждение (показывается в любом случае)
+_G.Logger.WarnAnyway = function(Message)
+    warn(_G.Logger.PadMessage(Message))
 end
 
 -- Предупреждение

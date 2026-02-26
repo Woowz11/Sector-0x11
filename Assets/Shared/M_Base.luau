@@ -13,6 +13,9 @@ _G.Base.__LoadAll = function(ThatServer : boolean)
     _G.Base.LoadScript("Logger"  , true)
     _G.Base.__LoggerLoaded = true
 
+    _G.Logger.InfoAnyway("Добро пожаловать в " .. _G.Constant.PlaceName .. ", версия: " .. _G.Constant.PlaceVersion .. (_G.Constant.Dev and " (DEV)" or "") .. (_G.Constant.InStudio and " (STUDIO)" or ""))
+    if not _G.Constant.ShowDebug then _G.Logger.WarnAnyway("Отключен вывод сообщений в консоль!") end
+
     _G.Logger.Info("[ --------- [ Загрузка скриптов (" .. (ThatServer and "S" or "C") .. ") ] --------- ]")
 
     _G.Base.__LoadScriptMessage("Table")
