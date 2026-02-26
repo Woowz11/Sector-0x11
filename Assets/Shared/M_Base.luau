@@ -33,6 +33,7 @@ end
 _G.Base.AllLoaded = function()
     _G.Logger.Info("[ ----------- [ Скрипты загружены ] ----------- ]")
 
+    _G.Storage.CreateWorld()
     _G.Storage.CreateAllRemotes()
     _G.Storage.LoadPrefabs()
 end

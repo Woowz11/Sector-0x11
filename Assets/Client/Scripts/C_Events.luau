@@ -6,7 +6,7 @@ _G.Events = {}
 _G.Events.Connect = function()
     -- Вызывается каждый кадр (рендера)
     _G.Service.Run.Heartbeat:Connect(function(DT)
-        _G.Client.UpdateCamera(DT)
+        _G.Life.Update(DT)
     end)
 
     -- Клавиша нажата

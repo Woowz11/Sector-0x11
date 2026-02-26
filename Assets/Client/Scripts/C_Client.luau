@@ -15,9 +15,7 @@ _G.Client.CreateCamera = function()
 end
 
 -- Обновляет камеру
-_G.Client.UpdateCamera = function(DT)
-    if _G.Character.Character == nil then return end
-
+_G.Client.UpdateCamera = function()
     _G.Client.Camera.CFrame = _G.Character.Head.CFrame
 end
 

@@ -28,7 +28,7 @@ _G.Storage.Get = function(Name : string)
 end
 
 -- Папка с ивентами
-_G.Storage.__RemoteFolder = nil
+_G.Storage.__FolderRemotes = nil
 
 -- Ивенты
 _G.Storage.Remotes = {}
@@ -36,11 +36,11 @@ _G.Storage.Remotes = {}
 -- Создание ивента
 _G.Storage.RemoteCreate = function(ID : number, Name : string)
     if _G.Constant.InServer then
-        local Remote = Instance.new("RemoteEvent", _G.Storage.__RemoteFolder)
+        local Remote = Instance.new("RemoteEvent", _G.Storage.__FolderRemotes)
         Remote.Name = "[" .. ID .. "] " .. Name
         _G.Storage.Remotes[ID] = Remote
     else
-        local Remote = _G.Storage.__RemoteFolder:WaitForChild("[" .. ID .. "] " .. Name)
+        local Remote = _G.Storage.__FolderRemotes:WaitForChild("[" .. ID .. "] " .. Name)
         _G.Storage.Remotes[ID] = Remote
     end
 end
@@ -87,16 +87,30 @@ end
 
 -- Инициализиует все ивенты
 _G.Storage.CreateAllRemotes = function()
-    if _G.Constant.InServer then
-        _G.Storage.__RemoteFolder = Instance.new("Folder", _G.Service.ReplicatedStorage)
-        _G.Storage.__RemoteFolder.Name = "Remotes"
-    else
-        _G.Storage.__RemoteFolder = _G.Service.ReplicatedStorage:WaitForChild("Remotes")
-    end
-
     -- Создание Remotes
     for Key, Value in pairs(_G.Data.Remotes) do _G.Storage.RemoteCreate(Value, Key) end
     _G.Logger.Info("Создано [" .. _G.Table.Count(_G.Data.Remotes) .. "] Remotes!")
+end
+
+-- Папка для персонажей
+_G.Storage.__FolderPlayers = {}
+
+-- Создаёт папку (учитывая клиент или сервер)
+_G.Storage.CreateFolder = function(Name : string, Parent : Instance) : Folder
+    if _G.Constant.InServer then
+        local Folder = Instance.new("Folder", Parent)
+        Folder.Name = Name
+        return Folder
+    else
+        return Parent:WaitForChild(Name)
+    end
+end
+
+-- Создаёт недостоющие объекты в мире
+_G.Storage.CreateWorld = function()
+    _G.Storage.__FolderRemotes = _G.Storage.CreateFolder("Remotes", _G.Service.ReplicatedStorage)
+
+    _G.Storage.__FolderPlayers = _G.Storage.CreateFolder("Players", workspace)
 end
 
 return nil

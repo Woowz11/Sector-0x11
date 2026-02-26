@@ -7,6 +7,7 @@ _G.Base.LoadScript("UI"       )
 _G.Base.LoadScript("Light"    )
 _G.Base.LoadScript("Character")
 _G.Base.LoadScript("Events"   )
+_G.Base.LoadScript("Life"     )
 
 _G.Base.AllLoaded()
 

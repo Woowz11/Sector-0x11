@@ -11,7 +11,8 @@ end
 -- Создаёт персонажа
 _G.Player.CreateCharacter = function(Player : Player)
     local Character = _G.Storage.Get("Character"):Clone()
-    Character.Parent = workspace
+    Character.Parent = _G.Storage.__FolderPlayers
+    Character.Name = Player.Name
 
     Player.Character = Character
 
