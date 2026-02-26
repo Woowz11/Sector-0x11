@@ -39,12 +39,12 @@ end
 
 -- Ошибка (остановит поток)
 _G.Logger.Error = function(Message, e)
-    error(_G.Logger.MakeMessage(Message .. "\n" .. e))
+    error(_G.Logger.MakeMessage(Message .. (e and ("\n" .. e) or "")))
 end
 
 -- Фатальная ошибка (остановит поток)
 _G.Logger.Fatal = function(Message, e)
-    error(_G.Logger.MakeMessage(Message .. "\n" .. e))
+    error(_G.Logger.MakeMessage(Message .. (e and ("\n" .. e) or "")))
 end
 
 -- Отладочное сообщение

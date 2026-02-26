@@ -2,9 +2,29 @@
 
 _G.Storage = {}
 
+-- Загруженные модели
+_G.Storage.Prefabs = {}
+
+-- Загружает объект в модели
+_G.Storage.Load = function(Name : string)
+    local Prefab = _G.Service.ReplicatedStorage:WaitForChild(Name)
+    if not Prefab then _G.Logger.Error("Не найден префаб [\"" .. Name .. "\"] для загрузки!") end
+    _G.Storage.Prefabs[Name] = Prefab
+end
+
+-- Загружает модели
+_G.Storage.LoadPrefabs = function()
+    _G.Logger.Info("Загрузка моделей...")
+
+    _G.Storage.Load("Character")
+
+    _G.Logger.Info("Модели загружены!")
+end
+
 -- Получает объект из хранилища
-_G.Storage.Get = function(Path)
-    return _G.Service.ReplicatedStorage:WaitForChild(Path)
+_G.Storage.Get = function(Name : string)
+    local Prefab = _G.Storage.Prefabs[Name]
+    if Prefab then return Prefab else _G.Logger.Error("Не найден префаб [\"" .. Name .. "\"]!") end
 end
 
 -- Папка с ивентами
@@ -14,59 +34,59 @@ _G.Storage.__RemoteFolder = nil
 _G.Storage.Remotes = {}
 
 -- Создание ивента
-_G.Storage.RemoteCreate = function(ID, Name)
+_G.Storage.RemoteCreate = function(ID : number, Name : string)
     if _G.Constant.InServer then
         local Remote = Instance.new("RemoteEvent", _G.Storage.__RemoteFolder)
-        Remote.Name = Name
+        Remote.Name = "[" .. ID .. "] " .. Name
         _G.Storage.Remotes[ID] = Remote
     else
-        local Remote = _G.Storage.__RemoteFolder:WaitForChild(Name)
+        local Remote = _G.Storage.__RemoteFolder:WaitForChild("[" .. ID .. "] " .. Name)
         _G.Storage.Remotes[ID] = Remote
     end
 end
 
 -- Получение ивента
-_G.Storage.RemoteGet = function(ID)
+_G.Storage.RemoteGet = function(ID : number)
     local Remote = _G.Storage.Remotes[ID]
     if Remote then
         return Remote
     else
-        _G.Logger.Error("Не найден Remote [" .. (ID or "NIL") .. "]!")
+        _G.Logger.Error("Не найден Remote [" .. ID .. "]!")
     end
 end
 
 -- Присоеденить ивент к серверу (Игрок, Пакет)
-_G.Storage.RemoteConnect_CtS = function(ID, Func)
+_G.Storage.RemoteConnect_CtS = function(ID : number, Func)
     _G.Base.AssertServer("RemoteConnect_CtS")
     _G.Storage.RemoteGet(ID).OnServerEvent:Connect(Func)
 end
 
 -- Присоеденить ивент к клиенту (Пакет)
-_G.Storage.RemoteConnect_StC = function(ID, Func)
+_G.Storage.RemoteConnect_StC = function(ID : number, Func)
     _G.Base.AssertClient("RemoteConnect_StC")
     _G.Storage.RemoteGet(ID).OnClientEvent:Connect(Func)
 end
 
 -- Отправляет пакет на сервер
-_G.Storage.RemoteFire_CtS = function(ID, Packet)
+_G.Storage.RemoteFire_CtS = function(ID : number, Packet)
     _G.Base.AssertClient("RemoveFire_CtS")
     _G.Storage.RemoteGet(ID):FireServer(Packet)
 end
 
 -- Отправляет пакет клиенту
-_G.Storage.RemoteFire_StC = function(ID, Player, Packet)
+_G.Storage.RemoteFire_StC = function(ID : number, Player, Packet)
     _G.Base.AssertServer("RemoveFire_StC")
     _G.Storage.RemoteGet(ID):FireClient(Player, Packet)
 end
 
 -- Отправляет пакет всем клиентам
-_G.Storage.RemoteFire_StA = function(ID, Packet)
+_G.Storage.RemoteFire_StA = function(ID : number, Packet)
     _G.Base.AssertServer("RemoveFire_StA")
     _G.Storage.RemoteGet(ID):FireAllClients(Packet)
 end
 
 -- Инициализиует все ивенты
-_G.Storage.__CreateAllRemotes = function()
+_G.Storage.CreateAllRemotes = function()
     if _G.Constant.InServer then
         _G.Storage.__RemoteFolder = Instance.new("Folder", _G.Service.ReplicatedStorage)
         _G.Storage.__RemoteFolder.Name = "Remotes"

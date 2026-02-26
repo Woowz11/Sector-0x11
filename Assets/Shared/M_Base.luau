@@ -18,12 +18,12 @@ _G.Base.__LoadAll = function(ThatServer : boolean)
 
     _G.Logger.Info("[ --------- [ Загрузка скриптов (" .. (ThatServer and "S" or "C") .. ") ] --------- ]")
 
-    _G.Base.__LoadScriptMessage("Base")
-    _G.Base.__LoadScriptMessage("Table")
-    _G.Base.__LoadScriptMessage("Service")
+    _G.Base.__LoadScriptMessage("Base"    )
+    _G.Base.__LoadScriptMessage("Table"   )
+    _G.Base.__LoadScriptMessage("Service" )
     _G.Base.__LoadScriptMessage("Constant")
-    _G.Base.__LoadScriptMessage("String")
-    _G.Base.__LoadScriptMessage("Logger" )
+    _G.Base.__LoadScriptMessage("String"  )
+    _G.Base.__LoadScriptMessage("Logger"  )
 
     _G.Base.LoadScript("Data"    , true)
     _G.Base.LoadScript("Storage" , true)
@@ -33,7 +33,8 @@ end
 _G.Base.AllLoaded = function()
     _G.Logger.Info("[ ----------- [ Скрипты загружены ] ----------- ]")
 
-    _G.Storage.__CreateAllRemotes()
+    _G.Storage.CreateAllRemotes()
+    _G.Storage.LoadPrefabs()
 end
 
 -- Загружает скрипт
@@ -57,12 +58,12 @@ end
 
 -- Ошибка, можно вызывать только с сервера!
 _G.Base.AssertServer = function(FuncName : string)
-    _G.Assert(_G.Base.InServer, "[" .. FuncName .. "] можно вызывать только с сервера!")
+    _G.Base.Assert(_G.Constant.InServer, "[" .. FuncName .. "] можно вызывать только с сервера!")
 end
 
 -- Ошибка, можно вызывать только с клиента!
 _G.Base.AssertClient = function(FuncName : string)
-    _G.Assert(not _G.Base.InServer, "[" .. FuncName .. "] можно вызывать только с клиента!")
+    _G.Base.Assert(_G.Constant.InClient, "[" .. FuncName .. "] можно вызывать только с клиента!")
 end
 
 -- Try/Catch, пример: Try(function() error("EXAMPLE ERROR") end):Cach(function(e) print(e) end)
