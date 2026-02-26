@@ -50,7 +50,16 @@ _G.Events.Connect = function()
     _G.Events.Fire_ClientInfo = function() _G.Storage.RemoteFire_CtS(_G.Data.Remote_CtS_ClientInfo, _G.Client.GenerateInfo()) end
 
     -- Получена информация об сервере
-    _G.Storage.RemoteConnect_StC(_G.Data.Remote_StC_ServerInfo, function(Packet) _G.Client.ServerInfo = Packet end)
+    _G.Storage.RemoteConnect_StC(_G.Data.Remote_StC_ServerInfo, function(Packet)
+        _G.Client.ServerInfo = Packet
+
+        local UserID__ = tostring(_G.Client.UserID)
+        for UserID, ClientInfo in pairs(_G.Client.ServerInfo[1]) do
+            if UserID ~= UserID__ then
+                _G.Client.UpdateOtherPlayer(_G.Game.PlayerFromUserID(UserID), ClientInfo)
+            end
+        end
+    end)
 
     _G.Logger.Info("Ивенты загружены!")
 end

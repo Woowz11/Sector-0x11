@@ -111,4 +111,12 @@ _G.Character.MotorInfo_Set = function(Motor : Motor6D, MotorInfo : table)
     Motor.Transform = CFrame.new(Position) * CFrame.Angles(Rotation.X, Rotation.Y, Rotation.Z)
 end
 
+-- Обновляет других персонажей, не игрока
+_G.Character.UpdateOtherCharacter = function(Character, Motors)
+    local BodyU = Character:FindFirstChild("Body U")
+    local Motor_Head = BodyU:FindFirstChild("Motor Head")
+
+    _G.Character.MotorInfo_Set(Motor_Head, Motors[1])
+end
+
 return nil

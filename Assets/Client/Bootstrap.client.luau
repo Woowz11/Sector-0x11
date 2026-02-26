@@ -13,3 +13,4 @@ _G.Base.AllLoaded()
 
 _G.UI.DisableCoreUI()
 _G.Events.Connect()
+_G.Light.DefaultLight()

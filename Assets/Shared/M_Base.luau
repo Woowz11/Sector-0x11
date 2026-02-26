@@ -28,6 +28,7 @@ _G.Base.__LoadAll = function(ThatServer : boolean)
     _G.Base.LoadScript("Data"    , true)
     _G.Base.LoadScript("Storage" , true)
     _G.Base.LoadScript("CFrame"  , true)
+    _G.Base.LoadScript("Game"    , true)
 end
 
 -- Вызывается после загрузки всего

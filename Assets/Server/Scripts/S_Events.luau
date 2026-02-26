@@ -25,7 +25,7 @@ _G.Events.Connect = function()
     _G.Events.Fire_CharacterCreated = function(Player : Player) _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_CharacterCreated, Player) end
 
     -- Получена информация об клиенте
-    _G.Storage.RemoteConnect_CtS(_G.Data.Remote_CtS_ClientInfo, function(Player, Packet) print(Packet) _G.Server.ClientInfo[Player.UserId] = Packet end)
+    _G.Storage.RemoteConnect_CtS(_G.Data.Remote_CtS_ClientInfo, function(Player, Packet) _G.Server.ClientInfo[Player.UserId] = Packet end)
 
     -- Отправляет информацию об сервере
     _G.Events.Fire_ServerInfo = function() _G.Storage.RemoteFire_StA(_G.Data.Remote_StC_ServerInfo, _G.Server.GenerateInfo()) end
