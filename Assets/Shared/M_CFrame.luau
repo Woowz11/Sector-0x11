@@ -13,4 +13,12 @@ _G.CFrame.Rotate = function(CFrame__ : CFrame, Rotate : Vector3, WorldSpace : bo
     end
 end
 
+-- Умножает поворот CFrame
+_G.CFrame.AngleMultiply = function(CFrame__ : CFrame, Value : number) : CFrame
+    local Position = CFrame__.Position
+    local Rotation = CFrame__.Rotation
+    local P, Y, R = Rotation:ToEulerAnglesXYZ()
+    return CFrame.new(Position) * CFrame.Angles(P * Value, Y * Value, R * Value)
+end
+
 return nil

@@ -24,7 +24,9 @@ _G.Client.GenerateInfo = function() : table
                 [2 --[[Leg L U]]] = _G.Joint.MotorInfo(_G.Character.Motor_LegLU),
                 [3 --[[Leg R U]]] = _G.Joint.MotorInfo(_G.Character.Motor_LegRU),
                 [4 --[[Arm L U]]] = _G.Joint.MotorInfo(_G.Character.Motor_ArmLU),
-                [5 --[[Arm R U]]] = _G.Joint.MotorInfo(_G.Character.Motor_ArmRU)
+                [5 --[[Arm R U]]] = _G.Joint.MotorInfo(_G.Character.Motor_ArmRU),
+                [6 --[[Body D ]]] = _G.Joint.MotorInfo(_G.Character.Motor_BodyD),
+                [7 --[[Body U ]]] = _G.Joint.MotorInfo(_G.Character.Motor_BodyU)
             }
         }
     }

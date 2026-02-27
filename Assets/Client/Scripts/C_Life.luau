@@ -17,6 +17,7 @@ _G.Life.Update = function(DT : number)
 
     _G.Life.Move()
     _G.Character.Animate(DT)
+    _G.Character.ApplyTransform()
     _G.Client.UpdateCamera()
 end
 
@@ -58,23 +59,18 @@ _G.Life.Move = function()
     _G.Life.SpeedFinal  = _G.Life.MovingFinal.Magnitude
 
     _G.Character.MoveForce.VectorVelocity = _G.Life.MovingFinal
-
-    _G.Character.ColliderD.CFrame = CFrame.new(_G.Character.ColliderD.Position) * CFrame.Angles(0, _G.Life.BodyYaw, 0)
 end
+
+-- Поворот игрока
+_G.Life.CharacterYaw = 0
 
 -- Поворот тела
 _G.Life.BodyYaw = 0
 
--- Поворот головы горизонтально
-_G.Life.HeadYaw = 0
-
--- Поворот головы вертикально
+-- Поворот головы
 _G.Life.HeadPitch = 0
 
--- Лимит поворота головы горизонтально
-_G.Life.HeadYaw_Limit = math.rad(45)
-
--- Лимит поворота головы вертикально
+-- Лимит поворота головы
 _G.Life.HeadPitch_Limit = math.rad(80)
 
 -- Мышь двигается
@@ -86,23 +82,7 @@ _G.Life.MouseMoving = function(Delta : Vector2)
     _G.Life.HeadPitch -= Delta.Y * Sensitivity
     _G.Life.HeadPitch = math.clamp(_G.Life.HeadPitch, -_G.Life.HeadPitch_Limit, _G.Life.HeadPitch_Limit)
 
-    _G.Life.HeadYaw = _G.Life.HeadYaw - Delta.X * Sensitivity
-    _G.Life.HeadYaw = math.clamp(_G.Life.HeadYaw, -_G.Life.HeadYaw_Limit, _G.Life.HeadYaw_Limit)
-
-    if _G.Life.Moving then
-        _G.Life.BodyYaw += _G.Life.HeadYaw -- НАДО ВЫНЕСТИ ТЕЛО ОТДЕЛЬНО ОТ КОЛЛАЙДЕРА!!!!
-        _G.Life.HeadYaw = 0
-    else
-        if math.abs(_G.Life.HeadYaw) > _G.Life.HeadYaw_Limit then
-            local ExcessYaw = _G.Life.HeadYaw - (_G.Life.HeadYaw_Limit * math.sign(_G.Life.HeadYaw))
-            _G.Life.BodyYaw += ExcessYaw
-            _G.Life.HeadYaw = _G.Life.HeadYaw_Limit * math.sign(_G.Life.HeadYaw)
-        end
-    end
-
-    _G.Life.BodyYaw -= Delta.X * Sensitivity
-    
-    _G.Character.Motor_Head.Transform = CFrame.Angles(0, _G.Life.HeadYaw, 0) * CFrame.Angles(_G.Life.HeadPitch, 0, 0)
+    _G.Life.CharacterYaw -= Delta.X * Sensitivity
 end
 
 return nil
