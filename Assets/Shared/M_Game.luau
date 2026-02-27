@@ -4,7 +4,7 @@ _G.Game = {}
 
 -- Получает игрока по UserID
 _G.Game.PlayerFromUserID = function(UserID : number) : Player
-    local Player = _G.Service.Players:GetPlayerByUserId(UserID)
+    local Player = _G.Game.PlayerFromUserID_Try(UserID)
     if Player then
         return Player
     else
@@ -12,12 +12,28 @@ _G.Game.PlayerFromUserID = function(UserID : number) : Player
     end
 end
 
--- Обновляет визуал игрока
-_G.Game.CharacterVisual = function(Character, Motors)
-    local Neck       = Character:FindFirstChild("Neck")
-    local Motor_Head = Neck:FindFirstChild("Motor Head")
+-- Получает игрока по UserID (Без проверок)
+_G.Game.PlayerFromUserID_Try = function(UserID : number) : Player return _G.Service.Players:GetPlayerByUserId(UserID) end
 
-    _G.Joint.MotorInfo_Set(Motor_Head, Motors[1])
+-- Обновляет визуал игрока
+_G.Game.CharacterVisual = function(Character, Motors, Lerp : boolean?, DT : number?)
+    if Lerp == nil then Lerp = false end
+
+    local LerpSpeed = 0
+    if Lerp then LerpSpeed = _G.Game.DeltaLerp(DT) end
+
+    local Neck  = Character:FindFirstChild("Neck"  )
+    local BodyU = Character:FindFirstChild("Body U")
+    local BodyD = Character:FindFirstChild("Body D")
+
+    _G.Joint.MotorInfo_Set(Neck :FindFirstChild("Motor Head"   ), Motors[1], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(BodyU:FindFirstChild("Motor Arm L U"), Motors[2], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(BodyU:FindFirstChild("Motor Arm R U"), Motors[3], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(BodyD:FindFirstChild("Motor Leg L U"), Motors[4], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(BodyD:FindFirstChild("Motor Leg R U"), Motors[5], Lerp, LerpSpeed)
 end
+
+-- Delta Lerp для плавной анимации
+_G.Game.DeltaLerp = function(DT : number) : number return math.clamp(DT * 10, 0, 1) end
 
 return nil

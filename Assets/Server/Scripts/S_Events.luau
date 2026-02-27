@@ -5,7 +5,7 @@ _G.Events = {}
 -- Соеденить все ивенты
 _G.Events.Connect = function()
     -- Вызывается каждый кадр (физики)
-    _G.Service.Run.Heartbeat:Connect(function(DT)
+    _G.Service.Run.Heartbeat:Connect(function(DT : number)
         _G.Events.__Timer01Sec += DT
         if _G.Events.__Timer01Sec >= 0.1 then
             _G.Events.__Timer01Sec -= 0.1
@@ -19,10 +19,25 @@ _G.Events.Connect = function()
     _G.Events.__Timer01Sec = 0
 
     -- Игрок зашёл на сервер
-    _G.Service.Players.PlayerAdded:Connect(function(Player)
+    _G.Service.Players.PlayerAdded:Connect(function(Player : Player)
+        _G.Logger.Info("Игрок [\"" .. Player.Name .. "\"] зашёл!")
+
         _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_ServerInfo, Player, _G.Server.GenerateInfo())
 
         _G.Player.CreateCharacter(Player)
+    end)
+
+    -- Игрок вышел с сервера
+    _G.Service.Players.PlayerRemoving:Connect(function(Player : Player)
+        _G.Logger.Info("Игрок [\"" .. Player.Name .. "\"] вышел!")
+
+        _G.Server.ClientInfo[Player.UserId] = nil
+        _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_ServerInfo, Player, _G.Server.GenerateInfo())
+    end)
+
+    -- Вызывается когда плейс закрывается
+    game:BindToClose(function()
+        _G.Logger.Info("Завершение работы плейса...")
     end)
 
     -- Персонаж создан?

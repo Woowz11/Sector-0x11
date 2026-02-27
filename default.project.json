@@ -33,11 +33,7 @@
     
     "Workspace": {
       "Map": {
-        "$className": "Folder",
-
-        "Sector1": {
-          "$path": "Assets/Prefabs/Map/Sector1.rbxm"
-        }
+        "$path": "Assets/Prefabs/Map/Map.rbxm"
       }
     }
   }

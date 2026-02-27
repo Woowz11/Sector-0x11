@@ -8,7 +8,7 @@ _G.Server.ClientInfo = {}
 -- Создаёт информацию
 _G.Server.GenerateInfo = function() : table
     return {
-        [1 --[["ClientInfo"]]] = _G.Server.ClientInfo
+        [1 --[[ClientInfo]]] = _G.Server.ClientInfo
     }
 end
 

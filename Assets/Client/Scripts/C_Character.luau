@@ -104,4 +104,37 @@ _G.Character.ApplyCharacter = function()
     _G.Character.Loaded = true
 end
 
+-- Анимирует персонажа
+_G.Character.Animate = function(DT : number)
+    if _G.Life.Moving then
+        _G.Character.Animation_WalkTimer += DT * _G.Life.SpeedFinal * 0.5
+    else
+        _G.Character.Animation_WalkTimer = 0
+    end
+
+    local WalkBack = _G.Life.MovingDirection.Y < 0 and -1 or 1
+
+    local Yaw = 0
+    if _G.Life.MovingDirection.X < 0 then
+        Yaw = math.rad( 60 * WalkBack)
+    elseif _G.Life.MovingDirection.X > 0 then
+        Yaw = math.rad(-60 * WalkBack)
+    end
+
+    local Rotated = CFrame.Angles(0, Yaw, 0)
+
+    local Step = math.sin(_G.Character.Animation_WalkTimer) * WalkBack
+
+    local LerpSpeed = _G.Game.DeltaLerp(DT)
+
+    _G.Character.Motor_LegLU.Transform = _G.Character.Motor_LegLU.Transform:Lerp(Rotated * CFrame.Angles( Step, 0, 0), LerpSpeed)
+    _G.Character.Motor_LegRU.Transform = _G.Character.Motor_LegRU.Transform:Lerp(Rotated * CFrame.Angles(-Step, 0, 0), LerpSpeed)
+
+    _G.Character.Motor_ArmLU.Transform = _G.Character.Motor_ArmLU.Transform:Lerp(Rotated * CFrame.Angles(-Step, 0, 0), LerpSpeed)
+    _G.Character.Motor_ArmRU.Transform = _G.Character.Motor_ArmRU.Transform:Lerp(Rotated * CFrame.Angles( Step, 0, 0), LerpSpeed)
+end
+
+-- Таймер ходьбы
+_G.Character.Animation_WalkTimer = 0
+
 return nil
