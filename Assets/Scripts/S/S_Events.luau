@@ -22,7 +22,7 @@ _G.Events.Connect = function()
     _G.Service.Players.PlayerAdded:Connect(function(Player : Player)
         _G.Logger.Info("Игрок [\"" .. Player.Name .. "\"] зашёл!")
 
-        _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_ServerInfo, Player, _G.Server.GenerateInfo())
+        _G.Net.RemoteFire_StC(_G.Info.Remote_StC_ServerInfo, Player, _G.Server.GenerateInfo())
 
         _G.Player.CreateCharacter(Player)
     end)
@@ -32,7 +32,7 @@ _G.Events.Connect = function()
         _G.Logger.Info("Игрок [\"" .. Player.Name .. "\"] вышел!")
 
         _G.Server.ClientInfo[Player.UserId] = nil
-        _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_ServerInfo, Player, _G.Server.GenerateInfo())
+        _G.Net.RemoteFire_StC(_G.Info.Remote_StC_ServerInfo, Player, _G.Server.GenerateInfo())
     end)
 
     -- Вызывается когда плейс закрывается
@@ -41,13 +41,13 @@ _G.Events.Connect = function()
     end)
 
     -- Персонаж создан?
-    _G.Events.Fire_CharacterCreated = function(Player : Player) _G.Storage.RemoteFire_StC(_G.Data.Remote_StC_CharacterCreated, Player) end
+    _G.Events.Fire_CharacterCreated = function(Player : Player) _G.Net.RemoteFire_StC(_G.Info.Remote_StC_CharacterCreated, Player) end
 
     -- Получена информация об клиенте
-    _G.Storage.RemoteConnect_CtS(_G.Data.Remote_CtS_ClientInfo, function(Player, Packet) _G.Server.ClientInfo[Player.UserId] = Packet end)
+    _G.Net.RemoteConnect_CtS(_G.Info.Remote_CtS_ClientInfo, function(Player, Packet) _G.Server.ClientInfo[Player.UserId] = Packet end)
 
     -- Отправляет информацию об сервере
-    _G.Events.Fire_ServerInfo = function() _G.Storage.RemoteFire_StA(_G.Data.Remote_StC_ServerInfo, _G.Server.GenerateInfo()) end
+    _G.Events.Fire_ServerInfo = function() _G.Net.RemoteFire_StA(_G.Info.Remote_StC_ServerInfo, _G.Server.GenerateInfo()) end
 
     _G.Logger.Info("Ивенты загружены!")
 end

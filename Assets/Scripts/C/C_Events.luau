@@ -46,16 +46,16 @@ _G.Events.Connect = function()
     end)
 
     -- Персонаж создан
-    _G.Storage.RemoteConnect_StC(_G.Data.Remote_StC_CharacterCreated, function(Packet)
+    _G.Net.RemoteConnect_StC(_G.Info.Remote_StC_CharacterCreated, function(Packet)
         _G.Character.ApplyCharacter()
         _G.Events.Fire_ClientInfo()
     end)
 
     -- Отправляет информацию об игроке
-    _G.Events.Fire_ClientInfo = function() _G.Storage.RemoteFire_CtS(_G.Data.Remote_CtS_ClientInfo, _G.Client.GenerateInfo()) end
+    _G.Events.Fire_ClientInfo = function() _G.Net.RemoteFire_CtS(_G.Info.Remote_CtS_ClientInfo, _G.Client.GenerateInfo()) end
 
     -- Получена информация об сервере
-    _G.Storage.RemoteConnect_StC(_G.Data.Remote_StC_ServerInfo, function(Packet) _G.Client.ServerInfo = Packet end)
+    _G.Net.RemoteConnect_StC(_G.Info.Remote_StC_ServerInfo, function(Packet) _G.Client.ServerInfo = Packet end)
 
     _G.Logger.Info("Ивенты загружены!")
 end

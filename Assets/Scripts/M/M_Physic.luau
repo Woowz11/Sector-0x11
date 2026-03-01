@@ -1,9 +1,7 @@
--- Работа с крепежами
-
-_G.Joint = {}
+_G.Physic = {}
 
 -- Выдаёт информацию мотора
-_G.Joint.MotorInfo = function(Motor : Motor6D) : table
+_G.Physic.MotorInfo = function(Motor : Motor6D) : table
     if Motor == nil then return {
         Vector3.zero,
         Vector3.zero
@@ -18,7 +16,7 @@ _G.Joint.MotorInfo = function(Motor : Motor6D) : table
 end
 
 -- Применяет информацию об моторе
-_G.Joint.MotorInfo_Set = function(Motor : Motor6D, MotorInfo : table, Lerp : boolean, DeltaLerp : number)
+_G.Physic.MotorInfo_Set = function(Motor : Motor6D, MotorInfo : table, Lerp : boolean, DeltaLerp : number)
     local Position = MotorInfo[1]
     local Rotation = MotorInfo[2]
 

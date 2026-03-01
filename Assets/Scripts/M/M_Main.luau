@@ -7,12 +7,12 @@ end
 
 -- Ошибка, можно вызывать только с сервера!
 _G.Main.AssertServer = function(FuncName : string)
-    _G.Main.Assert(_G.Constant.InServer, "[" .. FuncName .. "] можно вызывать только с сервера!")
+    _G.Main.Assert(_G.Info.InServer, "[" .. FuncName .. "] можно вызывать только с сервера!")
 end
 
 -- Ошибка, можно вызывать только с клиента!
 _G.Main.AssertClient = function(FuncName : string)
-    _G.Main.Assert(_G.Constant.InClient, "[" .. FuncName .. "] можно вызывать только с клиента!")
+    _G.Main.Assert(_G.Info.InClient, "[" .. FuncName .. "] можно вызывать только с клиента!")
 end
 
 -- Try/Catch, пример: Try(function() error("EXAMPLE ERROR") end):Cach(function(e) print(e) end)

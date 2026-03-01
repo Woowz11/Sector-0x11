@@ -1,5 +1,3 @@
--- Работа с персонажем
-
 _G.Character = {}
 
 -- Персонаж загружен?
@@ -190,7 +188,7 @@ ApplyMotorChainLocalSpace(_G.Character.Motor_LegRD, {
     _G.Character.Motor_ArmLU.Transform = _G.Character.Motor_ArmLU.Transform:Lerp(Rotated * CFrame.Angles( Idle + -Step, 0, -Idle), LerpSpeed)
     _G.Character.Motor_ArmRU.Transform = _G.Character.Motor_ArmRU.Transform:Lerp(Rotated * CFrame.Angles(-Idle +  Step, 0,  Idle), LerpSpeed)
 
-    _G.Character.Motor_BodyU.Transform = _G.Character.Motor_BodyU.Transform:Lerp(_G.CFrame.AngleMultiply(Rotated, 0.25), LerpSpeed)
+    _G.Character.Motor_BodyU.Transform = _G.Character.Motor_BodyU.Transform:Lerp(_G.Transform.AngleMultiply(Rotated, 0.25), LerpSpeed)
 
     local ForceInstant = false
     local Limit = math.rad(45)

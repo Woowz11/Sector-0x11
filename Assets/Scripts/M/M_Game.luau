@@ -1,5 +1,3 @@
--- Для работы с игрой
-
 _G.Game = {}
 
 -- Получает игрока по UserID
@@ -24,13 +22,13 @@ _G.Game.CharacterVisual = function(Character, Motors, Lerp : boolean?, DT : numb
 
     local ColliderD = Character:FindFirstChild("Collider D")
 
-    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Head"   ), Motors[1], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Leg L U"), Motors[2], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Leg R U"), Motors[3], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Arm L U"), Motors[4], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Arm R U"), Motors[5], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Body D" ), Motors[6], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Body U" ), Motors[7], Lerp, LerpSpeed)
+    _G.Physic.MotorInfo_Set(ColliderD:FindFirstChild("Motor Head"   ), Motors[1], Lerp, LerpSpeed)
+    _G.Physic.MotorInfo_Set(ColliderD:FindFirstChild("Motor Leg L U"), Motors[2], Lerp, LerpSpeed)
+    _G.Physic.MotorInfo_Set(ColliderD:FindFirstChild("Motor Leg R U"), Motors[3], Lerp, LerpSpeed)
+    _G.Physic.MotorInfo_Set(ColliderD:FindFirstChild("Motor Arm L U"), Motors[4], Lerp, LerpSpeed)
+    _G.Physic.MotorInfo_Set(ColliderD:FindFirstChild("Motor Arm R U"), Motors[5], Lerp, LerpSpeed)
+    _G.Physic.MotorInfo_Set(ColliderD:FindFirstChild("Motor Body D" ), Motors[6], Lerp, LerpSpeed)
+    _G.Physic.MotorInfo_Set(ColliderD:FindFirstChild("Motor Body U" ), Motors[7], Lerp, LerpSpeed)
 end
 
 -- Delta Lerp для плавной анимации
@@ -44,6 +42,13 @@ _G.Game.Get = function(Parent, Child)
     else
         _G.Logger.Error("Не найден объект [\"" .. tostring(Child) .. "\"] у [\"" .. tostring(Parent) .. "\"]!")
     end
+end
+
+-- Финальная загрузка игры
+_G.Game.Load = function()
+    _G.Storage.CreateWorld()
+    _G.Net.CreateAllRemotes()
+    _G.Storage.LoadPrefabs()
 end
 
 return nil

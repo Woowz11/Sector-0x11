@@ -20,13 +20,13 @@ _G.Client.GenerateInfo = function() : table
         [1 --[[Character]]] = {
             [1 --[[Character]]] = _G.Character.Character,
             [2 --[[Motors]]] = {
-                [1 --[[Head]]   ] = _G.Joint.MotorInfo(_G.Character.Motor_Head),
-                [2 --[[Leg L U]]] = _G.Joint.MotorInfo(_G.Character.Motor_LegLU),
-                [3 --[[Leg R U]]] = _G.Joint.MotorInfo(_G.Character.Motor_LegRU),
-                [4 --[[Arm L U]]] = _G.Joint.MotorInfo(_G.Character.Motor_ArmLU),
-                [5 --[[Arm R U]]] = _G.Joint.MotorInfo(_G.Character.Motor_ArmRU),
-                [6 --[[Body D ]]] = _G.Joint.MotorInfo(_G.Character.Motor_BodyD),
-                [7 --[[Body U ]]] = _G.Joint.MotorInfo(_G.Character.Motor_BodyU)
+                [1 --[[Head]]   ] = _G.Physic.MotorInfo(_G.Character.Motor_Head),
+                [2 --[[Leg L U]]] = _G.Physic.MotorInfo(_G.Character.Motor_LegLU),
+                [3 --[[Leg R U]]] = _G.Physic.MotorInfo(_G.Character.Motor_LegRU),
+                [4 --[[Arm L U]]] = _G.Physic.MotorInfo(_G.Character.Motor_ArmLU),
+                [5 --[[Arm R U]]] = _G.Physic.MotorInfo(_G.Character.Motor_ArmRU),
+                [6 --[[Body D ]]] = _G.Physic.MotorInfo(_G.Character.Motor_BodyD),
+                [7 --[[Body U ]]] = _G.Physic.MotorInfo(_G.Character.Motor_BodyU)
             }
         }
     }

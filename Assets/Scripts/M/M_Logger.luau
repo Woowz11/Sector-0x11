@@ -3,7 +3,7 @@
 _G.Logger = {}
 
 -- Префикс
-_G.Logger.Prefix = (_G.Constant.InServer and "🟧" or "🟦") .. " "
+_G.Logger.Prefix = (_G.Info.InServer and "🟧" or "🟦") .. " "
 
 -- Создаёт сообщение
 _G.Logger.MakeMessage = function(Message) : string return _G.Logger.Prefix .. tostring(Message) end
@@ -15,7 +15,7 @@ end
 
 -- Информационное сообщение
 _G.Logger.Info = function(Message)
-    if _G.Constant.ShowDebug then print(_G.Logger.MakeMessage(Message)) end
+    if _G.Info.ShowDebug then print(_G.Logger.MakeMessage(Message)) end
 end
 
 -- Предупреждение (показывается в любом случае)
@@ -25,7 +25,7 @@ end
 
 -- Предупреждение
 _G.Logger.Warn = function(Message)
-    if _G.Constant.ShowDebug then warn(_G.Logger.MakeMessage(Message)) end
+    if _G.Info.ShowDebug then warn(_G.Logger.MakeMessage(Message)) end
 end
 
 -- Ошибка (остановит поток)
@@ -40,7 +40,7 @@ end
 
 -- Отладочное сообщение
 _G.Logger.Debug = function(Message)
-    if _G.Constant.ShowDebug then _G.Service.Test:Message(_G.Logger.MakeMessage(Message)) end
+    if _G.Info.ShowDebug then _G.Service.Test:Message(_G.Logger.MakeMessage(Message)) end
 end
 
 return nil

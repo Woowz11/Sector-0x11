@@ -1,9 +1,7 @@
--- Для работы с CFrame
-
-_G.CFrame = {}
+_G.Transform = {}
 
 -- Поворачивает CFrame (поворот в радианах)
-_G.CFrame.Rotate = function(CFrame__ : CFrame, Rotate : Vector3, WorldSpace : boolean?) : CFrame
+_G.Transform.Rotate = function(CFrame__ : CFrame, Rotate : Vector3, WorldSpace : boolean?) : CFrame
     if WorldSpace == nil then WorldSpace = false end
 
     if WorldSpace then
@@ -14,7 +12,7 @@ _G.CFrame.Rotate = function(CFrame__ : CFrame, Rotate : Vector3, WorldSpace : bo
 end
 
 -- Умножает поворот CFrame
-_G.CFrame.AngleMultiply = function(CFrame__ : CFrame, Value : number) : CFrame
+_G.Transform.AngleMultiply = function(CFrame__ : CFrame, Value : number) : CFrame
     local Position = CFrame__.Position
     local Rotation = CFrame__.Rotation
     local P, Y, R = Rotation:ToEulerAnglesXYZ()
