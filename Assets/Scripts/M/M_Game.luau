@@ -47,7 +47,7 @@ end
 -- Финальная загрузка игры
 _G.Game.Load = function()
     _G.Storage.CreateWorld()
-    _G.Net.CreateAllRemotes()
+    _G.Net    .CreateAllRemotes()
     _G.Storage.LoadPrefabs()
 end
 

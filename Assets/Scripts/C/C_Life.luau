@@ -8,7 +8,7 @@ _G.Life.Dead  = nil
 
 -- Обновление
 _G.Life.Update = function(DT : number)
-    _G.Life.Alive = _G.Character.Loaded
+    _G.Life.Alive = _G.Player.Loaded
     _G.Life.Dead  = not _G.Life.Alive
 
     if _G.Life.Dead then return end
@@ -16,8 +16,8 @@ _G.Life.Update = function(DT : number)
     _G.Life.Speed = _G.Input.KeyPressed(Enum.KeyCode.LeftShift) and 2 or 1
 
     _G.Life.Move()
-    _G.Character.Animate(DT)
-    _G.Character.ApplyTransform()
+    _G.Animation.Animate(DT)
+    _G.Player.ApplyTransform()
     _G.Client.UpdateCamera()
 end
 
@@ -53,12 +53,12 @@ _G.Life.Move = function()
 
     _G.Life.Moving = not (_G.Life.MovingDirection.X == 0 and _G.Life.MovingDirection.Y == 0)
 
-    _G.Life.MovingRotatedDirection = _G.Character.ColliderD.CFrame:VectorToWorldSpace(Vector3.new(_G.Life.MovingDirection.X, 0, -_G.Life.MovingDirection.Y))
+    _G.Life.MovingRotatedDirection = _G.Player.ColliderD.CFrame:VectorToWorldSpace(Vector3.new(_G.Life.MovingDirection.X, 0, -_G.Life.MovingDirection.Y))
 
     _G.Life.MovingFinal = _G.Life.MovingRotatedDirection * 10 * _G.Life.Speed
     _G.Life.SpeedFinal  = _G.Life.MovingFinal.Magnitude
 
-    _G.Character.MoveForce.VectorVelocity = _G.Life.MovingFinal
+    _G.Player.MoveForce.VectorVelocity = _G.Life.MovingFinal
 end
 
 -- Поворот игрока

@@ -18,15 +18,15 @@ _G.Client.ServerInfo = {}
 _G.Client.GenerateInfo = function() : table
     return {
         [1 --[[Character]]] = {
-            [1 --[[Character]]] = _G.Character.Character,
+            [1 --[[Character]]] = _G.Player.Character,
             [2 --[[Motors]]] = {
-                [1 --[[Head]]   ] = _G.Physic.MotorInfo(_G.Character.Motor_Head),
-                [2 --[[Leg L U]]] = _G.Physic.MotorInfo(_G.Character.Motor_LegLU),
-                [3 --[[Leg R U]]] = _G.Physic.MotorInfo(_G.Character.Motor_LegRU),
-                [4 --[[Arm L U]]] = _G.Physic.MotorInfo(_G.Character.Motor_ArmLU),
-                [5 --[[Arm R U]]] = _G.Physic.MotorInfo(_G.Character.Motor_ArmRU),
-                [6 --[[Body D ]]] = _G.Physic.MotorInfo(_G.Character.Motor_BodyD),
-                [7 --[[Body U ]]] = _G.Physic.MotorInfo(_G.Character.Motor_BodyU)
+                [1 --[[Head]]   ] = _G.Physic.MotorInfo(_G.Player.Motor_Head),
+                [2 --[[Leg L U]]] = _G.Physic.MotorInfo(_G.Player.Motor_LegLU),
+                [3 --[[Leg R U]]] = _G.Physic.MotorInfo(_G.Player.Motor_LegRU),
+                [4 --[[Arm L U]]] = _G.Physic.MotorInfo(_G.Player.Motor_ArmLU),
+                [5 --[[Arm R U]]] = _G.Physic.MotorInfo(_G.Player.Motor_ArmRU),
+                [6 --[[Body D ]]] = _G.Physic.MotorInfo(_G.Player.Motor_BodyD),
+                [7 --[[Body U ]]] = _G.Physic.MotorInfo(_G.Player.Motor_BodyU)
             }
         }
     }
@@ -41,7 +41,7 @@ end
 
 -- Обновляет камеру
 _G.Client.UpdateCamera = function()
-    _G.Client.Camera.CFrame = _G.TEST.TEST and _G.Character.Attachment_Eyes.WorldCFrame * CFrame.new(0, 0, 5) or _G.Character.Attachment_Eyes.WorldCFrame
+    _G.Client.Camera.CFrame = _G.TEST.TEST and _G.Player.Attachment_Eyes.WorldCFrame * CFrame.new(0, 0, 5) or _G.Player.Attachment_Eyes.WorldCFrame
 end
 
 -- Перебирает всех игроков каждый тик

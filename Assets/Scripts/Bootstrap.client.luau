@@ -4,7 +4,9 @@ require("@game/ReplicatedStorage/M_Bootstrap")(false, {
     "Input",
     "UI",
     "Light",
-    "Character",
+    "Player",
+    "Movement",
+    "Animation",
     "Events",
     "Life"
 })

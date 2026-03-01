@@ -47,7 +47,7 @@ _G.Events.Connect = function()
 
     -- Персонаж создан
     _G.Net.RemoteConnect_StC(_G.Info.Remote_StC_CharacterCreated, function(Packet)
-        _G.Character.ApplyCharacter()
+        _G.Player.ApplyCharacter()
         _G.Events.Fire_ClientInfo()
     end)
 
