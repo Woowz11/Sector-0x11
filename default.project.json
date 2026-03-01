@@ -4,24 +4,20 @@
     "$className": "DataModel",
 
     "ServerScriptService": {
-      "$path": "Assets/Server",
-
-      "Shared": {
-        "$path": "Assets/Shared"
-      }
+      "$path": "Assets/Server"
     },
 
     "ReplicatedStorage": {
-      "$path": "Assets/Prefabs/Shared"
+      "$path": "Assets/Prefabs/Shared",
+
+      "Scripts": {
+        "$path": "Assets/Shared/Scripts"
+      }
     },
 
     "StarterPlayer": {
       "StarterPlayerScripts": {
-        "$path": "Assets/Client",
-
-        "Shared": {
-          "$path": "Assets/Shared"
-        }
+        "$path": "Assets/Client"
       }
     },
 

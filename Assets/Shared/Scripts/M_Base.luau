@@ -3,8 +3,8 @@ _G.Base = {}
 -- Загрузка всего
 _G.Base.__LoadAll = function(ThatServer : boolean)
     _G.Base.ThatServer = ThatServer
-    _G.Base.__FolderShared = script.Parent
-    _G.Base.__FolderScripts = script.Parent.Parent:WaitForChild("Scripts")
+    _G.Base.__FolderScriptsRS = game:GetService("ReplicatedStorage"):WaitForChild("Scripts")
+    _G.Base.__FolderScripts   = ThatServer and game:GetService("ServerScriptService"):WaitForChild("Scripts") or game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Scripts")
 
     _G.Base.LoadScript("Table"   , true)
     _G.Base.LoadScript("Service" , true)
@@ -45,7 +45,9 @@ end
 _G.Base.LoadScript = function(Script : string, Shared : boolean?)
     Shared = Shared or false
     local Prefix = Shared and "M" or (_G.Base.ThatServer and "S" or "C")
-    require((Shared and _G.Base.__FolderShared or _G.Base.__FolderScripts):WaitForChild(Prefix .. "_" .. Script))
+    local Script__ = (Shared and _G.Base.__FolderScriptsRS or _G.Base.__FolderScripts):FindFirstChild(Prefix .. "_" .. Script)
+    if Script__ == nil then if _G.Base.__LoggerLoaded then _G.Logger.Error("Не найден скрипт [\"" .. Script .. "\", " .. tostring(Shared) .. "]!") else error("Не найден скрипт [\"" .. Script .. "\", " .. tostring(Shared) .. "]!") end end
+    require(Script__)
 
     if _G.Base.__LoggerLoaded then _G.Base.__LoadScriptMessage(Script) end
 end

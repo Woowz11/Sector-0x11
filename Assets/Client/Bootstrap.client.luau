@@ -1,5 +1,5 @@
 -- Загрузка клиента
-require("./Shared/M_Base")(false)
+require("@game/ReplicatedStorage/Scripts/M_Base")(false)
 
 _G.Base.LoadScript("Client"   )
 _G.Base.LoadScript("Input"    )

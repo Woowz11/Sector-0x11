@@ -1,5 +1,5 @@
 -- Загрузка сервера
-require("./Shared/M_Base")(true)
+require("@game/ReplicatedStorage/Scripts/M_Base")(true)
 
 _G.Base.LoadScript("Server")
 _G.Base.LoadScript("Player")
