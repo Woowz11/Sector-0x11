@@ -21,7 +21,7 @@ _G.Constant.ShowDebug = _G.Constant.InStudio or _G.Constant.Dev
 _G.Constant.Debug_ShowPackets = _G.Constant.ShowDebug and false
 
 -- На сервере?
-_G.Constant.InServer = _G.Base.ThatServer
+_G.Constant.InServer = _G.Bootstrap.SideServer
 
 -- На клиенте?
 _G.Constant.InClient = not _G.Constant.InServer

@@ -1,11 +1,9 @@
 -- Загрузка сервера
-require("@game/ReplicatedStorage/M_Base")(true)
-
-_G.Base.LoadScript("Server")
-_G.Base.LoadScript("Player")
-_G.Base.LoadScript("Events")
-
-_G.Base.AllLoaded()
+require("@game/ReplicatedStorage/M_Bootstrap")(true, {
+    "Server",
+    "Player",
+    "Events"
+})
 
 _G.Player.SetParams()
 _G.Events.Connect()
