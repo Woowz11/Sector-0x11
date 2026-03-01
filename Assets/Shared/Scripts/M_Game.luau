@@ -22,21 +22,28 @@ _G.Game.CharacterVisual = function(Character, Motors, Lerp : boolean?, DT : numb
     local LerpSpeed = 0
     if Lerp then LerpSpeed = _G.Game.DeltaLerp(DT) end
 
-    local Neck      = Character:FindFirstChild("Neck"      )
     local ColliderD = Character:FindFirstChild("Collider D")
-    local BodyU     = Character:FindFirstChild("Body U"    )
-    local BodyD     = Character:FindFirstChild("Body D"    )
 
-    _G.Joint.MotorInfo_Set(Neck     :FindFirstChild("Motor Head"   ), Motors[1], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(BodyD    :FindFirstChild("Motor Leg L U"), Motors[2], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(BodyD    :FindFirstChild("Motor Leg R U"), Motors[3], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(BodyU    :FindFirstChild("Motor Arm L U"), Motors[4], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(BodyU    :FindFirstChild("Motor Arm R U"), Motors[5], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Head"   ), Motors[1], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Leg L U"), Motors[2], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Leg R U"), Motors[3], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Arm L U"), Motors[4], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Arm R U"), Motors[5], Lerp, LerpSpeed)
     _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Body D" ), Motors[6], Lerp, LerpSpeed)
-    _G.Joint.MotorInfo_Set(BodyD    :FindFirstChild("Motor Body U" ), Motors[7], Lerp, LerpSpeed)
+    _G.Joint.MotorInfo_Set(ColliderD:FindFirstChild("Motor Body U" ), Motors[7], Lerp, LerpSpeed)
 end
 
 -- Delta Lerp для плавной анимации
 _G.Game.DeltaLerp = function(DT : number) : number return math.clamp(DT * 10, 0, 1) end
+
+-- Получает объект у объекта, если нету выдаёт ошибку
+_G.Game.Get = function(Parent, Child)
+    local Result = Parent:FindFirstChild(Child)
+    if Result ~= nil then
+        return Result
+    else
+        _G.Logger.Error("Не найден объект [\"" .. tostring(Child) .. "\"] у [\"" .. tostring(Parent) .. "\"]!")
+    end
+end
 
 return nil

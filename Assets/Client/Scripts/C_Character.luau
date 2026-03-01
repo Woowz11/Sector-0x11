@@ -59,47 +59,47 @@ _G.Character.MoveForce = nil
 _G.Character.ApplyCharacter = function()
     _G.Character.Character = _G.Client.Player.Character
 
-    _G.Character.Collider  = _G.Character.Character:WaitForChild("Collider"  )
-    _G.Character.ColliderD = _G.Character.Character:WaitForChild("Collider D")
+    _G.Character.ColliderD = _G.Game.Get(_G.Character.Character, "Collider D")
+    _G.Character.Collider  = _G.Game.Get(_G.Character.Character, "Collider"  )
 
-    _G.Character.Head  = _G.Character.Character:WaitForChild("Head"   )
-    _G.Character.Neck  = _G.Character.Character:WaitForChild("Neck"   )
-    _G.Character.BodyU = _G.Character.Character:WaitForChild("Body U" )
-    _G.Character.BodyD = _G.Character.Character:WaitForChild("Body D" )
-    _G.Character.ArmRU = _G.Character.Character:WaitForChild("Arm R U")
-    _G.Character.ArmR  = _G.Character.Character:WaitForChild("Arm R"  )
-    _G.Character.ArmRD = _G.Character.Character:WaitForChild("Arm R D")
-    _G.Character.ArmLU = _G.Character.Character:WaitForChild("Arm L U")
-    _G.Character.ArmL  = _G.Character.Character:WaitForChild("Arm L"  )
-    _G.Character.ArmLD = _G.Character.Character:WaitForChild("Arm L D")
-    _G.Character.LegRU = _G.Character.Character:WaitForChild("Leg R U")
-    _G.Character.LegR  = _G.Character.Character:WaitForChild("Leg R"  )
-    _G.Character.LegRD = _G.Character.Character:WaitForChild("Leg R D")
-    _G.Character.LegLU = _G.Character.Character:WaitForChild("Leg L U")
-    _G.Character.LegL  = _G.Character.Character:WaitForChild("Leg L"  )
-    _G.Character.LegLD = _G.Character.Character:WaitForChild("Leg L D")
+    _G.Character.Head  = _G.Game.Get(_G.Character.Character, "Head"   )
+    _G.Character.Neck  = _G.Game.Get(_G.Character.Character, "Neck"   )
+    _G.Character.BodyU = _G.Game.Get(_G.Character.Character, "Body U" )
+    _G.Character.BodyD = _G.Game.Get(_G.Character.Character, "Body D" )
+    _G.Character.ArmRU = _G.Game.Get(_G.Character.Character, "Arm R U")
+    _G.Character.ArmR  = _G.Game.Get(_G.Character.Character, "Arm R"  )
+    _G.Character.ArmRD = _G.Game.Get(_G.Character.Character, "Arm R D")
+    _G.Character.ArmLU = _G.Game.Get(_G.Character.Character, "Arm L U")
+    _G.Character.ArmL  = _G.Game.Get(_G.Character.Character, "Arm L"  )
+    _G.Character.ArmLD = _G.Game.Get(_G.Character.Character, "Arm L D")
+    _G.Character.LegRU = _G.Game.Get(_G.Character.Character, "Leg R U")
+    _G.Character.LegR  = _G.Game.Get(_G.Character.Character, "Leg R"  )
+    _G.Character.LegRD = _G.Game.Get(_G.Character.Character, "Leg R D")
+    _G.Character.LegLU = _G.Game.Get(_G.Character.Character, "Leg L U")
+    _G.Character.LegL  = _G.Game.Get(_G.Character.Character, "Leg L"  )
+    _G.Character.LegLD = _G.Game.Get(_G.Character.Character, "Leg L D")
 
-    _G.Character.Attachment_Eyes = _G.Character.Head:WaitForChild("Eyes")
+    _G.Character.Attachment_Eyes = _G.Game.Get(_G.Character.Head, "Eyes")
 
-    _G.Character.Motor_BodyU    = _G.Character.BodyD    :WaitForChild("Motor Body U"  )
-    _G.Character.Motor_LegLU    = _G.Character.BodyD    :WaitForChild("Motor Leg L U" )
-    _G.Character.Motor_LegRU    = _G.Character.BodyD    :WaitForChild("Motor Leg R U" )
-    _G.Character.Motor_Collider = _G.Character.ColliderD:WaitForChild("Motor Collider")
-    _G.Character.Motor_BodyD    = _G.Character.ColliderD:WaitForChild("Motor Body D"  )
-    _G.Character.Motor_ArmLU    = _G.Character.BodyU    :WaitForChild("Motor Arm L U" )
-    _G.Character.Motor_ArmRU    = _G.Character.BodyU    :WaitForChild("Motor Arm R U" )
-    _G.Character.Motor_Neck     = _G.Character.BodyU    :WaitForChild("Motor Neck"    )
-    _G.Character.Motor_Head     = _G.Character.Neck     :WaitForChild("Motor Head"    )
-    _G.Character.Motor_ArmLD    = _G.Character.ArmL     :WaitForChild("Motor Arm L D" )
-    _G.Character.Motor_ArmL     = _G.Character.ArmLU    :WaitForChild("Motor Arm L"   )
-    _G.Character.Motor_ArmRD    = _G.Character.ArmR     :WaitForChild("Motor Arm R D" )
-    _G.Character.Motor_ArmR     = _G.Character.ArmRU    :WaitForChild("Motor Arm R"   )
-    _G.Character.Motor_LegLD    = _G.Character.LegL     :WaitForChild("Motor Leg L D" )
-    _G.Character.Motor_LegL     = _G.Character.LegLU    :WaitForChild("Motor Leg L"   )
-    _G.Character.Motor_LegRD    = _G.Character.LegR     :WaitForChild("Motor Leg R D" )
-    _G.Character.Motor_LegR     = _G.Character.LegRU    :WaitForChild("Motor Leg R"   )
+    _G.Character.Motor_BodyU    = _G.Game.Get(_G.Character.ColliderD, "Motor Body U"  )
+    _G.Character.Motor_LegLU    = _G.Game.Get(_G.Character.ColliderD, "Motor Leg L U" )
+    _G.Character.Motor_LegRU    = _G.Game.Get(_G.Character.ColliderD, "Motor Leg R U" )
+    _G.Character.Motor_Collider = _G.Game.Get(_G.Character.ColliderD, "Motor Collider")
+    _G.Character.Motor_BodyD    = _G.Game.Get(_G.Character.ColliderD, "Motor Body D"  )
+    _G.Character.Motor_ArmLU    = _G.Game.Get(_G.Character.ColliderD, "Motor Arm L U" )
+    _G.Character.Motor_ArmRU    = _G.Game.Get(_G.Character.ColliderD, "Motor Arm R U" )
+    _G.Character.Motor_Neck     = _G.Game.Get(_G.Character.ColliderD, "Motor Neck"    )
+    _G.Character.Motor_Head     = _G.Game.Get(_G.Character.ColliderD, "Motor Head"    )
+    _G.Character.Motor_ArmLD    = _G.Game.Get(_G.Character.ColliderD, "Motor Arm L D" )
+    _G.Character.Motor_ArmL     = _G.Game.Get(_G.Character.ColliderD, "Motor Arm L"   )
+    _G.Character.Motor_ArmRD    = _G.Game.Get(_G.Character.ColliderD, "Motor Arm R D" )
+    _G.Character.Motor_ArmR     = _G.Game.Get(_G.Character.ColliderD, "Motor Arm R"   )
+    _G.Character.Motor_LegLD    = _G.Game.Get(_G.Character.ColliderD, "Motor Leg L D" )
+    _G.Character.Motor_LegL     = _G.Game.Get(_G.Character.ColliderD, "Motor Leg L"   )
+    _G.Character.Motor_LegRD    = _G.Game.Get(_G.Character.ColliderD, "Motor Leg R D" )
+    _G.Character.Motor_LegR     = _G.Game.Get(_G.Character.ColliderD, "Motor Leg R"   )
 
-    _G.Character.MoveForce = _G.Character.ColliderD:WaitForChild("Move Force")
+    _G.Character.MoveForce = _G.Game.Get(_G.Character.ColliderD, "Move Force")
 
     _G.Client.CreateCamera()
 
@@ -136,6 +136,56 @@ _G.Character.Animate = function(DT : number)
 
     _G.Character.Motor_LegLU.Transform = _G.Character.Motor_LegLU.Transform:Lerp(Rotated * CFrame.Angles(Step, 0, 0), LerpSpeed)
     _G.Character.Motor_LegRU.Transform = _G.Character.Motor_LegRU.Transform:Lerp(Rotated * CFrame.Angles(-Step, 0, 0), LerpSpeed)
+
+local function ConvertMotorLocalSpace(FromMotor: Motor6D, ToMotor: Motor6D): CFrame
+    -- Bind CFrame
+    local FromBind = FromMotor.C0 * FromMotor.C1:Inverse()
+    local ToBind = ToMotor.C0 * ToMotor.C1:Inverse()
+    
+    -- Смещение между From и To
+    local OffsetFromTo = ToBind:Inverse() * FromBind
+    
+    -- Итоговый Transform учитывает Transform ToMotor
+    local NewTransform = ToMotor.Transform * (OffsetFromTo * FromMotor.Transform * OffsetFromTo:Inverse())
+    
+    return NewTransform
+end
+
+-- Новая функция цепочки, использующая ConvertMotorLocalSpace
+local function ApplyMotorChainLocalSpace(FromMotor: Motor6D, Targets: {Motor6D})
+    if not FromMotor then return end
+
+    local CurrentTransform = FromMotor.Transform
+
+    for _, ToMotor in ipairs(Targets) do
+        if ToMotor then
+            -- используем рабочую формулу
+            local NewTransform = ConvertMotorLocalSpace({ Transform = CurrentTransform, C0 = FromMotor.C0, C1 = FromMotor.C1, Part0 = FromMotor.Part0 }, ToMotor)
+            CurrentTransform = NewTransform
+        end
+    end
+
+    -- применяем итог только к FromMotor
+    FromMotor.Transform = CurrentTransform
+end
+
+ApplyMotorChainLocalSpace(_G.Character.Motor_LegL, {
+    _G.Character.Motor_LegLU
+})
+
+ApplyMotorChainLocalSpace(_G.Character.Motor_LegR, {
+    _G.Character.Motor_LegRU
+})
+
+ApplyMotorChainLocalSpace(_G.Character.Motor_LegLD, {
+    _G.Character.Motor_LegLU,
+    _G.Character.Motor_LegL
+})
+
+ApplyMotorChainLocalSpace(_G.Character.Motor_LegRD, {
+    _G.Character.Motor_LegRU,
+    _G.Character.Motor_LegR
+})
 
     _G.Character.Motor_ArmLU.Transform = _G.Character.Motor_ArmLU.Transform:Lerp(Rotated * CFrame.Angles( Idle + -Step, 0, -Idle), LerpSpeed)
     _G.Character.Motor_ArmRU.Transform = _G.Character.Motor_ArmRU.Transform:Lerp(Rotated * CFrame.Angles(-Idle +  Step, 0,  Idle), LerpSpeed)

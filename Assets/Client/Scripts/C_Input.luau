@@ -27,7 +27,10 @@ _G.Input.KeyDown = function(Key : Enum.KeyCode)
     _G.Input.__Keys[Key] = true
 
     if Key == Enum.KeyCode.M then _G.UI.MouseLock = not _G.UI.MouseLock end
+
+    if Key == Enum.KeyCode.C then _G.TEST.TEST = not _G.TEST.TEST end
 end
+_G.TEST = {}
 
 -- Клавиша отжата (ивент)
 _G.Input.KeyUp = function(Key : Enum.KeyCode)

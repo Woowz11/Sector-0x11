@@ -20,7 +20,7 @@ _G.Client.GenerateInfo = function() : table
         [1 --[[Character]]] = {
             [1 --[[Character]]] = _G.Character.Character,
             [2 --[[Motors]]] = {
-                [1 --[[Head]]] = _G.Joint.MotorInfo(_G.Character.Motor_Head),
+                [1 --[[Head]]   ] = _G.Joint.MotorInfo(_G.Character.Motor_Head),
                 [2 --[[Leg L U]]] = _G.Joint.MotorInfo(_G.Character.Motor_LegLU),
                 [3 --[[Leg R U]]] = _G.Joint.MotorInfo(_G.Character.Motor_LegRU),
                 [4 --[[Arm L U]]] = _G.Joint.MotorInfo(_G.Character.Motor_ArmLU),
@@ -41,7 +41,7 @@ end
 
 -- Обновляет камеру
 _G.Client.UpdateCamera = function()
-    _G.Client.Camera.CFrame = _G.Character.Attachment_Eyes.WorldCFrame
+    _G.Client.Camera.CFrame = _G.TEST.TEST and _G.Character.Attachment_Eyes.WorldCFrame * CFrame.new(0, 0, 5) or _G.Character.Attachment_Eyes.WorldCFrame
 end
 
 -- Перебирает всех игроков каждый тик
