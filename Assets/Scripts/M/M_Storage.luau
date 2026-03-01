@@ -5,9 +5,12 @@ _G.Storage = {}
 -- Загруженные модели
 _G.Storage.Prefabs = {}
 
+-- Папка с объектами
+_G.Storage.__FolderObjects = _G.Service.ReplicatedStorage:WaitForChild("Objects")
+
 -- Загружает объект в модели
 _G.Storage.Load = function(Name : string)
-    local Prefab = _G.Service.ReplicatedStorage:FindFirstChild(Name)
+    local Prefab = _G.Storage.__FolderObjects:FindFirstChild(Name)
     if not Prefab then _G.Logger.Error("Не найден префаб [\"" .. Name .. "\"] для загрузки!") end
     _G.Storage.Prefabs[Name] = Prefab
 end

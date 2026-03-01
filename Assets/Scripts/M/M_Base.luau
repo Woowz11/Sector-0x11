@@ -3,8 +3,8 @@ _G.Base = {}
 -- Загрузка всего
 _G.Base.__LoadAll = function(ThatServer : boolean)
     _G.Base.ThatServer = ThatServer
-    _G.Base.__FolderScriptsRS = game:GetService("ReplicatedStorage"):WaitForChild("Scripts")
-    _G.Base.__FolderScripts   = ThatServer and game:GetService("ServerScriptService"):WaitForChild("Scripts") or game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Scripts")
+    _G.Base.__FolderScriptsRS = game:GetService("ReplicatedStorage")
+    _G.Base.__FolderScripts   = ThatServer and game:GetService("ServerScriptService") or game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts")
 
     _G.Base.LoadScript("Table"   , true)
     _G.Base.LoadScript("Service" , true)
