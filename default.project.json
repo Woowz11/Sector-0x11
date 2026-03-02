@@ -3,27 +3,7 @@
   "tree": {
     "$className": "DataModel",
 
-    "ServerScriptService": {
-      "$path": "Assets/Scripts/S",
-
-      "Bootstrap": {
-        "$path": "Assets/Scripts/Bootstrap.server.luau"
-      }
-    },
-
-    "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "$path": "Assets/Scripts/C",
-
-        "Bootstrap": {
-          "$path": "Assets/Scripts/Bootstrap.client.luau"
-        }
-      }
-    },
-
     "ReplicatedStorage": {
-      "$path": "Assets/Scripts/M",
-
       "Objects": {
         "$path": "Assets/Objects/Storage"
       }
