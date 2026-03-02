@@ -6,8 +6,7 @@ _G.Events = {}
 _G.Events.Connect = function()
     -- Вызывается каждый кадр
     _G.Service.Run.Heartbeat:Connect(function(DT : number)
-        _G.Life.Update(DT)
-        _G.Client.ForPlayers(DT)
+        _G.Client.Update(DT)
 
         _G.Events.__Timer01Sec += DT
         if _G.Events.__Timer01Sec >= 0.1 then
@@ -19,8 +18,7 @@ _G.Events.Connect = function()
 
     -- Вызывается каждый кадр рендера
     _G.Service.Run.RenderStepped:Connect(function()
-        _G.Input.MouseUpdate()
-        _G.UI.Update()
+        _G.Client.UpdateGraphic()
     end)
 
     -- Клавиша нажата

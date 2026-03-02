@@ -14,6 +14,19 @@ _G.Client.Camera = workspace.CurrentCamera
 -- Информация об сервере
 _G.Client.ServerInfo = {}
 
+-- Обновляет клиент
+_G.Client.Update = function(DT : number)
+    _G.Player.Update(DT)
+
+    _G.Client.ForPlayers(DT)
+end
+
+-- Обновляет клиент каждый кадр
+_G.Client.UpdateGraphic = function()
+    _G.Input.MouseUpdate()
+    _G.UI.Update()
+end
+
 -- Создаёт информацию об игроке
 _G.Client.GenerateInfo = function() : table
     return {
@@ -30,18 +43,6 @@ _G.Client.GenerateInfo = function() : table
             }
         }
     }
-end
-
--- Создаёт камеру
-_G.Client.CreateCamera = function()
-    _G.Client.Camera.CameraType = Enum.CameraType.Scriptable
-    _G.Client.Camera.CameraSubject = nil
-    _G.Client.Camera.FieldOfView = 90
-end
-
--- Обновляет камеру
-_G.Client.UpdateCamera = function()
-    _G.Client.Camera.CFrame = _G.TEST.TEST and _G.Player.Attachment_Eyes.WorldCFrame * CFrame.new(0, 0, 5) or _G.Player.Attachment_Eyes.WorldCFrame
 end
 
 -- Перебирает всех игроков каждый тик

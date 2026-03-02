@@ -2,6 +2,8 @@ _G.Animation = {}
 
 -- Анимирует персонажа
 _G.Animation.Animate = function(DT : number)
+    --[[
+
     _G.Animation.Animation_LifeTimer += DT
 
     if _G.Life.Moving then
@@ -105,7 +107,7 @@ ApplyMotorChainLocalSpace(_G.Player.Motor_LegRD, {
         _G.Animation.Animation_BodyRotation = CFrame.Angles(0, _G.Life.BodyYaw, 0)
     else
         _G.Animation.Animation_BodyRotation = _G.Animation.Animation_BodyRotation:Lerp(CFrame.Angles(0, _G.Life.BodyYaw, 0), LerpSpeed)
-    end
+    end]]
 end
 
 -- Таймер ходьбы

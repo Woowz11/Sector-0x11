@@ -9,8 +9,8 @@ require("@game/ReplicatedStorage/M_Bootstrap")(false, {
     "Animation",
     "Events",
     "Life"
-})
-
-_G.UI.DisableCoreUI()
-_G.Events.Connect()
-_G.Light.DefaultLight()
+}, function()
+    _G.UI.DisableCoreUI()
+    _G.Events.Connect()
+    _G.Light.DefaultLight()
+end)

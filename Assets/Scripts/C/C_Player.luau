@@ -1,5 +1,29 @@
 _G.Player = {}
 
+-- Обновляет игрока
+_G.Player.Update = function(DT : number)
+    if not _G.Life.CanUpdate() then return end
+
+    _G.Life.Update(DT)
+
+    _G.Life.Move()
+    _G.Animation.Animate(DT)
+    _G.Player.ApplyTransform()
+    _G.Player.UpdateCamera()
+end
+
+-- Создаёт камеру
+_G.Player.CreateCamera = function()
+    _G.Client.Camera.CameraType = Enum.CameraType.Scriptable
+    _G.Client.Camera.CameraSubject = nil
+    _G.Client.Camera.FieldOfView = 90
+end
+
+-- Обновляет камеру
+_G.Player.UpdateCamera = function()
+    _G.Client.Camera.CFrame = _G.TEST.TEST and _G.Player.Attachment_Eyes.WorldCFrame * CFrame.new(0, 0, 5) or _G.Player.Attachment_Eyes.WorldCFrame
+end
+
 -- Персонаж загружен?
 _G.Player.Loaded = false
 
@@ -99,7 +123,7 @@ _G.Player.ApplyCharacter = function()
 
     _G.Player.MoveForce = _G.Game.Get(_G.Player.ColliderD, "Move Force")
 
-    _G.Client.CreateCamera()
+    _G.Player.CreateCamera()
 
     _G.Player.Loaded = true
 end
@@ -110,9 +134,9 @@ _G.Player.ApplyTransform = function()
 
     _G.Player.ColliderD.CFrame = CFrame.new(_G.Player.ColliderD.Position) * CharacterRotation
 
-    _G.Player.Motor_BodyD.Transform = CharacterRotation:Inverse() * _G.Animation.Animation_BodyRotation
+    _G.Player.Motor_BodyD.Transform = _G.Animation.Animation_BodyRotation
 
-    _G.Player.Motor_Head.Transform = _G.Player.Motor_BodyD.Transform.Rotation:Inverse() * _G.Player.Motor_BodyU.Transform.Rotation:Inverse() * _G.Player.Motor_Neck.Transform.Rotation:Inverse() * CFrame.Angles(_G.Life.HeadPitch, 0, 0)
+    _G.Player.Motor_Head.Transform = CFrame.Angles(_G.Life.HeadPitch, 0, 0)
 end
 
 return nil

@@ -1,7 +1,7 @@
 _G.Bootstrap = {}
 
 -- Загрузка остальных скриптов
-return function(SideServer : boolean, Scripts : table)
+return function(SideServer : boolean, Scripts : table, Function_LoadOther)
     _G.Bootstrap.SideServer = SideServer
     
     local Folder_ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -43,6 +43,7 @@ return function(SideServer : boolean, Scripts : table)
         _G.Logger.Info("[ ----------- [ Скрипты загружены ] ----------- ]")
 
         _G.Game.Load()
+        Function_LoadOther()
     end
 
     local Load_Other = function()

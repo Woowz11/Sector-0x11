@@ -32,6 +32,8 @@
 |Input||
 |UI||
 |Light||
-|Character||
+|Player||
+|Movement||
+|Animation||
 |Events||
 |Life||
