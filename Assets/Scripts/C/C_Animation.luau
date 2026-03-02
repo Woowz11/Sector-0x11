@@ -6,19 +6,19 @@ _G.Animation.Animate = function(DT : number)
 
     _G.Animation.Animation_LifeTimer += DT
 
-    if _G.Life.Moving then
-        _G.Animation.Animation_WalkTimer += DT * _G.Life.SpeedFinal * 0.5
+    if _G.Movement.Moving then
+        _G.Animation.Animation_WalkTimer += DT * _G.Movement.SpeedFinal * 0.5
     else
         _G.Animation.Animation_WalkTimer = 0
     end
 
-    local WalkBack = _G.Life.MovingDirection.Y < 0 and -1 or 1
+    local WalkBack = _G.Movement.MovingDirection.Y < 0 and -1 or 1
 
     local Yaw = 0
-    local WalkFront = _G.Life.MovingDirection.Y ~= 0 and 30 or 60
-    if _G.Life.MovingDirection.X < 0 then
+    local WalkFront = _G.Movement.MovingDirection.Y ~= 0 and 30 or 60
+    if _G.Movement.MovingDirection.X < 0 then
         Yaw = math.rad( WalkFront * WalkBack)
-    elseif _G.Life.MovingDirection.X > 0 then
+    elseif _G.Movement.MovingDirection.X > 0 then
         Yaw = math.rad(-WalkFront * WalkBack)
     end
 
@@ -90,23 +90,23 @@ ApplyMotorChainLocalSpace(_G.Player.Motor_LegRD, {
 
     local ForceInstant = false
     local Limit = math.rad(45)
-    if _G.Life.Moving then
-        _G.Life.BodyYaw = _G.Life.CharacterYaw
+    if _G.Movement.Moving then
+        _G.Movement.BodyYaw = _G.Movement.CharacterYaw
     end
 
-    local YawDifference = _G.Life.CharacterYaw - _G.Life.BodyYaw
+    local YawDifference = _G.Movement.CharacterYaw - _G.Movement.BodyYaw
 
     if math.abs(YawDifference) > Limit then
         local Excess = YawDifference - (Limit * math.sign(YawDifference))
 
-        _G.Life.BodyYaw += Excess
+        _G.Movement.BodyYaw += Excess
         ForceInstant = true
     end
 
     if ForceInstant then
-        _G.Animation.Animation_BodyRotation = CFrame.Angles(0, _G.Life.BodyYaw, 0)
+        _G.Animation.Animation_BodyRotation = CFrame.Angles(0, _G.Movement.BodyYaw, 0)
     else
-        _G.Animation.Animation_BodyRotation = _G.Animation.Animation_BodyRotation:Lerp(CFrame.Angles(0, _G.Life.BodyYaw, 0), LerpSpeed)
+        _G.Animation.Animation_BodyRotation = _G.Animation.Animation_BodyRotation:Lerp(CFrame.Angles(0, _G.Movement.BodyYaw, 0), LerpSpeed)
     end]]
 end
 

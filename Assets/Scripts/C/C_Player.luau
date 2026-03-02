@@ -6,7 +6,7 @@ _G.Player.Update = function(DT : number)
 
     _G.Life.Update(DT)
 
-    _G.Life.Move()
+    _G.Movement.Move()
     _G.Animation.Animate(DT)
     _G.Player.ApplyTransform()
     _G.Player.UpdateCamera()
@@ -130,13 +130,13 @@ end
 
 -- Применяет позиции и повороты
 _G.Player.ApplyTransform = function()
-    local CharacterRotation = CFrame.Angles(0, _G.Life.CharacterYaw, 0)
+    local CharacterRotation = CFrame.Angles(0, _G.Movement.CharacterYaw, 0)
 
     _G.Player.ColliderD.CFrame = CFrame.new(_G.Player.ColliderD.Position) * CharacterRotation
 
     _G.Player.Motor_BodyD.Transform = _G.Animation.Animation_BodyRotation
 
-    _G.Player.Motor_Head.Transform = CFrame.Angles(_G.Life.HeadPitch, 0, 0)
+    _G.Player.Motor_Head.Transform = CFrame.Angles(_G.Movement.HeadPitch, 0, 0)
 end
 
 return nil

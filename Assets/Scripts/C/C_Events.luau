@@ -39,7 +39,7 @@ _G.Events.Connect = function()
     _G.Service.UserInputService.InputChanged:Connect(function(Input)
         if Input.UserInputType == Enum.UserInputType.MouseMovement and _G.Service.UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
             if Input.Delta.X == 0 and Input.Delta.Y == 0 then return end
-            _G.Life.MouseMoving(Vector2.new(Input.Delta.X, Input.Delta.Y))
+            _G.Movement.MouseMoving(Vector2.new(Input.Delta.X, Input.Delta.Y))
         end
     end)
 

@@ -3,6 +3,7 @@
 _G.Input = {}
 
 --[[
+
 УПРАВЛЕНИЕ:
 
 W,S,A,D - Ходьба
@@ -51,7 +52,7 @@ _G.Input.MouseUpdate = function()
     _G.Service.UserInputService.MouseBehavior = _G.Input.MouseBehaviour
 
     if (Delta.X == 0 and Delta.Y == 0) or _G.Service.UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then return end
-    _G.Life.MouseMoving(Delta)
+    _G.Movement.MouseMoving(Delta)
 end
 _G.Input.__MouseUpdate_LastMousePosition = _G.Input.MousePosition
 
