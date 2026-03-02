@@ -1,0 +1,38 @@
+{
+	"name": "Sector-0x11",
+	"tree": {
+		"$className": "DataModel",
+
+		"Workspace": {
+			"Map": {
+				"$path": "Assets/Object/Server/Map.rbxm"
+			}
+		},
+
+		"StarterGui": {
+			"UI": {
+				"$path": "Assets/Object/Client/UI.rbxm"
+			}
+		},
+
+		"ReplicatedStorage": {
+			"Object": {
+				"$path": "Assets/Object/Replicated"
+			},
+
+			"Script": {
+				"$path": "Assets/Script/Replicated"
+			}
+		},
+
+		"ServerScriptService": {
+			"$path": "Assets/Script/Server"
+		},
+
+		"StarterPlayer": {
+			"StarterPlayerScripts": {
+				"$path": "Assets/Script/Client"
+			}
+		}
+	}
+}
