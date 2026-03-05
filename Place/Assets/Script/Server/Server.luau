@@ -15,8 +15,8 @@ _G.Server = {
 
         _G.Logger.Info("Сервер запущен!")
 
-        _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.Test, function(Player : Player, Data)
-            _G.Logger.Info(Data)
+        _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.ClientReady, function(Player : Player)
+            _G.Events.Event_PlayerAdded_Sync(Player)
         end)
     end,
 
@@ -27,8 +27,13 @@ _G.Server = {
 
     -- Создаёт игрока
     CreatePlayer = function(Player : Player)
-        Player.Character = _G.Character.CreateCharacter_Player(Player)
-        Player.Character.Parent = _G.Game.Folders.Players
+        local Character = _G.Character.CreateCharacter_Player(Player)
+        Character:SetAttribute("User", Player.UserId)
+        Character.Parent = _G.Game.Folders.Players
+
+        _G.Net.SetPhysicOwner(Character, Player)
+
+        _G.Net.Send_StC(Player, _G.Enum.PacketID_StC.CharacterCreated, Character)
     end
 }
 

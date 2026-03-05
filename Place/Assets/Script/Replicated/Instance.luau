@@ -25,7 +25,7 @@ _G.Instance = {
         else
             return Parent:WaitForChild(Name)
         end
-    end
+    end,
 
 }
 

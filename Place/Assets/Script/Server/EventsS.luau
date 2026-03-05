@@ -27,15 +27,22 @@ _G.Events = {
     -- Вызывается когда новый игрок добавился
     Event_PlayerAdded = function(Player : Player)
         _G.Value.Game_Players[Player.UserId] = Player
-        _G.Logger.Info(Player.Name .. " зашёл!")
-
-        _G.Server.PlayerJoin(Player)
+        _G.Logger.Info(Player.Name .. " пытается зайти!")
     end,
 
     -- Вызывается когда игрок удаляется
     Event_PlayerRemoving = function(Player : Player)
-        _G.Value.Game_Players[Player.UserId] = nil
+        _G.Value.Game_Players     [Player.UserId] = nil
+        _G.Value.Game_Players_Sync[Player.UserId] = nil
         _G.Logger.Info(Player.Name .. " вышел!")
+    end,
+
+    -- Вызывается когда новый игрок добавился (синхронизировано)
+    Event_PlayerAdded_Sync = function(Player : Player)
+        _G.Value.Game_Players_Sync[Player.UserId] = Player
+        _G.Logger.Info(Player.Name .. " зашёл!")
+
+        _G.Server.PlayerJoin(Player)
     end,
 
     -- Соеденяет ивенты

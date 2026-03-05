@@ -10,6 +10,7 @@
 |Logger|_G.Logger|Отправляет сообщения в консоль|
 |Resource|_G.Resource|Отвечает за ресурсы|
 |Instance|_G.Instance|Работа с Instance объектами|
+|Physic|_G.Physic|Работа с физикой и партами|
 |Character|_G.Character|Для работы с персонажем|
 |Net|_G.Net|Синхронизация между сервером и клиентом|
 
@@ -26,4 +27,5 @@
 |-|-|-|
 |Events|_G.Events|Клиентские ивенты|
 |Interface|_G.Interface|Работа с интерфейсом|
+|Render|_G.Render|Отвечает за рендер, камеру|
 |Client|_G.Client|Отвечает за клиент|

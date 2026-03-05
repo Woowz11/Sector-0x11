@@ -16,7 +16,7 @@ _G.Events = {
 
     -- Вызывается каждый кадр при рендере
     Event_Render = function(DeltaTime : number)
-        
+        _G.Render.Render(DeltaTime)
     end,
 
     -- Вызывается каждый раз при заканчивании симуляции физики
