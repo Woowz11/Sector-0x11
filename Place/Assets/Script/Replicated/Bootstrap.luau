@@ -37,6 +37,8 @@ return function(ServerSide : boolean, StartTime : number, Scripts : table)
             if Script == "Value" then
                 _G.Value.Constant_ServerSide =     ServerSide
                 _G.Value.Constant_ClientSide = not ServerSide
+
+                _G.Value.Constant_StartTime = StartTime
             end
         end
     --#endregion

@@ -5,6 +5,6 @@
 -- Запуск клиента (НЕ ИЗМЕНЯТЬ)
 
 local StartTime = os.clock()
-require("@game/ReplicatedStorage/Script/Bootstrap")(false, StartTime, { "Client" })
+require("@game/ReplicatedStorage/Script/Bootstrap")(false, StartTime, { "EventsC", "Client" })
 
 _G.Client.Launch()

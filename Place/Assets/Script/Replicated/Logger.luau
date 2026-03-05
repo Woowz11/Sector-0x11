@@ -19,6 +19,11 @@ _G.Logger = {
         return _G.Logger.__Prefix .. Message
     end,
 
+    -- Системное сообщение (отображается в любом случае)
+    System = function(... : any)
+        print(_G.Logger.__Message(...))
+    end,
+
     -- Информационное сообщение
     Info = function(... : any)
         print(_G.Logger.__Message(...))
