@@ -1,6 +1,5 @@
-print("server")
+--!strict
+--!optimize 2
+--!native
 
-require("./test")
-
-print(test)
-print(_G.test)
+require("@game/ReplicatedStorage/Script/Bootstrap")(true)
