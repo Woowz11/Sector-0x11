@@ -3,7 +3,7 @@
 --!native
 
 return function(ServerSide : boolean, StartTime : number, Scripts : table)
-    local Scripts_Replicated = { "Value" }
+    local Scripts_Replicated = { "Value", "Logger" }
 
     print("<—————————— ( Загрузка " .. (ServerSide and "S" or "C") .. " ) ——————————>")
     print("")
@@ -33,6 +33,11 @@ return function(ServerSide : boolean, StartTime : number, Scripts : table)
         TotalLoadTime += LoadTime
         for _, Script in ipairs(Scripts_Replicated) do
             Load(Script, "@game/ReplicatedStorage/Script", "🟩")
+
+            if Script == "Value" then
+                _G.Value.Constant_ServerSide =     ServerSide
+                _G.Value.Constant_ClientSide = not ServerSide
+            end
         end
     --#endregion
 
@@ -42,9 +47,6 @@ return function(ServerSide : boolean, StartTime : number, Scripts : table)
             Load(Script, Folder, ServerSide and "🟧" or "🟦")
         end
     --#endregion
-
-    _G.Value.Constant_ServerSide =     ServerSide
-    _G.Value.Constant_ClientSide = not ServerSide
 
     print("")
     print("<——————————— ( " .. string.format("%.6f", TotalLoadTime) .. " ) ———————————>")

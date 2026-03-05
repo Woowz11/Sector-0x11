@@ -2,11 +2,13 @@
 --!optimize 2
 --!native
 
-_G.Client = {}
+_G.Client = {
 
--- Запускает клиент
-_G.Client.Launch = function()
-    print("client")
-end
+    -- Запускает клиент
+    Launch = function()
+        _G.Logger.Info("client")
+    end
+
+}
 
 return nil

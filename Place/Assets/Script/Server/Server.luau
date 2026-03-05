@@ -2,11 +2,13 @@
 --!optimize 2
 --!native
 
-_G.Server = {}
+_G.Server = {
 
--- Запускает сервер
-_G.Server.Launch = function()
-    print("server")
-end
+    -- Запускает сервер
+    Launch = function()
+        _G.Logger.Info("server")
+    end
+
+}
 
 return nil
