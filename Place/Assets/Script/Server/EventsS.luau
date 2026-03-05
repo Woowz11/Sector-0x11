@@ -28,6 +28,8 @@ _G.Events = {
     Event_PlayerAdded = function(Player : Player)
         _G.Value.Game_Players[Player.UserId] = Player
         _G.Logger.Info(Player.Name .. " зашёл!")
+
+        _G.Server.PlayerJoin(Player)
     end,
 
     -- Вызывается когда игрок удаляется

@@ -6,7 +6,12 @@
 |-|-|-|
 |Bootstrap|~|Запускает загрузку других скриптов|
 |Value|_G.Value|Различные значения|
+|Enum|_G.Enum|Различные enum|
 |Logger|_G.Logger|Отправляет сообщения в консоль|
+|Resource|_G.Resource|Отвечает за ресурсы|
+|Instance|_G.Instance|Работа с Instance объектами|
+|Character|_G.Character|Для работы с персонажем|
+|Net|_G.Net|Синхронизация между сервером и клиентом|
 
 ## Server
 

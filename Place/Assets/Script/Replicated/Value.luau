@@ -6,6 +6,8 @@ _G.Value = {
     Constant_Version = "0.0.3",
     Constant_Name    = "Sector 0x11",
 
+    Debug_Log_ResourceLoading = true,
+
     Serivce_Game = game,
 
     Service_ReplicatedStorage = game:GetService("ReplicatedStorage"),
@@ -34,6 +36,13 @@ type G_Value = {
 
     --#endregion
 
+    --#region Отладка
+
+        -- Показывает загрузку ресурсов
+        Debug_Log_ResourceLoading : boolean,
+
+    --#endregion
+
     --#region Сервисы
 
         -- Папка "ReplicatedStorage"
@@ -58,12 +67,21 @@ type G_Value = {
 
     --#region Сервер
 
+        -- бебе баба
+
     --#endregion
 
     --#region Игра
 
         -- Игроки на плейсе
-        Game_Players : {[number] : Player}
+        Game_Players : {[number] : Player},
+
+    --#endregion
+
+    --#region Ресурсы
+
+        -- Объект тело игрока
+        Resource_Character : Instance
 
     --#endregion
 }

@@ -27,6 +27,10 @@ _G.Logger = {
     -- Информационное сообщение
     Info = function(... : any)
         print(_G.Logger.__Message(...))
+    end,
+
+    Error = function(... : any)
+        error(_G.Logger.__Message(...))
     end
 }
 

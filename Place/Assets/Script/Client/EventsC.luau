@@ -11,7 +11,7 @@ _G.Events = {
 
     -- Вызывается при закрытии клиента
     Event_ClientClose = function()
-        _G.Logger.Info("Клиент вышел!")
+        _G.Client.Stopping()
     end,
 
     -- Вызывается каждый кадр при рендере

@@ -3,10 +3,10 @@
 --!native
 
 return function(ServerSide : boolean, StartTime : number, Scripts : table)
-    local Scripts_Replicated = { "Value", "Logger" }
+    local Scripts_Replicated = { "Value", "Enum", "Logger", "Resource", "Game", "Instance", "Character", "Net" }
 
     print("<—————————— ( Загрузка " .. (ServerSide and "S" or "C") .. " ) ——————————>")
-    print("")
+    print("↓")
 
     -- Общая загрузка по времени
     local TotalLoadTime : number = 0
@@ -50,6 +50,9 @@ return function(ServerSide : boolean, StartTime : number, Scripts : table)
         end
     --#endregion
 
-    print("")
+    print("↑")
     print("<——————————— ( " .. string.format("%.6f", TotalLoadTime) .. " ) ———————————>")
+    print("")
+
+    _G.Game.Launch()
 end
