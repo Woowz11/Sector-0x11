@@ -2,22 +2,44 @@
 --!optimize 2
 --!native
 
-return function(ServerSide : boolean)
+return function(ServerSide : boolean, StartTime : number, Scripts : table)
     local Scripts_Replicated = { "Value" }
 
     print("<—————————— ( Загрузка " .. (ServerSide and "S" or "C") .. " ) ——————————>")
     print("")
 
+    -- Общая загрузка по времени
+    local TotalLoadTime : number = 0
+
+    -- Создаёт сообщение об загрузке
+    local Message = function(Script : string, Type : string, LoadTime : number) return Type .. " " .. string.format("%.6f", LoadTime) .. " | " .. Script end
+
     -- Загружает скрипт
-    local Load = function(Script : string, Parent : string)
-        print(Script)
+    local Load = function(Script : string, Parent : string, Type : string)
+        local StartTime = os.clock()
+
         require(Parent .. "/" .. Script)
+        
+        local EndTime = os.clock()
+        local LoadTime = EndTime - StartTime
+        print(Message(Script, Type, LoadTime))
+
+        TotalLoadTime += LoadTime
     end
 
     --#region Загрузка скриптов из Replicated
-        print("Bootstrap") -- Bootstrap типо загрузился
+        local LoadTime = os.clock() - StartTime
+        print(Message("Bootstrap", "🟩", LoadTime)) -- Bootstrap типо загрузился
+        TotalLoadTime += LoadTime
         for _, Script in ipairs(Scripts_Replicated) do
-            Load(Script, "@game/ReplicatedStorage/Script")
+            Load(Script, "@game/ReplicatedStorage/Script", "🟩")
+        end
+    --#endregion
+
+    --#region Загрузка скриптов из Server/Client
+        local Folder = ServerSide and "@game/ServerScriptService" or "@game/StarterPlayer/StarterPlayerScripts"
+        for _, Script in ipairs(Scripts) do
+            Load(Script, Folder, ServerSide and "🟧" or "🟦")
         end
     --#endregion
 
@@ -25,5 +47,5 @@ return function(ServerSide : boolean)
     _G.Value.Constant_ClientSide = not ServerSide
 
     print("")
-    print("<————————————————————————————————————>")
+    print("<——————————— ( " .. string.format("%.6f", TotalLoadTime) .. " ) ———————————>")
 end

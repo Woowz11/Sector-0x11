@@ -2,4 +2,7 @@
 --!optimize 2
 --!native
 
-require("@game/ReplicatedStorage/Script/Bootstrap")(true)
+local StartTime = os.clock()
+require("@game/ReplicatedStorage/Script/Bootstrap")(true, StartTime, { "Server" })
+
+_G.Server.Launch()
