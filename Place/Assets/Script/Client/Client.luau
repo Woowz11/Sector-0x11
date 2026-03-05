@@ -12,6 +12,8 @@ _G.Client = {
 
         _G.Events.ConnectEvents()
 
+        _G.Interface.Launch()
+
         _G.Logger.Info("Клиент запущен!")
     end
 

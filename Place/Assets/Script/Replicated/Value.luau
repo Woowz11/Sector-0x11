@@ -10,7 +10,10 @@ _G.Value = {
 
     Service_ReplicatedStorage = game:GetService("ReplicatedStorage"),
     Service_Players           = game:GetService("Players"          ),
-    Service_Run               = game:GetService("RunService"       )
+    Service_Run               = game:GetService("RunService"       ),
+    Service_StarterUI         = game:GetService("StarterGui"       ),
+
+    Game_Players = {}
 } :: G_Value
 
 type G_Value = {
@@ -41,13 +44,26 @@ type G_Value = {
         Service_Run : RunService,
         -- Игра
         Serivce_Game : DataModel,
+        -- Папка "StarterGUI"
+        Service_StarterUI : StarterGui,
 
     --#endregion
 
     --#region Клиент
 
         -- Клиентский игрок
-        Client_Player : Player
+        Client_Player : Player,
+
+    --#endregion
+
+    --#region Сервер
+
+    --#endregion
+
+    --#region Игра
+
+        -- Игроки на плейсе
+        Game_Players : {[number] : Player}
 
     --#endregion
 }

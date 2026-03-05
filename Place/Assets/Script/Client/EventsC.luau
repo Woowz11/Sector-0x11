@@ -29,13 +29,26 @@ _G.Events = {
         
     end,
 
+    -- Вызывается когда новый игрок добавился
+    Event_PlayerAdded = function(Player : Player)
+        _G.Value.Game_Players[Player.UserId] = Player
+    end,
+
+    -- Вызывается когда игрок удаляется
+    Event_PlayerRemoving = function(Player : Player)
+        _G.Value.Game_Players[Player.UserId] = nil
+    end,
+
     -- Соеденяет ивенты
     ConnectEvents = function()
         _G.Value.Service_Run.RenderStepped :Connect(_G.Events.Event_Render   )
         _G.Value.Service_Run.Heartbeat     :Connect(_G.Events.Event_Update   )
         _G.Value.Service_Run.Stepped       :Connect(_G.Events.Event_PreUpdate)
 
+        _G.Value.Service_Players.PlayerAdded:Connect(_G.Events.Event_PlayerAdded)
         _G.Value.Service_Players.PlayerRemoving:Connect(function(Player : Player)
+            _G.Events.Event_PlayerRemoving(Player)
+
             if Player == _G.Value.Client_Player then _G.Events.Event_ClientClose() end
         end)
 
