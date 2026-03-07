@@ -36,7 +36,7 @@ _G.Net = {
 
         if _G.Value.Constant_ServerSide then
             _G.Net.RemoteEvent_CtS.OnServerEvent:Connect(function(Player : Player, PacketID : number, Data : any)
-                if _G.Value.Debug_Log_PacketGet then _G.Logger.Info("Получен   пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
+                if _G.Value.Debug_Log_PacketGet then _G.Logger.Debug("Получен   пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
                 local Handler = _G.Net.Handlers_CtS[PacketID]
                 if Handler then
                     Handler(Player, Data)
@@ -46,7 +46,7 @@ _G.Net = {
             end)
         else
             _G.Net.RemoteEvent_StC.OnClientEvent:Connect(function(PacketID : number, Data : any)
-                if _G.Value.Debug_Log_PacketGet then _G.Logger.Info("Получен   пакет [" .. Enum_PacketID_StC_Invert[PacketID] .. "] S🟧 → C🟦 | " .. tostring(Data)) end
+                if _G.Value.Debug_Log_PacketGet then _G.Logger.Debug("Получен   пакет [" .. Enum_PacketID_StC_Invert[PacketID] .. "] S🟧 → C🟦 | " .. tostring(Data)) end
                 local Handler = _G.Net.Handlers_StC[PacketID]
                 if Handler then
                     Handler(Data)
@@ -60,14 +60,14 @@ _G.Net = {
     -- Сервер отправляет пакет клиенту
     Send_StC = function(Player : Player, PacketID : number, Data : any)
         if _G.Value.Constant_ClientSide then _G.Logger.Error("Невозможно отправить пакет StC [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на клиенте!") end
-        if _G.Value.Debug_Log_PacketSend then _G.Logger.Info("Отправлен пакет [" .. Enum_PacketID_StC_Invert[PacketID] .. "] S🟧 → C🟦 | " .. tostring(Data)) end
+        if _G.Value.Debug_Log_PacketSend then _G.Logger.Debug("Отправлен пакет [" .. Enum_PacketID_StC_Invert[PacketID] .. "] S🟧 → C🟦 | " .. tostring(Data)) end
         _G.Net.RemoteEvent_StC:FireClient(Player, PacketID, Data)
     end,
 
     -- Клиент отправляет пакет серверу
     Send_CtS = function(PacketID : number, Data : any)
         if _G.Value.Constant_ServerSide then _G.Logger.Error("Невозможно отправить пакет CtS [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на сервере!") end
-        if _G.Value.Debug_Log_PacketSend then _G.Logger.Info("Отправлен пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
+        if _G.Value.Debug_Log_PacketSend then _G.Logger.Debug("Отправлен пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
         _G.Net.RemoteEvent_CtS:FireServer(PacketID, Data)
     end,
 

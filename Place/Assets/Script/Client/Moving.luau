@@ -1,0 +1,23 @@
+--!strict
+--!optimize 2
+--!native
+
+_G.Moving = {
+
+    -- Обновляет движения
+    Update = function(DT : number)
+        local W = _G.Input.KeyPressed(Enum.KeyCode.W)
+        local S = _G.Input.KeyPressed(Enum.KeyCode.S)
+        local D = _G.Input.KeyPressed(Enum.KeyCode.D)
+        local A = _G.Input.KeyPressed(Enum.KeyCode.A)
+
+        _G.Value.Client_MovingAxis = Vector2.new(((W and S) and 0 or (W and 1 or (S and -1 or 0))), ((D and A) and 0 or (D and 1 or (A and -1 or 0))))
+        
+        _G.Value.Client_MovingSpeed = _G.Input.KeyPressed(Enum.KeyCode.LeftShift) and 30 or 10
+
+        _G.Value.Client_MoveForce.VectorVelocity = Vector3.new(_G.Value.Client_MovingAxis.Y * _G.Value.Client_MovingSpeed, 0, -_G.Value.Client_MovingAxis.X * _G.Value.Client_MovingSpeed)
+    end
+
+}
+
+return nil

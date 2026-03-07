@@ -9,7 +9,7 @@ _G.Resource = {
 
     -- Загружает ресурс
     Load = function(Object : string) : Instance
-        if _G.Value.Debug_Log_ResourceLoading then _G.Logger.Info("Загрузка ресурса [\"" .. Object .. "\"]...") end
+        if _G.Value.Debug_Log_ResourceLoading then _G.Logger.Debug("Загрузка ресурса [\"" .. Object .. "\"]...") end
         local Object__ = _G.Resource.__Object_Folder:FindFirstChild(Object)
         if Object__ == nil then _G.Logger.Error("Не найден ресурс [\"" .. Object .. "\"]!") end
         return Object__

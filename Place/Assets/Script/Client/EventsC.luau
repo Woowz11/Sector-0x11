@@ -16,12 +16,13 @@ _G.Events = {
 
     -- Вызывается каждый кадр при рендере
     Event_Render = function(DeltaTime : number)
-        _G.Render.Render(DeltaTime)
+        _G.Client.Update_Render(DeltaTime)
+        _G.Render.       Render(DeltaTime)
     end,
 
     -- Вызывается каждый раз при заканчивании симуляции физики
     Event_Update = function(DeltaTime : number)
-        
+        _G.Client.Update(DeltaTime)
     end,
 
     -- Вызывается каждый раз перед заканчивании симуляции физики
@@ -39,6 +40,25 @@ _G.Events = {
         _G.Value.Game_Players[Player.UserId] = nil
     end,
 
+    -- Действие управление начинается
+    Event_InputBegan = function(Input : InputObject, GameProcessedEvent : boolean)
+        if Input.UserInputType == Enum.UserInputType.Keyboard then
+            _G.Input.Event_KeyPressDown(Input.KeyCode)
+        end
+    end,
+
+    -- Действие управление изменилось
+    Event_InputChanged = function(Input : InputObject, GameProcessedEvent : boolean)
+
+    end,
+
+    -- Действие управление заканчивается
+    Event_InputEnded = function(Input : InputObject, GameProcessedEvent : boolean)
+        if Input.UserInputType == Enum.UserInputType.Keyboard then
+            _G.Input.Event_KeyPressUp(Input.KeyCode)
+        end
+    end,
+
     -- Соеденяет ивенты
     ConnectEvents = function()
         _G.Value.Service_Run.RenderStepped :Connect(_G.Events.Event_Render   )
@@ -51,6 +71,10 @@ _G.Events = {
 
             if Player == _G.Value.Client_Player then _G.Events.Event_ClientClose() end
         end)
+
+        _G.Value.Service_UserInput.InputBegan  :Connect(_G.Events.Event_InputBegan  )
+        _G.Value.Service_UserInput.InputChanged:Connect(_G.Events.Event_InputChanged)
+        _G.Value.Service_UserInput.InputEnded  :Connect(_G.Events.Event_InputEnded  )
 
         _G.Logger.Info("Клиентские ивенты соеденены!")
     end

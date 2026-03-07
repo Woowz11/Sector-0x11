@@ -28,4 +28,6 @@
 |Events|_G.Events|Клиентские ивенты|
 |Interface|_G.Interface|Работа с интерфейсом|
 |Render|_G.Render|Отвечает за рендер, камеру|
+|Input|_G.Input|Отвечает за нажатие клавиш и мышь|
+|Moving|_G.Moving|Движение игрока|
 |Client|_G.Client|Отвечает за клиент|

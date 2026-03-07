@@ -7,7 +7,7 @@ _G.Logger = {
     __Prefix = (_G.Value.Constant_ServerSide and "🟧" or "🟦") .. " : ",
 
     -- Превращает сообщение в свой стиль
-    __Message = function(... : any)
+    __Message = function(Prefix : string, ... : any)
         local Objects = table.pack(...)
         local Messages = {}
         for i = 1, Objects.n do
@@ -15,22 +15,28 @@ _G.Logger = {
         end
 
         local Message = table.concat(Messages, ", ")
-        Message = Message:gsub("\n", "\n  ~~:~~:~~.~~~  " .. _G.Logger.__Prefix) -- сделать что-бы он делал по другому если запущено вне студии
-        return _G.Logger.__Prefix .. Message
+        Message = Message:gsub("\n", "\n  ~~:~~:~~.~~~  " .. Prefix) -- сделать что-бы он делал по другому если запущено вне студии
+        return Prefix .. Message
     end,
 
     -- Системное сообщение (отображается в любом случае)
     System = function(... : any)
-        print(_G.Logger.__Message(...))
+        print(_G.Logger.__Message(_G.Logger.__Prefix, ...))
     end,
 
     -- Информационное сообщение
     Info = function(... : any)
-        print(_G.Logger.__Message(...))
+        print(_G.Logger.__Message(_G.Logger.__Prefix, ...))
     end,
 
+    -- Ошибка
     Error = function(... : any)
-        error(_G.Logger.__Message(...))
+        error(_G.Logger.__Message(_G.Logger.__Prefix, ...))
+    end,
+
+    -- Отладочное сообщение
+    Debug = function(... : any)
+        print(_G.Logger.__Message(_G.Logger.__Prefix .. "🟣 : ", ...))
     end
 }
 

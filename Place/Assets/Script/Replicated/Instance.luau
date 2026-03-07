@@ -27,6 +27,13 @@ _G.Instance = {
         end
     end,
 
+    -- Получает объект у объекта, выдаёт ошибку если объекта нету
+    Get = function(Object : Instance, Name : string) : Instance
+        local Object__ = Object:FindFirstChild(Name)
+        if Object__ == nil then _G.Logger.Error("Не найден объект [\"" .. Name .. "\"] у объекта [\"" .. tostring(Object) .. "\"]!") end
+        return Object__
+    end
+
 }
 
 return nil
