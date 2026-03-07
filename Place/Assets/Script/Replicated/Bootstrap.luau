@@ -35,10 +35,10 @@ return function(ServerSide : boolean, StartTime : number, Scripts : table)
             Load(Script, "@game/ReplicatedStorage/Script", "🟩")
 
             if Script == "Value" then
-                _G.Value.Constant_ServerSide =     ServerSide
-                _G.Value.Constant_ClientSide = not ServerSide
+                _G.Value.Info_ServerSide =     ServerSide
+                _G.Value.Info_ClientSide = not ServerSide
 
-                _G.Value.Constant_StartTime = StartTime
+                _G.Value.Info_StartTime = StartTime
             end
         end
     --#endregion

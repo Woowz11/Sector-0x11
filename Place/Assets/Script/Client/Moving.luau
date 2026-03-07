@@ -15,7 +15,7 @@ _G.Moving = {
         
         _G.Value.Client_MovingSpeed = _G.Input.KeyPressed(Enum.KeyCode.LeftShift) and 30 or 10
 
-        _G.Value.Client_MoveForce.VectorVelocity = Vector3.new(_G.Value.Client_MovingAxis.Y * _G.Value.Client_MovingSpeed, 0, -_G.Value.Client_MovingAxis.X * _G.Value.Client_MovingSpeed)
+        _G.Value.Character_MoveForce.VectorVelocity = Vector3.new(_G.Value.Client_MovingAxis.Y * _G.Value.Client_MovingSpeed, 0, -_G.Value.Client_MovingAxis.X * _G.Value.Client_MovingSpeed)
     end
 
 }

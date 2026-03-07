@@ -16,12 +16,18 @@
 		},
 
 		"ReplicatedStorage": {
-			"Object": {
-				"$path": "Assets/Object/Replicated"
+			"Storage": {
+				"$path": "Assets/Object/Replicated/Storage"
 			},
 
 			"Script": {
 				"$path": "Assets/Script/Replicated"
+			}
+		},
+
+		"ServerStorage": {
+			"Storage": {
+				"$path": "Assets/Object/Server/Storage"
 			}
 		},
 

@@ -34,7 +34,7 @@ _G.Net = {
         _G.Net.RemoteEvent_StC = _G.Instance.CreateSync("RemoteEvent", "RemoteEvent_StC", _G.Game.Folders.Net)
         _G.Net.RemoteEvent_CtS = _G.Instance.CreateSync("RemoteEvent", "RemoteEvent_CtS", _G.Game.Folders.Net)
 
-        if _G.Value.Constant_ServerSide then
+        if _G.Value.Info_ServerSide then
             _G.Net.RemoteEvent_CtS.OnServerEvent:Connect(function(Player : Player, PacketID : number, Data : any)
                 if _G.Value.Debug_Log_PacketGet then _G.Logger.Debug("Получен   пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
                 local Handler = _G.Net.Handlers_CtS[PacketID]
@@ -59,27 +59,27 @@ _G.Net = {
 
     -- Сервер отправляет пакет клиенту
     Send_StC = function(Player : Player, PacketID : number, Data : any)
-        if _G.Value.Constant_ClientSide then _G.Logger.Error("Невозможно отправить пакет StC [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на клиенте!") end
+        if _G.Value.Info_ClientSide then _G.Logger.Error("Невозможно отправить пакет StC [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на клиенте!") end
         if _G.Value.Debug_Log_PacketSend then _G.Logger.Debug("Отправлен пакет [" .. Enum_PacketID_StC_Invert[PacketID] .. "] S🟧 → C🟦 | " .. tostring(Data)) end
         _G.Net.RemoteEvent_StC:FireClient(Player, PacketID, Data)
     end,
 
     -- Клиент отправляет пакет серверу
     Send_CtS = function(PacketID : number, Data : any)
-        if _G.Value.Constant_ServerSide then _G.Logger.Error("Невозможно отправить пакет CtS [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на сервере!") end
+        if _G.Value.Info_ServerSide then _G.Logger.Error("Невозможно отправить пакет CtS [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на сервере!") end
         if _G.Value.Debug_Log_PacketSend then _G.Logger.Debug("Отправлен пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
         _G.Net.RemoteEvent_CtS:FireServer(PacketID, Data)
     end,
 
     -- Соеденяет получение пакета сервер -> клиент
     Connect_StC = function(PacketID : number, Callback : (any) -> ())
-        if _G.Value.Constant_ServerSide then _G.Logger.Error("Невозможно сделать получение пакета StC [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на сервере!") end
+        if _G.Value.Info_ServerSide then _G.Logger.Error("Невозможно сделать получение пакета StC [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на сервере!") end
         _G.Net.Handlers_StC[PacketID] = Callback
     end,
 
     -- Соеденяет получение пакета клиент -> сервер
     Connect_CtS = function(PacketID : number, Callback : (Player, any) -> ())
-        if _G.Value.Constant_ClientSide then _G.Logger.Error("Невозможно сделать получение пакета CtS [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на клиенте!") end
+        if _G.Value.Info_ClientSide then _G.Logger.Error("Невозможно сделать получение пакета CtS [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на клиенте!") end
         _G.Net.Handlers_CtS[PacketID] = Callback
     end,
 
@@ -87,7 +87,7 @@ _G.Net = {
     SetPhysicOwner = function(Object : BasePart | Model, Player : Player?)
         Object = _G.Physic.ModelPrimaryPartOrPart(Object)
 
-        if _G.Value.Constant_ClientSide then _G.Logger.Error("Владельца для обработки физики объекта можно устанавливать только на сервере!") end
+        if _G.Value.Info_ClientSide then _G.Logger.Error("Владельца для обработки физики объекта можно устанавливать только на сервере!") end
         if Player == nil then
             Object:SetNetworkOwnershipAuto()
         else

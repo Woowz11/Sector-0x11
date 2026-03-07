@@ -49,7 +49,9 @@ _G.Events = {
 
     -- Действие управление изменилось
     Event_InputChanged = function(Input : InputObject, GameProcessedEvent : boolean)
-
+        if Input.UserInputType == Enum.UserInputType.MouseMovement and _G.Value.Interface_CursorLock then
+            _G.Input.Event_MouseMoving(Vector2.new(Input.Delta.X, Input.Delta.Y), not (Input.Delta.X == 0 and Input.Delta.Y == 0)) 
+        end
     end,
 
     -- Действие управление заканчивается

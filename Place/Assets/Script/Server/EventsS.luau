@@ -11,7 +11,7 @@ _G.Events = {
 
     -- Вызывается при закрытии сервера
     Event_ServerClose = function()
-        _G.Logger.Info("Сервер закрывается...\nПроработал секунд: " .. string.format("%.6f", os.clock() - _G.Value.Constant_StartTime))
+        _G.Logger.Info("Сервер закрывается...\nПроработал секунд: " .. string.format("%.6f", os.clock() - _G.Value.Info_StartTime))
     end,
 
     -- Вызывается каждый раз при заканчивании симуляции физики

@@ -2,19 +2,41 @@
 --!optimize 2
 --!native
 
+--[[
+
+Управление:
+
+W,S,A,D - Ходьба
+M - Разблокировка, блокировка мыши
+
+]]
+
 _G.Input = {
 
-    -- Нажатые клавиши
-    __PressedKeys = {},
+    -- Обновляет мышь
+    MouseUpdate = function()
+        _G.Value.Input_MousePosition = _G.Value.Service_UserInput:GetMouseLocation()
+
+        local Delta = _G.Value.Input_MousePosition - (_G.Input.__OldMousePosition or _G.Value.Input_MousePosition)
+
+        _G.Input.__OldMousePosition = _G.Value.Input_MousePosition
+
+        if not _G.Value.Interface_CursorLock and not (Delta.X == 0 and Delta.Y == 0) then _G.Input.Event_MouseMoving(Delta) end
+    end,
+
+    -- Прошлая позиция мыши
+    __OldMousePosition = Vector2.new(),
 
     -- Нажата клавиша
     Event_KeyPressDown = function(KeyCode : Enum.KeyCode)
         --#region Нажатие клавиши
 
+            if KeyCode == Enum.KeyCode.M then _G.Value.Other_CursorLock = not _G.Value.Other_CursorLock end
+
         --#endregion
 
         if KeyCode == Enum.KeyCode.Unknown then return end
-        _G.Input.__PressedKeys[KeyCode] = true
+        _G.Value.Input_PressedKeys[KeyCode] = true
     end,
 
     -- Отжата клавиша
@@ -24,11 +46,16 @@ _G.Input = {
         --#endregion
 
         if KeyCode == Enum.KeyCode.Unknown then return end
-        _G.Input.__PressedKeys[KeyCode] = false
+        _G.Value.Input_PressedKeys[KeyCode] = false
+    end,
+
+    -- Вызывается при движении мыши
+    Event_MouseMoving = function(Delta : Vector2)
+        --_G.Logger.Info(Delta)
     end,
 
     -- Клавиша зажата?
-    KeyPressed = function(KeyCode : Enum.KeyCode) : boolean return _G.Input.__PressedKeys[KeyCode] or false end
+    KeyPressed = function(KeyCode : Enum.KeyCode) : boolean return _G.Value.Input_PressedKeys[KeyCode] or false end
 
 }
 

@@ -12,19 +12,20 @@ _G.Instance = {
     end,
 
     -- Создаёт объект
-    Create = function(Object : string, Parent : Instance?) : Instance
-        return Instance.new(Object, Parent)
+    Create = function(Object : string, Parent : Instance?, Name : string?) : Instance
+        local Object = Instance.new(Object, Parent)
+        if Name ~= nil then Object.Name = Name end
+        return Object
     end,
 
-    -- Создаёт объект на сервере, на клиенте получает
+    -- Создаёт объект на сервере (или получает), на клиенте получает
     CreateSync = function(Object : string, Name : string, Parent : Instance?) : Instance
-        if _G.Value.Constant_ServerSide then
-            local Object = _G.Instance.Create(Object, Parent)
-            Object.Name = Name
-            return Object
-        else
-            return Parent:WaitForChild(Name)
+        if Parent then
+            local ExistingObject = Parent:FindFirstChild(Name)
+            if ExistingObject and ExistingObject.ClassName == Object then return ExistingObject end
         end
+
+        return _G.Instance.Create(Object, Parent, Name)
     end,
 
     -- Получает объект у объекта, выдаёт ошибку если объекта нету
@@ -32,6 +33,11 @@ _G.Instance = {
         local Object__ = Object:FindFirstChild(Name)
         if Object__ == nil then _G.Logger.Error("Не найден объект [\"" .. Name .. "\"] у объекта [\"" .. tostring(Object) .. "\"]!") end
         return Object__
+    end,
+
+    -- Уничтожает объект если он есть
+    Destroy = function(Object : Instance?)
+        if Object ~= nil then Object:Destroy() end
     end
 
 }

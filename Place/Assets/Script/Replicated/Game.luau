@@ -9,13 +9,15 @@ _G.Game = {
 
     -- Запускает игру (вызывается до запуска сервера и клиента)
     Launch = function()
-        _G.Logger.System("Добро пожаловать на " .. _G.Value.Constant_Name .. " (" .. _G.Value.Constant_Version .. ")!")
+        _G.Logger.System("Добро пожаловать на " .. _G.Value.Info_Name .. " (" .. _G.Value.Info_Version .. ")!")
 
         --#region Создание временных папок
 
-            _G.Game.Folders.Data    = _G.Instance.CreateSync("Folder", "__Data" , workspace                         )
-            _G.Game.Folders.Players = _G.Instance.CreateSync("Folder", "Players", _G.Game.Folders.Data              )
-            _G.Game.Folders.Net     = _G.Instance.CreateSync("Folder", "__Net"  , _G.Value.Service_ReplicatedStorage)
+            _G.Game.Folders.Data     = _G.Instance.CreateSync("Folder", "__Data" , workspace                         )
+            _G.Game.Folders.Players  = _G.Instance.CreateSync("Folder", "Players", _G.Game.Folders.Data              )
+            _G.Game.Folders.Net      = _G.Instance.CreateSync("Folder", "__Net"  , _G.Value.Service_ReplicatedStorage)
+            _G.Game.Folders.StorageR = _G.Instance.CreateSync("Folder", "Storage", _G.Value.Service_ReplicatedStorage)
+            _G.Game.Folders.StorageS = _G.Instance.CreateSync("Folder", "Storage", _G.Value.Service_ServerStorage    )
 
         --#endregion
 

@@ -3,12 +3,16 @@
 --!native
 
 _G.Value = {
-    Constant_Version = "0.0.3",
-    Constant_Name    = "Sector 0x11",
+    --#region Константы
 
-    Debug_Log_ResourceLoading = false,
-    Debug_Log_PacketSend = true,
-    Debug_Log_PacketGet = true,
+        Info_Version = "0.0.4",
+        Info_Name    = "Sector 0x11",
+
+        Debug_Log_ResourceLoading = true,
+        Debug_Log_PacketSend = true,
+        Debug_Log_PacketGet = true,
+
+    --#endregion
 
     Serivce_Game = game,
 
@@ -17,30 +21,38 @@ _G.Value = {
     Service_Run               = game:GetService("RunService"       ),
     Service_StarterUI         = game:GetService("StarterGui"       ),
     Service_UserInput         = game:GetService("UserInputService" ),
+    Service_ServerStorage     = game:GetService("ServerStorage"    ),
 
     Game_Players      = {},
     Game_Players_Sync = {},
 
     Client_HasCharacter = false,
     Client_Alive = false,
-    Client_Dead  = true
+    Client_Dead  = true,
+
+    Interface_ShowCursor = true,
+    Interface_CursorLock = false,
+
+    Other_CursorLock = true,
+
+    Input_PressedKeys = {}
 } :: G_Value
 
 type G_Value = {
-    --#region Константы
+    --#region Информация
 
         -- Название плейса
-        Constant_Name : string,
+        Info_Name : string,
         -- Версия плейса
-        Constant_Version : string,
+        Info_Version : string,
 
         -- Запущено на серверной стороне?
-        Constant_ServerSide : boolean,
+        Info_ServerSide : boolean,
         -- Запущено на клиентской стороне?
-        Constant_ClientSide : boolean,
+        Info_ClientSide : boolean,
 
         -- Время запуска
-        Constant_StartTime : number,
+        Info_StartTime : number,
 
     --#endregion
 
@@ -60,6 +72,8 @@ type G_Value = {
 
         -- Папка "ReplicatedStorage"
         Service_ReplicatedStorage : ReplicatedStorage,
+        -- Папка "ServerStorage"
+        Service_ServerStorage : ServerStorage,
         -- Игроки
         Service_Players : Players,
         -- Запуск
@@ -73,64 +87,33 @@ type G_Value = {
 
     --#endregion
 
-    --#region Клиент (только на клиенте)
+    --#region Игра
+
+        -- Игроки на плейсе
+        Game_Players : {[number] : Player},
+
+        -- Игроки на плейсе (синхронизировано между сервером и клиентом)
+        Game_Players_Sync : {[number] : Player},
+
+    --#endregion
+
+    --#region Ресурсы
+
+        -- Объект тело игрока
+        Resource_Character : Instance,
+
+    --#endregion
+
+    -- ===========================================================================
+    -- Только на клиенте
+
+    --#region Клиент
 
         -- Клиентский игрок
         Client_Player : Player,
 
         -- Камера
         Client_Camera : Camera,
-
-        --#region Персонаж
-
-            -- Тело игрока
-            Client_Character : Model,
-
-            -- Части тела
-            Client_Head  : BasePart,
-            Client_Neck  : BasePart,
-            Client_BodyU : BasePart,
-            Client_BodyD : BasePart,
-            Client_ArmRU : BasePart,
-            Client_ArmR  : BasePart,
-            Client_ArmRD : BasePart,
-            Client_ArmLU : BasePart,
-            Client_ArmL  : BasePart,
-            Client_ArmLD : BasePart,
-            Client_LegRU : BasePart,
-            Client_LegR  : BasePart,
-            Client_LegRD : BasePart,
-            Client_LegLU : BasePart,
-            Client_LegL  : BasePart,
-            Client_LegLD : BasePart,
-
-            -- Коллайдеры
-            Client_ColD : BasePart,
-            Client_Col  : BasePart,
-
-            -- Соеденения с частями тела
-            Client_Motor_Head  : Motor6D,
-            Client_Motor_Neck  : Motor6D,
-            Client_Motor_BodyU : Motor6D,
-            Client_Motor_BodyD : Motor6D,
-            Client_Motor_ArmRU : Motor6D,
-            Client_Motor_ArmR  : Motor6D,
-            Client_Motor_ArmRD : Motor6D,
-            Client_Motor_ArmLU : Motor6D,
-            Client_Motor_ArmL  : Motor6D,
-            Client_Motor_ArmLD : Motor6D,
-            Client_Motor_LegRU : Motor6D,
-            Client_Motor_LegR  : Motor6D,
-            Client_Motor_LegRD : Motor6D,
-            Client_Motor_LegLU : Motor6D,
-            Client_Motor_LegL  : Motor6D,
-            Client_Motor_LegLD : Motor6D,
-            Client_Motor_Col   : Motor6D,
-
-            -- Объект отвечающий за движение
-            Client_MoveForce : LinearVelocity,
-
-        --#endregion
 
         -- У игрока есть тело?
         Client_HasCharacter : boolean,
@@ -148,26 +131,95 @@ type G_Value = {
 
     --#endregion
 
-    --#region Сервер (только на сервере)
+    --#region Персонаж
+
+        -- Тело игрока
+        Character_Character : Model,
+
+        -- Части тела
+        Character_Head  : BasePart,
+        Character_Neck  : BasePart,
+        Character_BodyU : BasePart,
+        Character_BodyD : BasePart,
+        Character_ArmRU : BasePart,
+        Character_ArmR  : BasePart,
+        Character_ArmRD : BasePart,
+        Character_ArmLU : BasePart,
+        Character_ArmL  : BasePart,
+        Character_ArmLD : BasePart,
+        Character_LegRU : BasePart,
+        Character_LegR  : BasePart,
+        Character_LegRD : BasePart,
+        Character_LegLU : BasePart,
+        Character_LegL  : BasePart,
+        Character_LegLD : BasePart,
+
+        -- Коллайдеры
+        Character_ColD : BasePart,
+        Character_Col  : BasePart,
+
+        -- Соеденения с частями тела
+        Character_Motor_Head  : Motor6D,
+        Character_Motor_Neck  : Motor6D,
+        Character_Motor_BodyU : Motor6D,
+        Character_Motor_BodyD : Motor6D,
+        Character_Motor_ArmRU : Motor6D,
+        Character_Motor_ArmR  : Motor6D,
+        Character_Motor_ArmRD : Motor6D,
+        Character_Motor_ArmLU : Motor6D,
+        Character_Motor_ArmL  : Motor6D,
+        Character_Motor_ArmLD : Motor6D,
+        Character_Motor_LegRU : Motor6D,
+        Character_Motor_LegR  : Motor6D,
+        Character_Motor_LegRD : Motor6D,
+        Character_Motor_LegLU : Motor6D,
+        Character_Motor_LegL  : Motor6D,
+        Character_Motor_LegLD : Motor6D,
+        Character_Motor_Col   : Motor6D,
+
+        -- Позиция глаз
+        Character_Eyes : Attachment,
+
+        -- Объект отвечающий за движение
+        Character_MoveForce : LinearVelocity,
+
+    --#endregion
+
+    --#region Интерфейс
+
+        -- Отображать курсор?
+        Interface_ShowCursor : boolean,
+
+        -- Центрировать курсор?
+        Interface_CursorLock : boolean,
+    
+    --#endregion
+
+    --#region Управление
+
+        -- Мышь
+        Input_Mouse : Mouse,
+
+        -- Нажатые клавиши
+        Input_PressedKeys : {[Enum.KeyCode] : boolean},
+        
+        -- Позиция мыши
+        Input_MousePosition : Vector2,
+
+    --#endregion
+
+    --#region Остальное
+
+        Other_CursorLock : boolean,
+
+    --#endregion
+
+    -- ===========================================================================
+    -- Только на сервере
+
+    --#region Сервер
 
         -- бебе баба
-
-    --#endregion
-
-    --#region Игра
-
-        -- Игроки на плейсе
-        Game_Players : {[number] : Player},
-
-        -- Игроки на плейсе (синхронизировано между сервером и клиентом)
-        Game_Players_Sync : {[number] : Player},
-
-    --#endregion
-
-    --#region Ресурсы
-
-        -- Объект тело игрока
-        Resource_Character : Instance
 
     --#endregion
 }
