@@ -10,9 +10,9 @@ _G.Value = {
         Info_Name    = "Sector 0x11",
 
         Debug_Log_ResourceLoading = true,
-        Debug_Log_PacketSend = true,
-        Debug_Log_PacketGet = true,
-        Debug_Draw_Raycast = true,
+        Debug_Log_PacketSend = 1,
+        Debug_Log_PacketGet = 1,
+        Debug_Draw_Raycast = false,
 
         Character_Rotation_Head_Limit = Vector2.new(-math.rad(70), math.rad(90)),
         Client_Sensitivity = 0.006,
@@ -32,10 +32,14 @@ _G.Value = {
     Game_Players      = {},
     Game_Players_Sync = {},
     Game_Characters   = {},
+    Game_ServerInfo   = {
+        Clients = {}
+    },
 
     Client_HasCharacter = false,
     Client_Alive = false,
     Client_Dead  = true,
+    Client_Info = {},
 
     Interface_ShowCursor = true,
     Interface_CursorLock = false,
@@ -50,9 +54,9 @@ _G.Value = {
 
     Game_Time = 0
 
-} :: G_Value
+} :: Type_Value
 
-type G_Value = {
+type Type_Value = {
 
     --#region Информация
 
@@ -76,10 +80,10 @@ type G_Value = {
         -- Показывает загрузку ресурсов
         Debug_Log_ResourceLoading : boolean,
 
-        -- Показывает отправку пакетов
-        Debug_Log_PacketSend : boolean,
-        -- Показывает получение пакетов
-        Debug_Log_PacketGet : boolean,
+        -- Показывает отправку пакетов (0 - Ничего, 1 - Нечастые, 2 - Все)
+        Debug_Log_PacketSend : number,
+        -- Показывает получение пакетов (0 - Ничего, 1 - Нечастые, 2 - Все)
+        Debug_Log_PacketGet : number,
 
         -- Отображать лучи
         Debug_Draw_Raycast : boolean,
@@ -119,6 +123,9 @@ type G_Value = {
         -- Сколько секунд уже существует?
         Game_Time : number,
 
+        -- Информация об сервере
+        Game_Server : Type_ServerInfo,
+
     --#endregion
 
     --#region Ресурсы
@@ -156,6 +163,9 @@ type G_Value = {
         -- Направление движения (финальное, с скоростью)
         Client_MovingDirection : Vector3,
 
+        -- Игрок двигается?
+        Client_Moving : boolean,
+
         -- Скорость игрока
         Client_MovingSpeed : number,
 
@@ -170,6 +180,9 @@ type G_Value = {
 
         -- Градус пола
         Client_GroundAngle : number,
+
+        -- Информация об клиенте
+        Client_Info : Type_ClientInfo,
 
     --#endregion
 
@@ -277,6 +290,17 @@ type G_Value = {
 
     --#endregion
     
+}
+
+-- Пакет с информацией об клиенте
+type Type_ClientInfo = {
+
+}
+
+-- Пакет с информацией об сервере
+type Type_ServerInfo = {
+    -- Клиенты
+    Clients : {[number] : Type_ClientInfo},
 }
 
 return nil

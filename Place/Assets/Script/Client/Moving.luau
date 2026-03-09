@@ -35,7 +35,9 @@ _G.Moving = {
             _G.Value.Client_MovingDirection = (_G.Value.Client_MovingDirection - GroundNormal * _G.Value.Client_MovingDirection:Dot(GroundNormal))
 
             _G.Value.Character_MoveForce.VectorVelocity = _G.Value.Client_MovingDirection
+            _G.Value.Client_Moving = _G.Value.Character_MoveForce.VectorVelocity.Magnitude > 0.01
         else
+            _G.Value.Client_Moving = false
             _G.Value.Client_GroundAngle = -1
             _G.Value.Character_MoveForce.MaxForce = 0
         end

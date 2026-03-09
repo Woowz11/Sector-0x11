@@ -2,6 +2,12 @@
 --!optimize 2
 --!native
 
+local Animation_Walk_Time = 0
+local Animation_Arm_Right = CFrame.new()
+local Animation_Arm_Left  = CFrame.new()
+local Animation_Leg_Right = CFrame.new()
+local Animation_Leg_Left  = CFrame.new()
+
 _G.Character = {
 
     -- Создаёт персонажа гуманоида
@@ -69,6 +75,57 @@ _G.Character = {
         _G.Value.Character_MoveForce = _G.Instance.Get(_G.Value.Character_ColD, "Move Force")
     end,
 
+    -- Анимирует руку персонажа игрока
+    CharacterAnimation_Player_Arm = function(Motor_ArmU : Motor6D, Motor_Arm : Motor6D, Motor_ArmD : Motor6D, Right : boolean, DT : number)
+        local AnimationSpeed = 0.01
+
+        local Time = Right and _G.Value.Game_Time or (_G.Value.Game_Time + 10)
+
+        local Time1 = Time * (Right and 1.1 or 1)
+        local Time2 = Time * (Right and 1 or 1.1)
+
+        Motor_ArmU.Transform = _G.Transform.SimulateChildMotor6D(Motor_ArmU, _G.Value.Character_Motor_BodyU)
+
+        local MovingRotation = CFrame.Angles(0, 0, 0)
+        if _G.Value.Character_ColD.AssemblyLinearVelocity.Magnitude > 2 then
+            MovingRotation = CFrame.Angles(math.sin(Animation_Walk_Time * 0.005) * 0.5 * (Right and -1 or 1), 0, 0)
+        end
+
+        if Right then
+            Animation_Arm_Right = Animation_Arm_Right:Lerp(MovingRotation, DT * 10)
+        else
+            Animation_Arm_Left = Animation_Arm_Left:Lerp(MovingRotation, DT * 10)
+        end
+
+        Motor_ArmU.Transform = _G.Transform.RotatePYR(Motor_ArmU.Transform, math.sin(Time1) * AnimationSpeed, math.cos(Time2) * AnimationSpeed, 0) * (Right and Animation_Arm_Right or Animation_Arm_Left)
+
+        Motor_Arm .Transform = _G.Transform.SimulateChildMotor6D(Motor_Arm, Motor_ArmU)
+
+        Motor_Arm.Transform = _G.Transform.RotatePYR(Motor_Arm.Transform, ((math.sin(Time2) + 0.5) * 2) * AnimationSpeed, math.cos(Time1) * AnimationSpeed, 0)
+
+        Motor_ArmD.Transform = _G.Transform.SimulateChildMotor6D(Motor_ArmD, Motor_Arm )
+    end,
+
+    -- Анимирует ногу персонажа игрока
+    CharacterAnimation_Player_Leg = function(Motor_LegU : Motor6D, Motor_Leg : Motor6D, Motor_LegD : Motor6D, Right : boolean, DT : number)
+        Motor_LegU.Transform = _G.Transform.SimulateChildMotor6D(Motor_LegU, _G.Value.Character_Motor_BodyD)
+
+        local MovingRotation = CFrame.Angles(0, 0, 0)
+        if _G.Value.Character_ColD.AssemblyLinearVelocity.Magnitude > 2 then
+            MovingRotation = CFrame.Angles(math.sin(Animation_Walk_Time * 0.005) * 1.25 * (Right and 1 or -1), 0, 0)
+        end
+
+        if Right then
+            Animation_Leg_Right = Animation_Leg_Right:Lerp(MovingRotation, DT * 10)
+        else
+            Animation_Leg_Left = Animation_Leg_Left:Lerp(MovingRotation, DT * 10)
+        end
+        Motor_LegU.Transform *= Right and Animation_Leg_Right or Animation_Leg_Left
+
+        Motor_Leg .Transform = _G.Transform.SimulateChildMotor6D(Motor_Leg , Motor_LegU )
+        Motor_LegD.Transform = _G.Transform.SimulateChildMotor6D(Motor_LegD, Motor_Leg  )
+    end,
+
     -- Анимирует персонажа игрока
     CharacterAnimation_Player = function(DT : number)
         _G.Value.Character_ColD.AssemblyAngularVelocity = Vector3.zero
@@ -93,36 +150,23 @@ _G.Character = {
             end
 
             _G.Value.Character_Motor_BodyD.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_BodyD.Transform, 0, YawStep, 0)
+
+            if _G.Value.Client_Moving then
+                _G.Value.Character_Motor_BodyD.Transform = _G.Value.Character_Motor_BodyD.Transform:Lerp(_G.Transform.SetRotationPYR(_G.Value.Character_Motor_BodyD.Transform, 0, _G.Value.Character_Rotation, 0), DT * 10)
+            end
+
             _G.Value.Character_Motor_BodyU.Transform = _G.Value.Character_Motor_BodyD.Transform
             _G.Value.Character_Motor_Neck .Transform = _G.Value.Character_Motor_BodyU.Transform
 
-            _G.Value.Character_Motor_ArmRU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmRU, _G.Value.Character_Motor_BodyU)
+            if _G.Value.Client_Raycast_Ground ~= nil then
+                Animation_Walk_Time += _G.Value.Character_ColD.AssemblyLinearVelocity.Magnitude
+            end
 
-            _G.Value.Character_Motor_ArmRU.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmRU.Transform, math.sin(_G.Value.Game_Time / 5) / 10, math.cos(_G.Value.Game_Time / 5 * 1.1) / 10, 0)
+            _G.Character.CharacterAnimation_Player_Arm(_G.Value.Character_Motor_ArmRU, _G.Value.Character_Motor_ArmR, _G.Value.Character_Motor_ArmRD, true , DT)
+            _G.Character.CharacterAnimation_Player_Arm(_G.Value.Character_Motor_ArmLU, _G.Value.Character_Motor_ArmL, _G.Value.Character_Motor_ArmLD, false, DT)
 
-            _G.Value.Character_Motor_ArmR .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmR , _G.Value.Character_Motor_ArmRU)
-
-            _G.Value.Character_Motor_ArmR.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmR.Transform, ((math.sin(_G.Value.Game_Time) + 0.5) * 2) / 20, math.cos(_G.Value.Game_Time * 1.1) / 10, 0)
-
-            _G.Value.Character_Motor_ArmRD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmRD, _G.Value.Character_Motor_ArmR )
-
-            _G.Value.Character_Motor_ArmLU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmLU, _G.Value.Character_Motor_BodyU)
-
-            _G.Value.Character_Motor_ArmLU.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmLU.Transform, math.sin(_G.Value.Game_Time * 1.1) / 10, math.cos(_G.Value.Game_Time) / 10, 0)
-
-            _G.Value.Character_Motor_ArmL .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmL , _G.Value.Character_Motor_ArmLU)
-
-            _G.Value.Character_Motor_ArmL.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmL.Transform, ((math.sin(_G.Value.Game_Time / 5 * 1.1) + 0.5) * 2) / 20, math.cos(_G.Value.Game_Time / 5) / 10, 0)
-
-            _G.Value.Character_Motor_ArmLD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmLD, _G.Value.Character_Motor_ArmL )
-
-            _G.Value.Character_Motor_LegRU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegRU, _G.Value.Character_Motor_BodyD)
-            _G.Value.Character_Motor_LegR .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegR , _G.Value.Character_Motor_LegRU)
-            _G.Value.Character_Motor_LegRD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegRD, _G.Value.Character_Motor_LegR )
-
-            _G.Value.Character_Motor_LegLU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegLU, _G.Value.Character_Motor_BodyD)
-            _G.Value.Character_Motor_LegL .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegL , _G.Value.Character_Motor_LegLU)
-            _G.Value.Character_Motor_LegLD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegLD, _G.Value.Character_Motor_LegL )
+            _G.Character.CharacterAnimation_Player_Leg(_G.Value.Character_Motor_LegRU, _G.Value.Character_Motor_LegR, _G.Value.Character_Motor_LegRD, true , DT)
+            _G.Character.CharacterAnimation_Player_Leg(_G.Value.Character_Motor_LegLU, _G.Value.Character_Motor_LegL, _G.Value.Character_Motor_LegLD, false, DT)
 
         --#endregion
 

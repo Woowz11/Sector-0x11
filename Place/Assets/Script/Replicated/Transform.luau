@@ -56,12 +56,8 @@ _G.Transform = {
 
     -- Симулирует трансформацию Motor6D так, что кажется будто он ребёнок другого Motor6D
     SimulateChildMotor6D = function(Child : Motor6D, Parent : Motor6D) : CFrame
-        local CC0 = Child .C0
-        local PC0 = Parent.C0
-
-        local ToParent = CC0:ToObjectSpace(PC0)
-
-        local ToChild = ToParent:Inverse()
+        local ToParent = Child.C0:ToObjectSpace(Parent.C0)
+        local ToChild  = ToParent:Inverse()
 
         return ToParent * _G.Transform.OffsetWorld(Parent.Transform.Rotation * ToChild, Parent.Transform.Position)
     end

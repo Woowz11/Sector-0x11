@@ -2,6 +2,8 @@
 --!optimize 2
 --!native
 
+local Send_ServerInfo_Time = 0
+
 _G.Events = {
 
     -- Вызывается при запуске сервера
@@ -20,6 +22,12 @@ _G.Events = {
 
         _G.World.Step(DeltaTime)
         
+        Send_ServerInfo_Time += DeltaTime
+        if Send_ServerInfo_Time > 0.1 then
+            Send_ServerInfo_Time = 0
+            _G.Server.SendServerInfoEveryone()
+        end
+
         _G.Gizmos.ClearAll()
     end,
 
@@ -31,6 +39,7 @@ _G.Events = {
     -- Вызывается когда новый игрок добавился
     Event_PlayerAdded = function(Player : Player)
         _G.Value.Game_Players[Player.UserId] = Player
+        _G.Server.SendServerInfoEveryone()
         _G.Logger.Info(Player.Name .. " пытается зайти!")
     end,
 
@@ -38,6 +47,8 @@ _G.Events = {
     Event_PlayerRemoving = function(Player : Player)
         _G.Value.Game_Players     [Player.UserId] = nil
         _G.Value.Game_Players_Sync[Player.UserId] = nil
+        _G.Value.Game_ServerInfo.Clients[Player.UserId] = nil
+        _G.Server.SendServerInfoEveryone()
         _G.Logger.Info(Player.Name .. " вышел!")
     end,
 

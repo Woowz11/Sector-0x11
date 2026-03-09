@@ -17,12 +17,29 @@ _G.Server = {
 
         _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.ClientReady, function(Player : Player)
             _G.Events.Event_PlayerAdded_Sync(Player)
+            _G.Server.SendServerInfo(Player)
+        end)
+
+        _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.SendClientInfo, function(Player : Player, ClientInfo : Type_ClientInfo)
+            _G.Value.Game_ServerInfo.Clients[Player.UserId] = ClientInfo
         end)
     end,
 
     -- Игрок зашёл на сервер
     PlayerJoin = function(Player : Player)
         _G.Server.CreatePlayer(Player)
+    end,
+
+    -- Отправляет информацию об сервере игроку
+    SendServerInfo = function(Player : Player)
+        _G.Net.Send_StC(Player, _G.Enum.PacketID_StC.SendServerInfo, _G.Value.Game_ServerInfo)
+    end,
+
+    -- Отправляет информацию об сервере всем игрока
+    SendServerInfoEveryone = function()
+        for UserID, Player in pairs(_G.Value.Game_Players) do
+            _G.Server.SendServerInfo(Player)
+        end
     end,
 
     -- Создаёт игрока

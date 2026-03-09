@@ -4,13 +4,29 @@
 
 -- Пакеты (сервер -> клиент)
 _G.Enum.PacketID_StC = table.freeze({
-    CharacterCreated = 1
+    -- Персонаж создался на стороне сервера
+    CharacterCreated = 1,
+    -- Отправляет информацию об сервере
+    SendServerInfo = 2
 })
+
+-- Часто отправляемые пакеты (сервер -> клиент)
+local PacketID_StC_Often = {
+    [_G.Enum.PacketID_StC.SendServerInfo] = true
+}
 
 -- Пакеты (клиент -> сервер)
 _G.Enum.PacketID_CtS = table.freeze({
-    ClientReady = 1
+    -- Игрок зашёл и загрузился, готов к загрузке от сервера
+    ClientReady = 1,
+    -- Отправляет информацию об клиенте
+    SendClientInfo = 2
 })
+
+-- Часто отправляемые пакеты (клиент -> сервер)
+local PacketID_CtS_Often = {
+    [_G.Enum.PacketID_CtS.SendClientInfo] = true
+}
 
 local Enum_PacketID_StC_Invert = {}
 for K, V in pairs(_G.Enum.PacketID_StC) do Enum_PacketID_StC_Invert[V] = K end
@@ -36,7 +52,7 @@ _G.Net = {
 
         if _G.Value.Info_ServerSide then
             _G.Net.RemoteEvent_CtS.OnServerEvent:Connect(function(Player : Player, PacketID : number, Data : any)
-                if _G.Value.Debug_Log_PacketGet then _G.Logger.Debug("Получен   пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
+                if _G.Value.Debug_Log_PacketGet >= (PacketID_CtS_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Получен   пакет S🟧←- C🟦 [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] | " .. Player.Name .. " | " .. tostring(Data)) end
                 local Handler = _G.Net.Handlers_CtS[PacketID]
                 if Handler then
                     Handler(Player, Data)
@@ -46,7 +62,7 @@ _G.Net = {
             end)
         else
             _G.Net.RemoteEvent_StC.OnClientEvent:Connect(function(PacketID : number, Data : any)
-                if _G.Value.Debug_Log_PacketGet then _G.Logger.Debug("Получен   пакет [" .. Enum_PacketID_StC_Invert[PacketID] .. "] S🟧 → C🟦 | " .. tostring(Data)) end
+                if _G.Value.Debug_Log_PacketGet >= (PacketID_StC_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Получен   пакет C🟦←- S🟧 [" .. Enum_PacketID_StC_Invert[PacketID] .. "] | " .. tostring(Data)) end
                 local Handler = _G.Net.Handlers_StC[PacketID]
                 if Handler then
                     Handler(Data)
@@ -60,14 +76,14 @@ _G.Net = {
     -- Сервер отправляет пакет клиенту
     Send_StC = function(Player : Player, PacketID : number, Data : any)
         if _G.Value.Info_ClientSide then _G.Logger.Error("Невозможно отправить пакет StC [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на клиенте!") end
-        if _G.Value.Debug_Log_PacketSend then _G.Logger.Debug("Отправлен пакет [" .. Enum_PacketID_StC_Invert[PacketID] .. "] S🟧 → C🟦 | " .. tostring(Data)) end
+        if _G.Value.Debug_Log_PacketSend >= (PacketID_StC_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Отправлен пакет S🟧 -→C🟦 [" .. Enum_PacketID_StC_Invert[PacketID] .. "] | " .. Player.Name .. " | " .. tostring(Data)) end
         _G.Net.RemoteEvent_StC:FireClient(Player, PacketID, Data)
     end,
 
     -- Клиент отправляет пакет серверу
     Send_CtS = function(PacketID : number, Data : any)
         if _G.Value.Info_ServerSide then _G.Logger.Error("Невозможно отправить пакет CtS [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на сервере!") end
-        if _G.Value.Debug_Log_PacketSend then _G.Logger.Debug("Отправлен пакет [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] C🟦 → S🟧 | " .. tostring(Data)) end
+        if _G.Value.Debug_Log_PacketSend >= (PacketID_CtS_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Отправлен пакет C🟦 -→S🟧 [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] | " .. tostring(Data)) end
         _G.Net.RemoteEvent_CtS:FireServer(PacketID, Data)
     end,
 
@@ -78,7 +94,7 @@ _G.Net = {
     end,
 
     -- Соеденяет получение пакета клиент -> сервер
-    Connect_CtS = function(PacketID : number, Callback : (Player, any) -> ())
+    Connect_CtS = function(PacketID : number, Callback : (Player, any) -> (), Often : boolean?)
         if _G.Value.Info_ClientSide then _G.Logger.Error("Невозможно сделать получение пакета CtS [" .. Enum_PacketID_StC_Invert[PacketID] .. "], потому-что вызывается на клиенте!") end
         _G.Net.Handlers_CtS[PacketID] = Callback
     end,

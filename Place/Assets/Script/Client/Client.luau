@@ -19,8 +19,10 @@ _G.Client = {
         _G.Logger.Info("Клиент запущен!")
 
         _G.Net.Connect_StC(_G.Enum.PacketID_StC.CharacterCreated, _G.Client.CharacterCreated)
+        _G.Net.Connect_StC(_G.Enum.PacketID_StC.SendServerInfo, _G.Client.GetServerInfo)
 
         _G.Net.Send_CtS(_G.Enum.PacketID_CtS.ClientReady)
+        _G.Client.SendClientInfo()
     end,
 
     -- Удаляет некоторое дефолтное
@@ -35,6 +37,17 @@ _G.Client = {
         _G.Logger.Info("Клиент вышел!")
 
         _G.Value.Client_Player = nil
+    end,
+
+    -- Получает информацию об сервере
+    GetServerInfo = function(ServerInfo : G_ServerInfo)
+        _G.Value.Game_ServerInfo = ServerInfo
+        _G.Client.SendClientInfo()
+    end,
+
+    -- Отправляет информацию об клиенте
+    SendClientInfo = function()
+        _G.Net.Send_CtS(_G.Enum.PacketID_CtS.SendClientInfo, _G.Value.Client_Info)
     end,
 
     -- Персонаж создался на сервере
