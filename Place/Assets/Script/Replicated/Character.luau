@@ -71,9 +71,9 @@ _G.Character = {
 
     -- Анимирует персонажа игрока
     CharacterAnimation_Player = function(DT : number)
-        _G.Value.Character_ColD.CFrame = _G.Transform.SetRotationPYR(_G.Value.Character_ColD.CFrame, 0, _G.Value.Character_Rotation, 0)
+        _G.Value.Character_ColD.CFrame = _G.Transform.SetRotationPYR(_G.Value.Character_ColD.CFrame, 0, 0, 0)
 
-        _G.Value.Character_Motor_Head.Transform = _G.Transform.RotationPYR(_G.Value.Character_Rotation_Head, 0, 0)
+        _G.Value.Character_Motor_Head.Transform = _G.Transform.RotationPYR(0, _G.Value.Character_Rotation, 0) * _G.Transform.RotationPYR(_G.Value.Character_Rotation_Head, 0, 0)
     end
 }
 

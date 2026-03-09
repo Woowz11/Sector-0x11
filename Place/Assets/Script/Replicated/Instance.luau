@@ -18,8 +18,8 @@ _G.Instance = {
         return Object
     end,
 
-    -- Создаёт объект на сервере (или получает), на клиенте получает
-    CreateSync = function(Object : string, Name : string, Parent : Instance?) : Instance
+    -- СПолучает или создаёт
+    GetOrCreate = function(Object : string, Name : string, Parent : Instance?) : Instance
         if Parent then
             local ExistingObject = Parent:FindFirstChild(Name)
             if ExistingObject and ExistingObject.ClassName == Object then return ExistingObject end

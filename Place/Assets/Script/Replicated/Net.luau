@@ -31,8 +31,8 @@ _G.Net = {
 
     -- Запускает синхронизацию
     Launch = function()
-        _G.Net.RemoteEvent_StC = _G.Instance.CreateSync("RemoteEvent", "RemoteEvent_StC", _G.Game.Folders.Net)
-        _G.Net.RemoteEvent_CtS = _G.Instance.CreateSync("RemoteEvent", "RemoteEvent_CtS", _G.Game.Folders.Net)
+        _G.Net.RemoteEvent_StC = _G.Instance.GetOrCreate("RemoteEvent", "RemoteEvent_StC", _G.Game.Folders.Net)
+        _G.Net.RemoteEvent_CtS = _G.Instance.GetOrCreate("RemoteEvent", "RemoteEvent_CtS", _G.Game.Folders.Net)
 
         if _G.Value.Info_ServerSide then
             _G.Net.RemoteEvent_CtS.OnServerEvent:Connect(function(Player : Player, PacketID : number, Data : any)

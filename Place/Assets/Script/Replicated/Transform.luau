@@ -4,9 +4,29 @@
 
 _G.Transform = {
 
+    -- ===========================================================================
+    -- Позиция
+
+    -- Меняет относительно позицию в мировых координатах
+    OffsetWorld = function(Transform : CFrame, X : number | Vector3 | CFrame, Y : number?, Z : number?) : CFrame
+        if typeof(X) == "number" then return Transform + Vector3.new(X, Y, Z) end
+        local Offset__ = typeof(X) == "Vector3" and X or X.Position
+        return Transform + Offset__
+    end,
+
+    -- Меняет относительно позицию в локальных координатах
+    OffsetLocal = function(Transform : CFrame, X : number | Vector3 | CFrame, Y : number?, Z : number?) : CFrame
+        if typeof(X) == "number" then return Transform * CFrame.new(X, Y, Z) end
+        local Offset__ = typeof(X) == "Vector3" and CFrame.new(X) or X
+        return Transform * Offset__
+    end,
+
+    -- ===========================================================================
+    -- Поворот
+
     -- Устанавливает поворот (Pitch, Yaw, Roll)
-    SetRotationPYR = function(Transform : CFrame, Pitch : number | Vector3, Yaw : number?, Roll : number?) : CFrame
-        local Rotation = _G.Transform.RotationPYR(Pitch, Yaw, Roll)
+    SetRotationPYR = function(Transform : CFrame, Pitch : number | Vector3 | CFrame, Yaw : number?, Roll : number?) : CFrame
+        local Rotation = typeof(Pitch) == "CFrame" and Pitch or _G.Transform.RotationPYR(Pitch, Yaw, Roll)
         return CFrame.new(Transform.Position) * Rotation
     end,
 
@@ -20,7 +40,16 @@ _G.Transform = {
     RotationPYR = function(Pitch : number | Vector3, Yaw : number?, Roll : number?) : CFrame
         if typeof(Pitch) == "Vector3" then return CFrame.Angles(Pitch.X, Pitch.Y, Pitch.Z) end
         return CFrame.Angles(Pitch, Yaw or 0, Roll or 0)
+    end,
+
+    -- Поворачивает (Pitch, Yaw, Roll)
+    RotatePYR = function(Transform : CFrame, Pitch : number | Vector3 | CFrame, Yaw : number?, Roll : number?) : CFrame
+        local Rotation = typeof(Pitch) == "CFrame" and Pitch or _G.Transform.RotationPYR(Pitch, Yaw, Roll)
+        return Transform * Rotation
     end
+
+    -- ===========================================================================
+    -- Размер
 
 }
 

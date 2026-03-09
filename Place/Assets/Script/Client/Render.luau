@@ -19,7 +19,16 @@ _G.Render = {
     Update_Camera = function()
         if _G.Value.Client_Dead then return end
 
-        _G.Value.Client_Camera.CFrame = _G.Value.Character_Eyes.WorldCFrame
+        local CameraTransform = _G.Value.Character_Eyes.WorldCFrame
+
+        if _G.Value.Other_CameraType > 0 then
+            CameraTransform = _G.Transform.OffsetLocal(CameraTransform, 0, 0, _G.Value.Other_CameraType == 1 and 5 or -5)
+            if _G.Value.Other_CameraType == 2 then
+                CameraTransform = _G.Transform.RotatePYR(CameraTransform, 0, math.rad(180), 0)
+            end
+        end
+
+        _G.Value.Client_Camera.CFrame = CameraTransform
     end
 
 }

@@ -14,6 +14,7 @@ _G.Value = {
         Debug_Log_PacketGet = true,
 
         Character_Rotation_Head_Limit = math.rad(80),
+        Client_Sensitivity = 0.006,
 
     --#endregion
 
@@ -37,6 +38,7 @@ _G.Value = {
     Interface_CursorLock = false,
 
     Other_CursorLock = true,
+    Other_CameraType = 0,
 
     Input_PressedKeys = {},
 
@@ -143,6 +145,9 @@ type G_Value = {
         -- Скорость игрока
         Client_MovingSpeed : number,
 
+        -- Сенса мыши
+        Client_Sensitivity : number,
+
     --#endregion
 
     --#region Персонаж
@@ -233,7 +238,10 @@ type G_Value = {
 
     --#region Остальное
 
+        -- Заблокировать курсор в центре?
         Other_CursorLock : boolean,
+        -- Вид от камеры, 0 - Первое лицо, 1 - Третье лицо, 2 - Третье лицо спереди
+        Other_CameraType : number,
 
     --#endregion
 

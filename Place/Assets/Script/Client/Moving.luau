@@ -13,7 +13,7 @@ _G.Moving = {
 
         _G.Value.Client_MovingAxis = Vector2.new(((D and A) and 0 or (D and 1 or (A and -1 or 0))), ((W and S) and 0 or (W and -1 or (S and 1 or 0))))
         
-        _G.Value.Client_MovingAxisRotated = _G.Value.Character_ColD.CFrame:VectorToWorldSpace(Vector3.new(_G.Value.Client_MovingAxis.X, 0, _G.Value.Client_MovingAxis.Y))
+        _G.Value.Client_MovingAxisRotated = _G.Transform.RotationPYR(0, _G.Value.Character_Rotation, 0):VectorToWorldSpace(Vector3.new(_G.Value.Client_MovingAxis.X, 0, _G.Value.Client_MovingAxis.Y))
 
         _G.Value.Client_MovingSpeed = _G.Input.KeyPressed(Enum.KeyCode.LeftShift) and 30 or 10
 
@@ -25,13 +25,11 @@ _G.Moving = {
     -- Двигать голову и тело с помощью мыши
     Mouse = function(Delta : Vector2)
         if not _G.Value.Interface_CursorLock then return end
-        
-        local Sensitivity = 0.006
 
-        _G.Value.Character_Rotation_Head -= Delta.Y * Sensitivity
+        _G.Value.Character_Rotation_Head -= Delta.Y * _G.Value.Client_Sensitivity
         _G.Value.Character_Rotation_Head = math.clamp(_G.Value.Character_Rotation_Head, -_G.Value.Character_Rotation_Head_Limit, _G.Value.Character_Rotation_Head_Limit)
 
-        _G.Value.Character_Rotation -= Delta.X * Sensitivity
+        _G.Value.Character_Rotation -= Delta.X * _G.Value.Client_Sensitivity
     end
 
 }

@@ -8,6 +8,7 @@
 
 W,S,A,D - Ходьба
 M - Разблокировка, блокировка мыши
+F5 - Меняет вид камеры
 
 ]]
 
@@ -32,6 +33,7 @@ _G.Input = {
         --#region Нажатие клавиши
 
             if KeyCode == Enum.KeyCode.M then _G.Value.Other_CursorLock = not _G.Value.Other_CursorLock end
+            if KeyCode == Enum.KeyCode.F5 then _G.Value.Other_CameraType += 1 if _G.Value.Other_CameraType > 2 then _G.Value.Other_CameraType = 0 end end
 
         --#endregion
 
