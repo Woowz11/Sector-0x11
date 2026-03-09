@@ -51,7 +51,7 @@ _G.Input = {
 
     -- Вызывается при движении мыши
     Event_MouseMoving = function(Delta : Vector2)
-        --_G.Logger.Info(Delta)
+        _G.Moving.Mouse(Delta)
     end,
 
     -- Клавиша зажата?

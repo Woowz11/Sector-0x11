@@ -3,6 +3,7 @@
 --!native
 
 _G.Logger = {
+    
     -- Префикс сообщения
     __Prefix = (_G.Value.Info_ServerSide and "🟧" or "🟦") .. " : ",
 
@@ -38,6 +39,7 @@ _G.Logger = {
     Debug = function(... : any)
         print(_G.Logger.__Message(_G.Logger.__Prefix .. "🟣 : ", ...))
     end
+
 }
 
 return nil

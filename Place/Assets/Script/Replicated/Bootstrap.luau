@@ -3,7 +3,7 @@
 --!native
 
 return function(ServerSide : boolean, StartTime : number, Scripts : table)
-    local Scripts_Replicated = { "Value", "Enum", "Logger", "Resource", "Game", "Instance", "Physic", "Character", "Net" }
+    local Scripts_Replicated = { "Value", "Enum", "Logger", "Resource", "Game", "Transform", "Instance", "Physic", "Character", "Net" }
 
     print("<—————————— ( Загрузка " .. (ServerSide and "S" or "C") .. " ) ——————————>")
     print("↓")

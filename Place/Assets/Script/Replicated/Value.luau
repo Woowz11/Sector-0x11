@@ -3,6 +3,7 @@
 --!native
 
 _G.Value = {
+
     --#region Константы
 
         Info_Version = "0.0.4",
@@ -11,6 +12,8 @@ _G.Value = {
         Debug_Log_ResourceLoading = true,
         Debug_Log_PacketSend = true,
         Debug_Log_PacketGet = true,
+
+        Character_Rotation_Head_Limit = math.rad(80),
 
     --#endregion
 
@@ -35,10 +38,15 @@ _G.Value = {
 
     Other_CursorLock = true,
 
-    Input_PressedKeys = {}
+    Input_PressedKeys = {},
+
+    Character_Rotation_Head = 0,
+    Character_Rotation = 0
+
 } :: G_Value
 
 type G_Value = {
+
     --#region Информация
 
         -- Название плейса
@@ -126,6 +134,12 @@ type G_Value = {
         -- Направление движения
         Client_MovingAxis : Vector2,
 
+        -- Направление движения (повёрнутое)
+        Client_MovingAxisRotated : Vector3,
+
+        -- Направление движения (финальное, с скоростью)
+        Client_MovingDirection : Vector3,
+
         -- Скорость игрока
         Client_MovingSpeed : number,
 
@@ -183,6 +197,15 @@ type G_Value = {
         -- Объект отвечающий за движение
         Character_MoveForce : LinearVelocity,
 
+        -- Лимит поворота головы по Pitch
+        Character_Rotation_Head_Limit : number,
+
+        -- Поворот головы Pitch
+        Character_Rotation_Head : number,
+
+        -- Поворот персонажа Yaw
+        Character_Rotation : number,
+
     --#endregion
 
     --#region Интерфейс
@@ -222,6 +245,7 @@ type G_Value = {
         -- бебе баба
 
     --#endregion
+    
 }
 
 return nil

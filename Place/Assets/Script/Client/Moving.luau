@@ -11,11 +11,27 @@ _G.Moving = {
         local D = _G.Input.KeyPressed(Enum.KeyCode.D)
         local A = _G.Input.KeyPressed(Enum.KeyCode.A)
 
-        _G.Value.Client_MovingAxis = Vector2.new(((W and S) and 0 or (W and 1 or (S and -1 or 0))), ((D and A) and 0 or (D and 1 or (A and -1 or 0))))
+        _G.Value.Client_MovingAxis = Vector2.new(((D and A) and 0 or (D and 1 or (A and -1 or 0))), ((W and S) and 0 or (W and -1 or (S and 1 or 0))))
         
+        _G.Value.Client_MovingAxisRotated = _G.Value.Character_ColD.CFrame:VectorToWorldSpace(Vector3.new(_G.Value.Client_MovingAxis.X, 0, _G.Value.Client_MovingAxis.Y))
+
         _G.Value.Client_MovingSpeed = _G.Input.KeyPressed(Enum.KeyCode.LeftShift) and 30 or 10
 
-        _G.Value.Character_MoveForce.VectorVelocity = Vector3.new(_G.Value.Client_MovingAxis.Y * _G.Value.Client_MovingSpeed, 0, -_G.Value.Client_MovingAxis.X * _G.Value.Client_MovingSpeed)
+        _G.Value.Client_MovingDirection = _G.Value.Client_MovingAxisRotated * _G.Value.Client_MovingSpeed
+
+        _G.Value.Character_MoveForce.VectorVelocity = _G.Value.Client_MovingDirection
+    end,
+
+    -- Двигать голову и тело с помощью мыши
+    Mouse = function(Delta : Vector2)
+        if not _G.Value.Interface_CursorLock then return end
+        
+        local Sensitivity = 0.006
+
+        _G.Value.Character_Rotation_Head -= Delta.Y * Sensitivity
+        _G.Value.Character_Rotation_Head = math.clamp(_G.Value.Character_Rotation_Head, -_G.Value.Character_Rotation_Head_Limit, _G.Value.Character_Rotation_Head_Limit)
+
+        _G.Value.Character_Rotation -= Delta.X * Sensitivity
     end
 
 }
