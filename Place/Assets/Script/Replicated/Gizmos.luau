@@ -59,15 +59,19 @@ _G.Gizmos = {
     -- ===========================================================================
 
     -- Рисует линию
-    Line = function(Start : Vector3, End : Vector3, Color : Color3?, Transparent : number?, Thickness : number?) : LineHandleAdornment
+    Line = function(Start : Vector3, End : Vector3, Color : Color3?, Transparent : number?, Thickness : number?, CameraAutoSize : boolean?) : LineHandleAdornment
         local Line = _G.Gizmos.__GetLine()
+        Line.Parent = _G.Game.Folders.GizmosU
         table.insert(_G.Gizmos.__LineActive, Line)
 
         Thickness = Thickness or 10
-        Thickness *= 0.075
 
-        local Distance = (__Camera.CFrame.Position - ((Start + End) * 0.5)).Magnitude
-        Thickness *= Distance
+        if CameraAutoSize == nil then CameraAutoSize = true end
+
+        if CameraAutoSize then
+            Thickness *= 0.075
+            Thickness *= (__Camera.CFrame.Position - ((Start + End) * 0.5)).Magnitude
+        end
 
         Line.Visible = true
         Line.Thickness = Thickness
@@ -82,18 +86,22 @@ _G.Gizmos = {
     end,
 
     -- Рисует точку
-    Point = function(Position : Vector3, Color : Color3?, Transparent : number?, Radius : number?) : SphereHandleAdornment
+    Point = function(Position : Vector3, Color : Color3?, Transparent : number?, Diameter : number?, CameraAutoSize : boolean?) : SphereHandleAdornment
         local Point = _G.Gizmos.__GetPoint()
+        Point.Parent = _G.Game.Folders.GizmosU
         table.insert(_G.Gizmos.__PointActive, Point)
 
-        Radius = Radius or 10
-        Radius *= 0.001
+        Diameter = Diameter or 10
 
-        local Distance = (__Camera.CFrame.Position - Position).Magnitude
-        Radius *= Distance
+        if CameraAutoSize == nil then CameraAutoSize = true end
+        
+        if CameraAutoSize then
+            Diameter *= 0.001
+            Diameter *=(__Camera.CFrame.Position - Position).Magnitude
+        end
 
         Point.Visible = true
-        Point.Radius = Radius
+        Point.Radius = Diameter * 0.5
         Point.Color3 = Color or Color3.new(1, 1, 1)
         Point.Transparency = Transparent or 0
 
@@ -102,11 +110,30 @@ _G.Gizmos = {
         return Point
     end,
 
+    -- Рисует RaycastResult
+    CastResult = function(CastResult : RaycastResult?, Color : Color3?, Transparent : number?, Size : number?, NormalColor : Color3?, NormalLength : number?, CameraAutoSize : boolean?)
+        if CastResult == nil then return end
+
+        if CameraAutoSize == nil then CameraAutoSize = false end
+        
+        Size = Size or 0.1
+        NormalLength = Size * (NormalLength or 10)
+        
+        --[[if CameraAutoSize then
+            NormalLength *= 0.001
+            NormalLength *= (__Camera.CFrame.Position - CastResult.Position).Magnitude
+        end]]
+
+        _G.Gizmos.Point(CastResult.Position, Color, Transparent, Size, CameraAutoSize)
+        _G.Gizmos.Line (CastResult.Position, CastResult.Position + CastResult.Normal * NormalLength, NormalColor or Color3.new(0,0,1), Transparent, Size * 100, CameraAutoSize)
+    end,
+
     -- Уничтожает всё нарисованное
     ClearAll = function()
         for i = 1, #_G.Gizmos.__LineActive do
             local Line = _G.Gizmos.__LineActive[i]
             Line.Visible = false
+            Line.Parent = _G.Game.Folders.Gizmos
             table.insert(_G.Gizmos.__LinePool, Line)
         end
         table.clear(_G.Gizmos.__LineActive)
@@ -114,6 +141,7 @@ _G.Gizmos = {
         for i = 1, #_G.Gizmos.__PointActive do
             local Point = _G.Gizmos.__PointActive[i]
             Point.Visible = false
+            Point.Parent = _G.Game.Folders.Gizmos
             table.insert(_G.Gizmos.__PointPool, Point)
         end
         table.clear(_G.Gizmos.__PointActive)

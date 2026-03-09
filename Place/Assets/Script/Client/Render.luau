@@ -22,7 +22,7 @@ _G.Render = {
         local CameraTransform = _G.Value.Character_Eyes.WorldCFrame
 
         if _G.Value.Other_CameraType > 0 then
-            CameraTransform = _G.Transform.OffsetLocal(CameraTransform, 0, 0, _G.Value.Other_CameraType == 1 and 5 or -5)
+            CameraTransform = _G.Transform.OffsetLocal(CameraTransform, 0, 0, _G.Value.Other_CameraType == 1 and 10 or -10)
             if _G.Value.Other_CameraType == 2 then
                 CameraTransform = _G.Transform.RotatePYR(CameraTransform, 0, math.rad(180), 0)
             end
