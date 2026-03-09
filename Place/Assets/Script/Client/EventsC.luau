@@ -16,6 +16,8 @@ _G.Events = {
 
     -- Вызывается каждый кадр при рендере
     Event_Render = function(DeltaTime : number)
+        _G.Value.Game_Time += DeltaTime
+
         _G.Gizmos.ClearAll()
 
         _G.Client.Update_Render(DeltaTime)

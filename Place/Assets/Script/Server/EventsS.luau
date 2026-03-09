@@ -16,6 +16,8 @@ _G.Events = {
 
     -- Вызывается каждый раз при заканчивании симуляции физики
     Event_Update = function(DeltaTime : number)
+        _G.Value.Game_Time += DeltaTime
+
         _G.World.Step(DeltaTime)
         
         _G.Gizmos.ClearAll()

@@ -14,8 +14,9 @@ _G.Value = {
         Debug_Log_PacketGet = true,
         Debug_Draw_Raycast = true,
 
-        Character_Rotation_Head_Limit = math.rad(80),
+        Character_Rotation_Head_Limit = Vector2.new(-math.rad(70), math.rad(90)),
         Client_Sensitivity = 0.006,
+        Client_JumpPower = 15,
 
     --#endregion
 
@@ -45,7 +46,9 @@ _G.Value = {
     Input_PressedKeys = {},
 
     Character_Rotation_Head = 0,
-    Character_Rotation = 0
+    Character_Rotation = 0,
+
+    Game_Time = 0
 
 } :: G_Value
 
@@ -113,6 +116,9 @@ type G_Value = {
         -- Персонажы игроков
         Game_Characters : {[Player] : Model},
 
+        -- Сколько секунд уже существует?
+        Game_Time : number,
+
     --#endregion
 
     --#region Ресурсы
@@ -153,11 +159,17 @@ type G_Value = {
         -- Скорость игрока
         Client_MovingSpeed : number,
 
+        -- Сила прыжка
+        Client_JumpPower : number,
+
         -- Сенса мыши
         Client_Sensitivity : number,
 
         -- Пол под ногами игрока
         Client_Raycast_Ground : RaycastParams?,
+
+        -- Градус пола
+        Client_GroundAngle : number,
 
     --#endregion
 
@@ -214,7 +226,7 @@ type G_Value = {
         Character_MoveForce : LinearVelocity,
 
         -- Лимит поворота головы по Pitch
-        Character_Rotation_Head_Limit : number,
+        Character_Rotation_Head_Limit : Vector2,
 
         -- Поворот головы Pitch
         Character_Rotation_Head : number,

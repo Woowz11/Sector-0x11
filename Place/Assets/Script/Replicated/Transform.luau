@@ -46,11 +46,25 @@ _G.Transform = {
     RotatePYR = function(Transform : CFrame, Pitch : number | Vector3 | CFrame, Yaw : number?, Roll : number?) : CFrame
         local Rotation = typeof(Pitch) == "CFrame" and Pitch or _G.Transform.RotationPYR(Pitch, Yaw, Roll)
         return Transform * Rotation
-    end
+    end,
 
     -- ===========================================================================
     -- Размер
 
+    -- ===========================================================================
+    -- Соединения
+
+    -- Симулирует трансформацию Motor6D так, что кажется будто он ребёнок другого Motor6D
+    SimulateChildMotor6D = function(Child : Motor6D, Parent : Motor6D) : CFrame
+        local CC0 = Child .C0
+        local PC0 = Parent.C0
+
+        local ToParent = CC0:ToObjectSpace(PC0)
+
+        local ToChild = ToParent:Inverse()
+
+        return ToParent * _G.Transform.OffsetWorld(Parent.Transform.Rotation * ToChild, Parent.Transform.Position)
+    end
 }
 
 return nil

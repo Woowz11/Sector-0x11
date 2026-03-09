@@ -21,14 +21,23 @@ _G.Moving = {
 
         _G.Value.Client_MovingDirection = _G.Value.Client_MovingAxisRotated * _G.Value.Client_MovingSpeed
 
-        _G.Value.Character_MoveForce.Enabled = _G.Value.Client_Raycast_Ground ~= nil
-
         if _G.Value.Client_Raycast_Ground then
             local GroundNormal = _G.Value.Client_Raycast_Ground.Normal
+            _G.Value.Client_GroundAngle = math.deg(math.acos(GroundNormal.Y))
+
+            local MaxForceScale = 1
+            if _G.Value.Client_GroundAngle >= 25 then
+                MaxForceScale = math.clamp(1 - (_G.Value.Client_GroundAngle - 25) / (60 - 25), 0, 1)
+            end
+
+            _G.Value.Character_MoveForce.MaxForce = 500 * MaxForceScale
 
             _G.Value.Client_MovingDirection = (_G.Value.Client_MovingDirection - GroundNormal * _G.Value.Client_MovingDirection:Dot(GroundNormal))
 
             _G.Value.Character_MoveForce.VectorVelocity = _G.Value.Client_MovingDirection
+        else
+            _G.Value.Client_GroundAngle = -1
+            _G.Value.Character_MoveForce.MaxForce = 0
         end
     end,
 
@@ -44,14 +53,18 @@ _G.Moving = {
         if not _G.Value.Interface_CursorLock then return end
 
         _G.Value.Character_Rotation_Head -= Delta.Y * _G.Value.Client_Sensitivity
-        _G.Value.Character_Rotation_Head = math.clamp(_G.Value.Character_Rotation_Head, -_G.Value.Character_Rotation_Head_Limit, _G.Value.Character_Rotation_Head_Limit)
+        _G.Value.Character_Rotation_Head = math.clamp(_G.Value.Character_Rotation_Head, _G.Value.Character_Rotation_Head_Limit.X, _G.Value.Character_Rotation_Head_Limit.Y)
 
         _G.Value.Character_Rotation -= Delta.X * _G.Value.Client_Sensitivity
     end,
 
     -- Прыгнуть
     Jump = function()
-        _G.Physic.Impulse(_G.Value.Character_ColD, Vector3.new(0, 15, 0))
+        if not _G.Value.Client_Raycast_Ground then return end
+
+        local GroundNormal = _G.Value.Client_Raycast_Ground.Normal
+
+        _G.Physic.Impulse(_G.Value.Character_ColD, GroundNormal * _G.Value.Client_JumpPower)
     end,
 
     -- Телепортировать

@@ -71,9 +71,62 @@ _G.Character = {
 
     -- Анимирует персонажа игрока
     CharacterAnimation_Player = function(DT : number)
+        _G.Value.Character_ColD.AssemblyAngularVelocity = Vector3.zero
         _G.Value.Character_ColD.CFrame = _G.Transform.SetRotationPYR(_G.Value.Character_ColD.CFrame, 0, 0, 0)
 
-        _G.Value.Character_Motor_Head.Transform = _G.Transform.RotationPYR(0, _G.Value.Character_Rotation, 0) * _G.Transform.RotationPYR(_G.Value.Character_Rotation_Head, 0, 0)
+        local HeadRotation = _G.Transform.RotationPYR(0, _G.Value.Character_Rotation, 0)
+
+        --#region Вращение тела
+
+            local _, HeadYaw, _ = HeadRotation:ToEulerAnglesYXZ()
+            local _, BodyYaw, _ = _G.Value.Character_Motor_BodyD.Transform:ToEulerAnglesYXZ()
+            local YawDifference = HeadYaw - BodyYaw
+            while YawDifference > math.pi  do YawDifference -= 2 * math.pi end
+            while YawDifference < -math.pi do YawDifference += 2 * math.pi end
+
+            local Limit = math.rad(45)
+            local YawStep = 0
+            if YawDifference > Limit then
+                YawStep = YawDifference - Limit
+            elseif YawDifference < -Limit then
+                YawStep = YawDifference + Limit
+            end
+
+            _G.Value.Character_Motor_BodyD.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_BodyD.Transform, 0, YawStep, 0)
+            _G.Value.Character_Motor_BodyU.Transform = _G.Value.Character_Motor_BodyD.Transform
+            _G.Value.Character_Motor_Neck .Transform = _G.Value.Character_Motor_BodyU.Transform
+
+            _G.Value.Character_Motor_ArmRU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmRU, _G.Value.Character_Motor_BodyU)
+
+            _G.Value.Character_Motor_ArmRU.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmRU.Transform, math.sin(_G.Value.Game_Time / 5) / 10, math.cos(_G.Value.Game_Time / 5 * 1.1) / 10, 0)
+
+            _G.Value.Character_Motor_ArmR .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmR , _G.Value.Character_Motor_ArmRU)
+
+            _G.Value.Character_Motor_ArmR.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmR.Transform, ((math.sin(_G.Value.Game_Time) + 0.5) * 2) / 20, math.cos(_G.Value.Game_Time * 1.1) / 10, 0)
+
+            _G.Value.Character_Motor_ArmRD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmRD, _G.Value.Character_Motor_ArmR )
+
+            _G.Value.Character_Motor_ArmLU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmLU, _G.Value.Character_Motor_BodyU)
+
+            _G.Value.Character_Motor_ArmLU.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmLU.Transform, math.sin(_G.Value.Game_Time * 1.1) / 10, math.cos(_G.Value.Game_Time) / 10, 0)
+
+            _G.Value.Character_Motor_ArmL .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmL , _G.Value.Character_Motor_ArmLU)
+
+            _G.Value.Character_Motor_ArmL.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_ArmL.Transform, ((math.sin(_G.Value.Game_Time / 5 * 1.1) + 0.5) * 2) / 20, math.cos(_G.Value.Game_Time / 5) / 10, 0)
+
+            _G.Value.Character_Motor_ArmLD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_ArmLD, _G.Value.Character_Motor_ArmL )
+
+            _G.Value.Character_Motor_LegRU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegRU, _G.Value.Character_Motor_BodyD)
+            _G.Value.Character_Motor_LegR .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegR , _G.Value.Character_Motor_LegRU)
+            _G.Value.Character_Motor_LegRD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegRD, _G.Value.Character_Motor_LegR )
+
+            _G.Value.Character_Motor_LegLU.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegLU, _G.Value.Character_Motor_BodyD)
+            _G.Value.Character_Motor_LegL .Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegL , _G.Value.Character_Motor_LegLU)
+            _G.Value.Character_Motor_LegLD.Transform = _G.Transform.SimulateChildMotor6D(_G.Value.Character_Motor_LegLD, _G.Value.Character_Motor_LegL )
+
+        --#endregion
+
+        _G.Value.Character_Motor_Head.Transform = HeadRotation * _G.Transform.RotationPYR(_G.Value.Character_Rotation_Head, 0, 0)
     end
 }
 
