@@ -12,6 +12,7 @@ _G.Value = {
         Debug_Log_ResourceLoading = true,
         Debug_Log_PacketSend = true,
         Debug_Log_PacketGet = true,
+        Debug_Draw_Raycast = true,
 
         Character_Rotation_Head_Limit = math.rad(80),
         Client_Sensitivity = 0.006,
@@ -75,6 +76,9 @@ type G_Value = {
         Debug_Log_PacketSend : boolean,
         -- Показывает получение пакетов
         Debug_Log_PacketGet : boolean,
+
+        -- Отображать лучи
+        Debug_Draw_Raycast : boolean,
 
     --#endregion
 
@@ -147,6 +151,9 @@ type G_Value = {
 
         -- Сенса мыши
         Client_Sensitivity : number,
+
+        -- Пол под ногами игрока
+        Client_Raycast_Ground : RaycastParams?,
 
     --#endregion
 

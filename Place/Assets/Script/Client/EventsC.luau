@@ -16,6 +16,8 @@ _G.Events = {
 
     -- Вызывается каждый кадр при рендере
     Event_Render = function(DeltaTime : number)
+        _G.Gizmos.ClearAll()
+
         _G.Client.Update_Render(DeltaTime)
         _G.Render.       Render(DeltaTime)
     end,

@@ -9,6 +9,8 @@
 |Enum|_G.Enum|Различные enum|
 |Logger|_G.Logger|Отправляет сообщения в консоль|
 |Resource|_G.Resource|Отвечает за ресурсы|
+|Game|_G.Game|Отвечает за игру|
+|Gizmos|_G.Gizmos|Рисует отладку|
 |Transform|_G.Transform|Работа с поворотами, позициями, размерами|
 |Instance|_G.Instance|Работа с Instance объектами|
 |Physic|_G.Physic|Работа с физикой и партами|

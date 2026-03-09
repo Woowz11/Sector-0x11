@@ -6,6 +6,8 @@ _G.Moving = {
 
     -- Обновляет движения
     Update = function(DT : number)
+        _G.Moving.Raycasts()
+
         local W = _G.Input.KeyPressed(Enum.KeyCode.W)
         local S = _G.Input.KeyPressed(Enum.KeyCode.S)
         local D = _G.Input.KeyPressed(Enum.KeyCode.D)
@@ -20,6 +22,13 @@ _G.Moving = {
         _G.Value.Client_MovingDirection = _G.Value.Client_MovingAxisRotated * _G.Value.Client_MovingSpeed
 
         _G.Value.Character_MoveForce.VectorVelocity = _G.Value.Client_MovingDirection
+
+        
+    end,
+
+    -- Создаёт лучи
+    Raycasts = function()
+        _G.Value.Client_Raycast_Ground = _G.Physic.Raycast(_G.Value.Character_ColD.CFrame.Position, _G.Value.Character_ColD.CFrame.Position + Vector3.new(0,-0.6,0))
     end,
 
     -- Двигать голову и тело с помощью мыши

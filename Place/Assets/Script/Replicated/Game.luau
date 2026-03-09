@@ -13,11 +13,12 @@ _G.Game = {
 
         --#region Создание временных папок
 
-            _G.Game.Folders.Data     = _G.Instance.GetOrCreate("Folder", "__Data" , workspace                         )
-            _G.Game.Folders.Players  = _G.Instance.GetOrCreate("Folder", "Players", _G.Game.Folders.Data              )
-            _G.Game.Folders.Net      = _G.Instance.GetOrCreate("Folder", "__Net"  , _G.Value.Service_ReplicatedStorage)
-            _G.Game.Folders.StorageR = _G.Instance.GetOrCreate("Folder", "Storage", _G.Value.Service_ReplicatedStorage)
-            _G.Game.Folders.StorageS = _G.Instance.GetOrCreate("Folder", "Storage", _G.Value.Service_ServerStorage    )
+            _G.Game.Folders.Data     = _G.Instance.GetOrCreate("Folder", "__Data"  , workspace                         )
+            _G.Game.Folders.Players  = _G.Instance.GetOrCreate("Folder", "Players" , _G.Game.Folders.Data              )
+            _G.Game.Folders.Net      = _G.Instance.GetOrCreate("Folder", "__Net"   , _G.Value.Service_ReplicatedStorage)
+            _G.Game.Folders.StorageR = _G.Instance.GetOrCreate("Folder", "Storage" , _G.Value.Service_ReplicatedStorage)
+            _G.Game.Folders.StorageS = _G.Instance.GetOrCreate("Folder", "Storage" , _G.Value.Service_ServerStorage    )
+            _G.Game.Folders.Gizmos   = _G.Instance.GetOrCreate("Folder", "__Gizmos", workspace                         )
 
         --#endregion
 
