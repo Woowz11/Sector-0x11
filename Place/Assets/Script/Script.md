@@ -15,6 +15,7 @@
 |Instance|_G.Instance|Работа с Instance объектами|
 |Physic|_G.Physic|Работа с физикой и партами|
 |Character|_G.Character|Для работы с персонажем|
+|Player|_G.Player|Для работы с игроками|
 |Net|_G.Net|Синхронизация между сервером и клиентом|
 
 ## Server
@@ -22,6 +23,8 @@
 |Название|Путь|Информация|
 |-|-|-|
 |Events|_G.Events|Серверные ивенты|
+|World|_G.World|Для работы с миром и картой|
+|Services_World/TransformParts|_G.World.TransformParts|Двигает, вращает, меняет размер у объектов|
 |Server|_G.Server|Отвечает за сервер|
 
 ## Client

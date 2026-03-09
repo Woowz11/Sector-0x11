@@ -6,7 +6,7 @@ _G.Events = {
 
     -- Вызывается при запуске сервера
     Event_ServerLaunch = function()
-
+        _G.World.Launch()
     end,
 
     -- Вызывается при закрытии сервера
@@ -16,6 +16,8 @@ _G.Events = {
 
     -- Вызывается каждый раз при заканчивании симуляции физики
     Event_Update = function(DeltaTime : number)
+        _G.World.Step(DeltaTime)
+        
         _G.Gizmos.ClearAll()
     end,
 

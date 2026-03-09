@@ -5,7 +5,7 @@
 _G.Logger = {
     
     -- Префикс сообщения
-    __Prefix = (_G.Value.Info_ServerSide and "🟧" or "🟦") .. " : ",
+    __Prefix = (_G.Value.Info_ServerSide and "S🟧" or "C🟦") .. " : ",
 
     -- Превращает сообщение в свой стиль
     __Message = function(Prefix : string, ... : any)

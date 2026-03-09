@@ -21,16 +21,22 @@ _G.Moving = {
 
         _G.Value.Client_MovingDirection = _G.Value.Client_MovingAxisRotated * _G.Value.Client_MovingSpeed
 
-        --_G.Value.Character_MoveForce.VectorVelocity = _G.Value.Character_ColD.AssemblyLinearVelocity + _G.Value.Client_MovingDirection
+        _G.Value.Character_MoveForce.Enabled = _G.Value.Client_Raycast_Ground ~= nil
 
-        
+        if _G.Value.Client_Raycast_Ground then
+            local GroundNormal = _G.Value.Client_Raycast_Ground.Normal
+
+            _G.Value.Client_MovingDirection = (_G.Value.Client_MovingDirection - GroundNormal * _G.Value.Client_MovingDirection:Dot(GroundNormal))
+
+            _G.Value.Character_MoveForce.VectorVelocity = _G.Value.Client_MovingDirection
+        end
     end,
 
     -- Создаёт лучи
     Raycasts = function()
         -- Детект пола
         _G.Value.Client_Raycast_Ground = _G.Physic.SpherecastSingle((_G.Transform.OffsetLocal(_G.Value.Character_ColD.CFrame, 0, 0.1, 0)).Position, Vector3.new(0, -0.2, 0), _G.Value.Character_ColD.Size.X, _G.Physic.IgnoreParams({_G.Value.Character_Character}))
-        _G.Logger.Info(_G.Value.Client_Raycast_Ground)
+        --_G.Logger.Info(_G.Value.Client_Raycast_Ground)
     end,
 
     -- Двигать голову и тело с помощью мыши
@@ -41,7 +47,15 @@ _G.Moving = {
         _G.Value.Character_Rotation_Head = math.clamp(_G.Value.Character_Rotation_Head, -_G.Value.Character_Rotation_Head_Limit, _G.Value.Character_Rotation_Head_Limit)
 
         _G.Value.Character_Rotation -= Delta.X * _G.Value.Client_Sensitivity
-    end
+    end,
+
+    -- Прыгнуть
+    Jump = function()
+        _G.Physic.Impulse(_G.Value.Character_ColD, Vector3.new(0, 15, 0))
+    end,
+
+    -- Телепортировать
+    Teleport = function(Position : Vector3) _G.Player.Teleport(_G.Value.Client_Player, Position) end
 
 }
 

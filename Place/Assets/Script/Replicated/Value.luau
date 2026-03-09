@@ -30,6 +30,7 @@ _G.Value = {
 
     Game_Players      = {},
     Game_Players_Sync = {},
+    Game_Characters   = {},
 
     Client_HasCharacter = false,
     Client_Alive = false,
@@ -108,6 +109,9 @@ type G_Value = {
 
         -- Игроки на плейсе (синхронизировано между сервером и клиентом)
         Game_Players_Sync : {[number] : Player},
+
+        -- Персонажы игроков
+        Game_Characters : {[Player] : Model},
 
     --#endregion
 

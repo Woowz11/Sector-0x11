@@ -40,6 +40,7 @@ _G.Client = {
     -- Персонаж создался на сервере
     CharacterCreated = function(Character : Model)
         _G.Value.Character_Character = Character
+        _G.Value.Game_Characters[_G.Value.Client_Player] = Character
 
         _G.Render.Setup_Camera()
 
@@ -63,7 +64,7 @@ _G.Client = {
 
     -- Обновляет каждый тик, пока игрок жив
     Heartbeat = function(DT : number)
-        
+        if _G.Value.Character_ColD.Position.Y <= -500 then _G.Moving.Teleport(Vector3.new(0, 300, 100)) end
     end,
 
     -- Обновляет каждый кадр

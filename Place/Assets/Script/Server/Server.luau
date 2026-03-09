@@ -29,6 +29,7 @@ _G.Server = {
     CreatePlayer = function(Player : Player)
         local Character = _G.Character.CreateCharacter_Player(Player)
         Character:SetAttribute("User", Player.UserId)
+        _G.Value.Game_Characters[Player] = Character
         Character.Parent = _G.Game.Folders.Players
 
         _G.Net.SetPhysicOwner(Character, Player)

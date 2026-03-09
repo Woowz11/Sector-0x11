@@ -77,6 +77,11 @@ _G.Physic = {
         RaycastParams__.FilterType = Enum.RaycastFilterType.Exclude
         RaycastParams__.FilterDescendantsInstances = Objects
         return RaycastParams__
+    end,
+
+    -- Применяет импульс
+    Impulse = function(Object : BasePart, Impulse : Vector3)
+        Object.AssemblyLinearVelocity += Impulse
     end
 
 }

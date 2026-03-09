@@ -3,7 +3,7 @@
 --!native
 
 return function(ServerSide : boolean, StartTime : number, Scripts : table)
-    local Scripts_Replicated = { "Value", "Enum", "Logger", "Resource", "Game", "Gizmos", "Transform", "Instance", "Physic", "Character", "Net" }
+    local Scripts_Replicated = { "Value", "Enum", "Logger", "Resource", "Game", "Gizmos", "Transform", "Instance", "Physic", "Character", "Player", "Net" }
 
     print("<—————————— ( Загрузка " .. (ServerSide and "S" or "C") .. " ) ——————————>")
     print("↓")
@@ -29,10 +29,10 @@ return function(ServerSide : boolean, StartTime : number, Scripts : table)
 
     --#region Загрузка скриптов из Replicated
         local LoadTime = os.clock() - StartTime
-        print(Message("Bootstrap", "🟩", LoadTime)) -- Bootstrap типо загрузился
+        print(Message("Bootstrap", "S/C🟩", LoadTime)) -- Bootstrap типо загрузился
         TotalLoadTime += LoadTime
         for _, Script in ipairs(Scripts_Replicated) do
-            Load(Script, "@game/ReplicatedStorage/Script", "🟩")
+            Load(Script, "@game/ReplicatedStorage/Script", "S/C🟩")
 
             if Script == "Value" then
                 _G.Value.Info_ServerSide =     ServerSide
@@ -46,7 +46,7 @@ return function(ServerSide : boolean, StartTime : number, Scripts : table)
     --#region Загрузка скриптов из Server/Client
         local Folder = ServerSide and "@game/ServerScriptService" or "@game/StarterPlayer/StarterPlayerScripts"
         for _, Script in ipairs(Scripts) do
-            Load(Script, Folder, ServerSide and "🟧" or "🟦")
+            Load(Script, Folder, ServerSide and "  S🟧" or "  C🟦")
         end
     --#endregion
 
