@@ -12,7 +12,7 @@ _G.Character = {
 
     -- Создаёт персонажа гуманоида
     CreateCharacter_Humanoid = function() : Instance
-        local Character = _G.Instance.Clone(_G.Value.Resource_Character, workspace)
+        local Character = _G.Instance.Clone(_G.Value.Resource_Object_Character, workspace)
         return Character
     end,
 
@@ -151,7 +151,7 @@ _G.Character = {
 
             _G.Value.Character_Motor_BodyD.Transform = _G.Transform.RotatePYR(_G.Value.Character_Motor_BodyD.Transform, 0, YawStep, 0)
 
-            if _G.Value.Client_Moving then
+            if _G.Value.Client_Moving or _G.Moving.GroundDoRotate then
                 _G.Value.Character_Motor_BodyD.Transform = _G.Value.Character_Motor_BodyD.Transform:Lerp(_G.Transform.SetRotationPYR(_G.Value.Character_Motor_BodyD.Transform, 0, _G.Value.Character_Rotation, 0), DT * 10)
             end
 
@@ -235,21 +235,21 @@ _G.Character = {
         local LegLD = ColD:FindFirstChild("Motor Leg L D")
 
         if DT == nil then
-            Head.Transform   = Motor_Head  or CFrame.identity
-            Neck.Transform   = Motor_Neck  or CFrame.identity
+            Head .Transform  = Motor_Head  or CFrame.identity
+            Neck .Transform  = Motor_Neck  or CFrame.identity
             BodyU.Transform  = Motor_BodyU or CFrame.identity
             BodyD.Transform  = Motor_BodyD or CFrame.identity
             ArmRU.Transform  = Motor_ArmRU or CFrame.identity
-            ArmR.Transform   = Motor_ArmR  or CFrame.identity
+            ArmR .Transform  = Motor_ArmR  or CFrame.identity
             ArmRD.Transform  = Motor_ArmRD or CFrame.identity
             ArmLU.Transform  = Motor_ArmLU or CFrame.identity
-            ArmL.Transform   = Motor_ArmL  or CFrame.identity
+            ArmL .Transform  = Motor_ArmL  or CFrame.identity
             ArmLD.Transform  = Motor_ArmLD or CFrame.identity
             LegRU.Transform  = Motor_LegRU or CFrame.identity
-            LegR.Transform   = Motor_LegR  or CFrame.identity
+            LegR .Transform  = Motor_LegR  or CFrame.identity
             LegRD.Transform  = Motor_LegRD or CFrame.identity
             LegLU.Transform  = Motor_LegLU or CFrame.identity
-            LegL.Transform   = Motor_LegL  or CFrame.identity
+            LegL .Transform  = Motor_LegL  or CFrame.identity
             LegLD.Transform  = Motor_LegLD or CFrame.identity
         else
             DT *= 10

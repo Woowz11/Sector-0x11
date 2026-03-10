@@ -82,7 +82,18 @@ _G.Physic = {
     -- Применяет импульс
     Impulse = function(Object : BasePart, Impulse : Vector3)
         Object.AssemblyLinearVelocity += Impulse
-    end
+    end,
+
+    -- Делает симуляцию вращения (подходит для статичных объектов)
+    SimulateRotation = function(Object : BasePart, DT : number, Pitch : number, Yaw : number, Roll : number)
+        local OldCFrame = Object.CFrame
+        local NewCFrame = _G.Transform.RotatePYR(OldCFrame, Pitch * DT, Yaw * DT, Roll * DT)
+        Object.CFrame = NewCFrame
+
+        local Delta = NewCFrame * OldCFrame:Inverse()
+        local Axis, Angle = Delta:ToAxisAngle()
+        Object.AssemblyAngularVelocity = Axis * (Angle / DT)
+    end,
 
 }
 

@@ -14,6 +14,7 @@ _G.Value = {
         Debug_Log_PacketSend = 1,
         Debug_Log_PacketGet = 1,
         Debug_Draw_Raycast = false,
+        Debug_Draw_ServicesWorld = true,
 
         Character_Rotation_Head_Limit = Vector2.new(-math.rad(70), math.rad(90)),
         Client_Sensitivity = 0.006,
@@ -29,6 +30,8 @@ _G.Value = {
     Service_StarterUI         = game:GetService("StarterGui"       ),
     Service_UserInput         = game:GetService("UserInputService" ),
     Service_ServerStorage     = game:GetService("ServerStorage"    ),
+    Service_Asset             = game:GetService("AssetService"     ),
+    Service_Content           = game:GetService("ContentProvider"  ),
 
     Game_Players      = {},
     Game_Characters   = {},
@@ -88,6 +91,9 @@ type Type_Value = {
         -- Отображать лучи
         Debug_Draw_Raycast : boolean,
 
+        -- Рисует отладку об Services_World
+        Debug_Draw_ServicesWorld : boolean,
+
     --#endregion
 
     --#region Сервисы
@@ -106,6 +112,10 @@ type Type_Value = {
         Service_StarterUI : StarterGui,
         -- Управление
         Service_UserInput : UserInputService,
+        -- Ассеты
+        Service_Asset : AssetService,
+        -- Работа с контентом
+        Service_Content : ContentProvider,
 
     --#endregion
 
@@ -128,7 +138,10 @@ type Type_Value = {
     --#region Ресурсы
 
         -- Объект тело игрока
-        Resource_Character : Instance,
+        Resource_Object_Character : Instance,
+
+        -- Белая текстура
+        Resurce_Texture_White : string,
 
     --#endregion
 
@@ -312,7 +325,7 @@ type Type_ClientInfo = {
     Motor_LegRD : CFrame,
     Motor_LegLU : CFrame,
     Motor_LegL  : CFrame,
-    Motor_LegLD : CFrame,
+    Motor_LegLD : CFrame
 }
 
 _G.Value.Function_ClientInfo_To_Raw = function(ClientInfo : Type_ClientInfo)
@@ -339,7 +352,9 @@ _G.Value.Function_ClientInfo_To_Raw = function(ClientInfo : Type_ClientInfo)
     }
 end
 _G.Value.Function_Raw_To_ClientInfo = function(Raw) : Type_ClientInfo
-    return {
+    local Character = Raw[18]
+
+    local Result = {
         Motor_Head  = _G.Net.SimpleToCFrame(Raw[1 ]),
         Motor_Neck  = _G.Net.SimpleToCFrame(Raw[2 ]),
         Motor_BodyU = _G.Net.SimpleToCFrame(Raw[3 ]),
@@ -358,8 +373,10 @@ _G.Value.Function_Raw_To_ClientInfo = function(Raw) : Type_ClientInfo
         Motor_LegLD = _G.Net.SimpleToCFrame(Raw[16]),
 
         Player    = Raw[17],
-        Character = Raw[18]
+        Character = Character
     }
+    
+    return Result
 end
 
 -- Пакет с информацией об сервере

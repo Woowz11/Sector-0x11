@@ -17,7 +17,7 @@ _G.Gizmos = {
 
     -- Получить линию из пула
     __GetLine = function() : LineHandleAdornment
-        local Line = table.remove(_G.Gizmos.__LinePool)
+        local Line : LineHandleAdornment = table.remove(_G.Gizmos.__LinePool)
 
         if Line then return Line end
 
@@ -40,7 +40,7 @@ _G.Gizmos = {
 
     -- Получить линию из пула
     __GetPoint = function() : SphereHandleAdornment
-        local Point = table.remove(_G.Gizmos.__PointPool)
+        local Point : SphereHandleAdornment = table.remove(_G.Gizmos.__PointPool)
 
         if Point then return Point end
 
@@ -54,6 +54,35 @@ _G.Gizmos = {
         Point.ZIndex = -1
 
         return Point
+    end,
+
+    -- Пул моделей
+    __ModelPool   = {},
+    -- Пул активных моделей
+    __ModelActive = {},
+
+    -- Получить модель из пула
+    __GetModel = function() : Part
+        local Model : Part = table.remove(_G.Gizmos.__ModelPool)
+
+        if Model then return Model end
+
+        Model = _G.Instance.Create("Part", _G.Game.Folders.Gizmos, "Model " .. _G.Gizmos.__Created)
+        _G.Gizmos.__Created += 1
+
+        Model.CastShadow = false
+        Model.Material = Enum.Material.Neon
+        Model.Anchored = true
+        Model.CanCollide = false
+        Model.CanTouch = false
+        Model.AudioCanCollide = false
+        Model.CanQuery = false
+        Model.EnableFluidForces = false
+        Model.Massless = true
+        Model.Locked = true
+        Model.Transparency = 1
+
+        return Model
     end,
 
     -- ===========================================================================
@@ -110,6 +139,26 @@ _G.Gizmos = {
         return Point
     end,
 
+    -- Рисует парт
+    Part = function(Original : BasePart, Position : Vector3?, Color : Color3?)
+        local P, Y, R = Original.CFrame:ToEulerAnglesXYZ()
+        _G.Gizmos.Model(Position or Original.Position, Vector3.new(P, Y, R), Original.Size, Color or Original.Color)
+    end,
+
+    -- Рисует модель
+    Model = function(Position : Vector3, Rotation : Vector3, Size : Vector3, Color : Color3) : MeshPart
+        local Model = _G.Gizmos.__GetModel()
+        Model.Parent = _G.Game.Folders.GizmosU
+        table.insert(_G.Gizmos.__ModelActive, Model)
+
+        Model.Transparency = 0
+        Model.CFrame = CFrame.new(Position) * CFrame.Angles(Rotation.X, Rotation.Y, Rotation.Z)
+        Model.Size = Size
+        Model.Color = Color
+
+        return Model
+    end,
+
     -- Рисует RaycastResult
     CastResult = function(CastResult : RaycastResult?, Color : Color3?, Transparent : number?, Size : number?, NormalColor : Color3?, NormalLength : number?, CameraAutoSize : boolean?)
         if CastResult == nil then return end
@@ -145,6 +194,14 @@ _G.Gizmos = {
             table.insert(_G.Gizmos.__PointPool, Point)
         end
         table.clear(_G.Gizmos.__PointActive)
+
+        for i = 1, #_G.Gizmos.__ModelActive do
+            local Model = _G.Gizmos.__ModelActive[i]
+            Model.Transparency = 1
+            Model.Parent = _G.Game.Folders.Gizmos
+            table.insert(_G.Gizmos.__ModelPool, Model)
+        end
+        table.clear(_G.Gizmos.__ModelActive)
     end
 
 }

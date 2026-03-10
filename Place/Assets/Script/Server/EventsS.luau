@@ -31,13 +31,11 @@ _G.Events = {
             Send_ServerInfo_Time = 0
             _G.Server.SendServerInfoEveryone()
         end
-
-        _G.Gizmos.ClearAll()
     end,
 
     -- Вызывается каждый раз перед заканчивании симуляции физики
     Event_PreUpdate = function(DeltaTime : number)
-        
+        _G.Gizmos.ClearAll()
     end,
 
     -- Вызывается когда новый игрок добавился

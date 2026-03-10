@@ -2,6 +2,26 @@
 --!optimize 2
 --!native
 
+--[[
+
+-- * - значит самогенерируемое
+
+ThatPlayer [string] - Это коллайдер игрока?
+
+Rotate       [bool]   - Вращает объект каждый тик
+Rotate_Pitch [number] - Скорость вращения по Pitch
+Rotate_Yaw   [number] - Скорость вращения по Yaw
+Rotate_Roll  [number] - Скорость вращения по Roll
+
+Move         [bool]    - Двигает объект каждый тип
+Move_Speed   [number]  - Скорость движения
+Move_End     [Vector3] - Финальная позиция объекта
+Move_End_Add [Vector3] - Move_End = Move_Start + Move_End_Add
+Move_Start*  [Vector3] - Начальная позиция
+Move_Offset  [number]  - Offset для позиции (0-1)
+
+]]
+
 _G.World = {
 
     -- Загружает мир

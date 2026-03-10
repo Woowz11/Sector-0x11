@@ -2,11 +2,16 @@
 --!optimize 2
 --!native
 
+local OldGroundPart     : BasePart? = nil
+local OldGroundCFrame   : CFrame?   = nil
+local OldGroundVelocity : Vector3 = Vector3.new(0, 0, 0)
+
 _G.Moving = {
 
     -- Обновляет движения
     Update = function(DT : number)
         _G.Moving.Raycasts()
+        _G.Moving.ApplyGroundChanges(DT)
 
         local W = _G.Input.KeyPressed(Enum.KeyCode.W)
         local S = _G.Input.KeyPressed(Enum.KeyCode.S)
@@ -47,8 +52,45 @@ _G.Moving = {
     Raycasts = function()
         -- Детект пола
         _G.Value.Client_Raycast_Ground = _G.Physic.SpherecastSingle((_G.Transform.OffsetLocal(_G.Value.Character_ColD.CFrame, 0, 0.1, 0)).Position, Vector3.new(0, -0.2, 0), _G.Value.Character_ColD.Size.X, _G.Physic.IgnoreParams({_G.Value.Character_Character}))
-        --_G.Logger.Info(_G.Value.Client_Raycast_Ground)
     end,
+
+    -- Вращает и двигает игрока если пол двигается вращается
+    ApplyGroundChanges = function(DT : number)
+        local Ray = _G.Value.Client_Raycast_Ground
+
+        if Ray then
+            local Part    = Ray.Instance
+            local Current = Part.CFrame
+
+            if Part == OldGroundPart and OldGroundCFrame then
+                local Delta = Current * OldGroundCFrame:Inverse()
+
+                _G.Value.Character_ColD.CFrame = Delta * _G.Value.Character_ColD.CFrame
+
+                local P, Y, R = Delta:ToEulerAnglesXYZ()
+                _G.Value.Character_Rotation += Y
+
+                _G.Moving.GroundDoRotate = Y ~= 0
+
+                OldGroundVelocity = (Current.Position - OldGroundCFrame.Position)
+            else
+                _G.Moving.GroundDoRotate = false
+                OldGroundVelocity = Vector3.new(0, 0, 0)
+            end
+
+            OldGroundPart = Part
+            OldGroundCFrame = Current
+
+        else
+            _G.Moving.GroundDoRotate = false
+            OldGroundPart = nil
+            OldGroundCFrame = nil
+            OldGroundVelocity = Vector3.new(0, 0, 0)
+        end
+    end,
+
+    -- Пол вращается?
+    GroundDoRotate = false,
 
     -- Двигать голову и тело с помощью мыши
     Mouse = function(Delta : Vector2)
@@ -65,8 +107,11 @@ _G.Moving = {
         if not _G.Value.Client_Raycast_Ground then return end
 
         local GroundNormal = _G.Value.Client_Raycast_Ground.Normal
+        local Impulse = GroundNormal * _G.Value.Client_JumpPower
 
-        _G.Physic.Impulse(_G.Value.Character_ColD, GroundNormal * _G.Value.Client_JumpPower)
+        Impulse += OldGroundVelocity * 100 -- Криво работает
+
+        _G.Physic.Impulse(_G.Value.Character_ColD, Impulse)
     end,
 
     -- Телепортировать

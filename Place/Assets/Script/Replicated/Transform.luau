@@ -7,6 +7,12 @@ _G.Transform = {
     -- ===========================================================================
     -- Позиция
 
+    -- Устанавливает позицию
+    SetPosition = function(Transform : CFrame, X : number | Vector3, Y : number?, Z : number?) : CFrame
+        if typeof(X) == "Vector3" then return CFrame.new(X.X, X.Y, X.Z) * Transform.Rotation end
+        return CFrame.new(X, Y, Z) * Transform.Rotation
+    end,
+
     -- Меняет относительно позицию в мировых координатах
     OffsetWorld = function(Transform : CFrame, X : number | Vector3 | CFrame, Y : number?, Z : number?) : CFrame
         if typeof(X) == "number" then return Transform + Vector3.new(X, Y, Z) end
