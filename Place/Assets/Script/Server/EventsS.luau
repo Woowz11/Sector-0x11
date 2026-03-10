@@ -20,6 +20,10 @@ _G.Events = {
     Event_Update = function(DeltaTime : number)
         _G.Value.Game_Time += DeltaTime
 
+        for UserID, ClientInfo in pairs(_G.Value.Game_ServerInfo.Clients) do
+            _G.Character.CharacterAnimation_Player_Apply(ClientInfo.Character,  ClientInfo.Motor_Head, ClientInfo.Motor_Neck, ClientInfo.Motor_BodyU, ClientInfo.Motor_BodyD, ClientInfo.Motor_ArmRU, ClientInfo.Motor_ArmR, ClientInfo.Motor_ArmRD, ClientInfo.Motor_ArmLU, ClientInfo.Motor_ArmL, ClientInfo.Motor_ArmLD, ClientInfo.Motor_LegRU, ClientInfo.Motor_LegR, ClientInfo.Motor_LegRD, ClientInfo.Motor_LegLU, ClientInfo.Motor_LegL, ClientInfo.Motor_LegLD)
+        end
+
         _G.World.Step(DeltaTime)
         
         Send_ServerInfo_Time += DeltaTime
@@ -46,7 +50,6 @@ _G.Events = {
     -- Вызывается когда игрок удаляется
     Event_PlayerRemoving = function(Player : Player)
         _G.Value.Game_Players     [Player.UserId] = nil
-        _G.Value.Game_Players_Sync[Player.UserId] = nil
         _G.Value.Game_ServerInfo.Clients[Player.UserId] = nil
         _G.Server.SendServerInfoEveryone()
         _G.Logger.Info(Player.Name .. " вышел!")
@@ -54,7 +57,6 @@ _G.Events = {
 
     -- Вызывается когда новый игрок добавился (синхронизировано)
     Event_PlayerAdded_Sync = function(Player : Player)
-        _G.Value.Game_Players_Sync[Player.UserId] = Player
         _G.Logger.Info(Player.Name .. " зашёл!")
 
         _G.Server.PlayerJoin(Player)

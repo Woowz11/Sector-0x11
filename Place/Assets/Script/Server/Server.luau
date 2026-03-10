@@ -20,8 +20,8 @@ _G.Server = {
             _G.Server.SendServerInfo(Player)
         end)
 
-        _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.SendClientInfo, function(Player : Player, ClientInfo : Type_ClientInfo)
-            _G.Value.Game_ServerInfo.Clients[Player.UserId] = ClientInfo
+        _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.SendClientInfo, function(Player : Player, ClientInfo)
+            _G.Value.Game_ServerInfo.Clients[Player.UserId] = _G.Value.Function_Raw_To_ClientInfo(ClientInfo)
         end)
     end,
 
@@ -32,7 +32,7 @@ _G.Server = {
 
     -- Отправляет информацию об сервере игроку
     SendServerInfo = function(Player : Player)
-        _G.Net.Send_StC(Player, _G.Enum.PacketID_StC.SendServerInfo, _G.Value.Game_ServerInfo)
+        _G.Net.Send_StC(Player, _G.Enum.PacketID_StC.SendServerInfo, _G.Value.Function_ServerInfo_To_Raw(_G.Value.Game_ServerInfo))
     end,
 
     -- Отправляет информацию об сервере всем игрока

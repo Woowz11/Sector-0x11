@@ -7,6 +7,9 @@ _G.Client = {
     -- Запускает клиент
     Launch = function()
         _G.Value.Client_Player = _G.Value.Service_Players.LocalPlayer
+        _G.Value.Client_Info.Player = _G.Value.Client_Player
+
+        _G.Value.Client_UserID = tostring(_G.Value.Client_Player.UserId)
         _G.Value.Client_Camera = workspace.CurrentCamera
         _G.Value.Input_Mouse   = _G.Value.Client_Player:GetMouse()
 
@@ -40,19 +43,21 @@ _G.Client = {
     end,
 
     -- Получает информацию об сервере
-    GetServerInfo = function(ServerInfo : G_ServerInfo)
-        _G.Value.Game_ServerInfo = ServerInfo
+    GetServerInfo = function(ServerInfo)
+        _G.Value.Game_ServerInfo = _G.Value.Function_Raw_To_ServerInfo(ServerInfo)
         _G.Client.SendClientInfo()
     end,
 
     -- Отправляет информацию об клиенте
     SendClientInfo = function()
-        _G.Net.Send_CtS(_G.Enum.PacketID_CtS.SendClientInfo, _G.Value.Client_Info)
+        _G.Net.Send_CtS(_G.Enum.PacketID_CtS.SendClientInfo, _G.Value.Function_ClientInfo_To_Raw(_G.Value.Client_Info))
     end,
 
     -- Персонаж создался на сервере
     CharacterCreated = function(Character : Model)
         _G.Value.Character_Character = Character
+        _G.Value.Client_Info.Character = Character
+
         _G.Value.Game_Characters[_G.Value.Client_Player] = Character
 
         _G.Render.Setup_Camera()
@@ -70,6 +75,11 @@ _G.Client = {
 
     -- Обновляет каждый тик
     Update = function(DT : number)
+        for UserID, ClientInfo in pairs(_G.Value.Game_ServerInfo.Clients) do
+            if UserID ~= _G.Value.Client_UserID then
+                _G.Character.CharacterAnimation_Player_Apply(ClientInfo.Character,  ClientInfo.Motor_Head, ClientInfo.Motor_Neck, ClientInfo.Motor_BodyU, ClientInfo.Motor_BodyD, ClientInfo.Motor_ArmRU, ClientInfo.Motor_ArmR, ClientInfo.Motor_ArmRD, ClientInfo.Motor_ArmLU, ClientInfo.Motor_ArmL, ClientInfo.Motor_ArmLD, ClientInfo.Motor_LegRU, ClientInfo.Motor_LegR, ClientInfo.Motor_LegRD, ClientInfo.Motor_LegLU, ClientInfo.Motor_LegL, ClientInfo.Motor_LegLD, DT)
+            end
+        end
 
         if _G.Value.Client_Dead then return end
         _G.Client.Heartbeat(DT)

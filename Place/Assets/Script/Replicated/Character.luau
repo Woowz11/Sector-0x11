@@ -171,6 +171,105 @@ _G.Character = {
         --#endregion
 
         _G.Value.Character_Motor_Head.Transform = HeadRotation * _G.Transform.RotationPYR(_G.Value.Character_Rotation_Head, 0, 0)
+
+        --#region Сохранение анимации
+            _G.Value.Client_Info.Motor_Head  = _G.Value.Character_Motor_Head.Transform
+            _G.Value.Client_Info.Motor_Neck  = _G.Value.Character_Motor_Neck.Transform
+            _G.Value.Client_Info.Motor_BodyU = _G.Value.Character_Motor_BodyU.Transform
+            _G.Value.Client_Info.Motor_BodyD = _G.Value.Character_Motor_BodyD.Transform
+            _G.Value.Client_Info.Motor_ArmRU = _G.Value.Character_Motor_ArmRU.Transform
+            _G.Value.Client_Info.Motor_ArmR  = _G.Value.Character_Motor_ArmR.Transform
+            _G.Value.Client_Info.Motor_ArmRD = _G.Value.Character_Motor_ArmRD.Transform
+            _G.Value.Client_Info.Motor_ArmLU = _G.Value.Character_Motor_ArmLU.Transform
+            _G.Value.Client_Info.Motor_ArmL  = _G.Value.Character_Motor_ArmL.Transform
+            _G.Value.Client_Info.Motor_ArmLD = _G.Value.Character_Motor_ArmLD.Transform
+            _G.Value.Client_Info.Motor_LegRU = _G.Value.Character_Motor_LegRU.Transform
+            _G.Value.Client_Info.Motor_LegR  = _G.Value.Character_Motor_LegR.Transform
+            _G.Value.Client_Info.Motor_LegRD = _G.Value.Character_Motor_LegRD.Transform
+            _G.Value.Client_Info.Motor_LegLU = _G.Value.Character_Motor_LegLU.Transform
+            _G.Value.Client_Info.Motor_LegL  = _G.Value.Character_Motor_LegL.Transform
+            _G.Value.Client_Info.Motor_LegLD = _G.Value.Character_Motor_LegLD.Transform
+        --#endregion
+    end,
+
+    -- Применяет анимацию игроку
+    CharacterAnimation_Player_Apply = function(
+        Character : Model,
+        Motor_Head  : CFrame,
+        Motor_Neck  : CFrame,
+        Motor_BodyU : CFrame,
+        Motor_BodyD : CFrame,
+        Motor_ArmRU : CFrame,
+        Motor_ArmR  : CFrame,
+        Motor_ArmRD : CFrame,
+        Motor_ArmLU : CFrame,
+        Motor_ArmL  : CFrame,
+        Motor_ArmLD : CFrame,
+        Motor_LegRU : CFrame,
+        Motor_LegR  : CFrame,
+        Motor_LegRD : CFrame,
+        Motor_LegLU : CFrame,
+        Motor_LegL  : CFrame,
+        Motor_LegLD : CFrame,
+        DT : number?
+    )
+        if Character == nil then return end
+
+        local ColD = Character:FindFirstChild("Collider D")
+
+        local Head  = ColD:FindFirstChild("Motor Head"   )
+        local Neck  = ColD:FindFirstChild("Motor Neck"   )
+        local BodyU = ColD:FindFirstChild("Motor Body U" )
+        local BodyD = ColD:FindFirstChild("Motor Body D" )
+        local ArmRU = ColD:FindFirstChild("Motor Arm R U")
+        local ArmR  = ColD:FindFirstChild("Motor Arm R"  )
+        local ArmRD = ColD:FindFirstChild("Motor Arm R D")
+        local ArmLU = ColD:FindFirstChild("Motor Arm L U")
+        local ArmL  = ColD:FindFirstChild("Motor Arm L"  )
+        local ArmLD = ColD:FindFirstChild("Motor Arm L D")
+        local LegRU = ColD:FindFirstChild("Motor Leg R U")
+        local LegR  = ColD:FindFirstChild("Motor Leg R"  )
+        local LegRD = ColD:FindFirstChild("Motor Leg R D")
+        local LegLU = ColD:FindFirstChild("Motor Leg L U")
+        local LegL  = ColD:FindFirstChild("Motor Leg L"  )
+        local LegLD = ColD:FindFirstChild("Motor Leg L D")
+
+        if DT == nil then
+            Head.Transform   = Motor_Head  or CFrame.identity
+            Neck.Transform   = Motor_Neck  or CFrame.identity
+            BodyU.Transform  = Motor_BodyU or CFrame.identity
+            BodyD.Transform  = Motor_BodyD or CFrame.identity
+            ArmRU.Transform  = Motor_ArmRU or CFrame.identity
+            ArmR.Transform   = Motor_ArmR  or CFrame.identity
+            ArmRD.Transform  = Motor_ArmRD or CFrame.identity
+            ArmLU.Transform  = Motor_ArmLU or CFrame.identity
+            ArmL.Transform   = Motor_ArmL  or CFrame.identity
+            ArmLD.Transform  = Motor_ArmLD or CFrame.identity
+            LegRU.Transform  = Motor_LegRU or CFrame.identity
+            LegR.Transform   = Motor_LegR  or CFrame.identity
+            LegRD.Transform  = Motor_LegRD or CFrame.identity
+            LegLU.Transform  = Motor_LegLU or CFrame.identity
+            LegL.Transform   = Motor_LegL  or CFrame.identity
+            LegLD.Transform  = Motor_LegLD or CFrame.identity
+        else
+            DT *= 10
+            Head.Transform   = Head .Transform:Lerp(Motor_Head  or CFrame.identity, DT)
+            Neck.Transform   = Neck .Transform:Lerp(Motor_Neck  or CFrame.identity, DT)
+            BodyU.Transform  = BodyU.Transform:Lerp(Motor_BodyU or CFrame.identity, DT)
+            BodyD.Transform  = BodyD.Transform:Lerp(Motor_BodyD or CFrame.identity, DT)
+            ArmRU.Transform  = ArmRU.Transform:Lerp(Motor_ArmRU or CFrame.identity, DT)
+            ArmR.Transform   = ArmR .Transform:Lerp(Motor_ArmR  or CFrame.identity, DT)
+            ArmRD.Transform  = ArmRD.Transform:Lerp(Motor_ArmRD or CFrame.identity, DT)
+            ArmLU.Transform  = ArmLU.Transform:Lerp(Motor_ArmLU or CFrame.identity, DT)
+            ArmL.Transform   = ArmL .Transform:Lerp(Motor_ArmL  or CFrame.identity, DT)
+            ArmLD.Transform  = ArmLD.Transform:Lerp(Motor_ArmLD or CFrame.identity, DT)
+            LegRU.Transform  = LegRU.Transform:Lerp(Motor_LegRU or CFrame.identity, DT)
+            LegR.Transform   = LegR .Transform:Lerp(Motor_LegR  or CFrame.identity, DT)
+            LegRD.Transform  = LegRD.Transform:Lerp(Motor_LegRD or CFrame.identity, DT)
+            LegLU.Transform  = LegLU.Transform:Lerp(Motor_LegLU or CFrame.identity, DT)
+            LegL.Transform   = LegL .Transform:Lerp(Motor_LegL  or CFrame.identity, DT)
+            LegLD.Transform  = LegLD.Transform:Lerp(Motor_LegLD or CFrame.identity, DT)
+        end
     end
 }
 

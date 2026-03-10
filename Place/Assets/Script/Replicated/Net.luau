@@ -109,6 +109,23 @@ _G.Net = {
         else
             Object:SetNetworkOwner(Player)
         end
+    end,
+
+    -- ===========================================================================
+    -- Упрощение
+
+    -- Упрощает CFrame
+    CFrameToSimple = function(Original : CFrame)
+        if Original == nil then return -1 end
+        local Position = Original.Position
+        local P, Y, R = Original:ToEulerAnglesXYZ()
+        return { Position.X, Position.Y, Position.Z, P, Y, R }
+    end,
+
+    -- Усложняет CFrame
+    SimpleToCFrame = function(Simple) : CFrame
+        if Simple == -1 then return nil end
+        return CFrame.new(Simple[1], Simple[2], Simple[3]) * CFrame.Angles(Simple[4], Simple[5], Simple[6])
     end
 
 }

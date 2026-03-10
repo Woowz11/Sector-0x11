@@ -1,3 +1,4 @@
+local Players = game:GetService("Players")
 --!strict
 --!optimize 2
 --!native
@@ -30,7 +31,6 @@ _G.Value = {
     Service_ServerStorage     = game:GetService("ServerStorage"    ),
 
     Game_Players      = {},
-    Game_Players_Sync = {},
     Game_Characters   = {},
     Game_ServerInfo   = {
         Clients = {}
@@ -114,9 +114,6 @@ type Type_Value = {
         -- Игроки на плейсе
         Game_Players : {[number] : Player},
 
-        -- Игроки на плейсе (синхронизировано между сервером и клиентом)
-        Game_Players_Sync : {[number] : Player},
-
         -- Персонажы игроков
         Game_Characters : {[Player] : Model},
 
@@ -142,6 +139,9 @@ type Type_Value = {
 
         -- Клиентский игрок
         Client_Player : Player,
+
+        -- ID игрока (СТРОКА!!!)
+        Client_UserID : string,
 
         -- Камера
         Client_Camera : Camera,
@@ -294,13 +294,99 @@ type Type_Value = {
 
 -- Пакет с информацией об клиенте
 type Type_ClientInfo = {
+    Player : Player,
+    Character : Model,
 
+    Motor_Head  : CFrame,
+    Motor_Neck  : CFrame,
+    Motor_BodyU : CFrame,
+    Motor_BodyD : CFrame,
+    Motor_ArmRU : CFrame,
+    Motor_ArmR  : CFrame,
+    Motor_ArmRD : CFrame,
+    Motor_ArmLU : CFrame,
+    Motor_ArmL  : CFrame,
+    Motor_ArmLD : CFrame,
+    Motor_LegRU : CFrame,
+    Motor_LegR  : CFrame,
+    Motor_LegRD : CFrame,
+    Motor_LegLU : CFrame,
+    Motor_LegL  : CFrame,
+    Motor_LegLD : CFrame,
 }
+
+_G.Value.Function_ClientInfo_To_Raw = function(ClientInfo : Type_ClientInfo)
+    return {
+        [1 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_Head),
+        [2 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_Neck),
+        [3 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_BodyU),
+        [4 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_BodyD),
+        [5 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_ArmRU),
+        [6 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_ArmR),
+        [7 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_ArmRD),
+        [8 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_ArmLU),
+        [9 ] = _G.Net.CFrameToSimple(ClientInfo.Motor_ArmL),
+        [10] = _G.Net.CFrameToSimple(ClientInfo.Motor_ArmLD),
+        [11] = _G.Net.CFrameToSimple(ClientInfo.Motor_LegRU),
+        [12] = _G.Net.CFrameToSimple(ClientInfo.Motor_LegR),
+        [13] = _G.Net.CFrameToSimple(ClientInfo.Motor_LegRD),
+        [14] = _G.Net.CFrameToSimple(ClientInfo.Motor_LegLU),
+        [15] = _G.Net.CFrameToSimple(ClientInfo.Motor_LegL),
+        [16] = _G.Net.CFrameToSimple(ClientInfo.Motor_LegLD),
+
+        [17] = ClientInfo.Player,
+        [18] = ClientInfo.Character
+    }
+end
+_G.Value.Function_Raw_To_ClientInfo = function(Raw) : Type_ClientInfo
+    return {
+        Motor_Head  = _G.Net.SimpleToCFrame(Raw[1 ]),
+        Motor_Neck  = _G.Net.SimpleToCFrame(Raw[2 ]),
+        Motor_BodyU = _G.Net.SimpleToCFrame(Raw[3 ]),
+        Motor_BodyD = _G.Net.SimpleToCFrame(Raw[4 ]),
+        Motor_ArmRU = _G.Net.SimpleToCFrame(Raw[5 ]),
+        Motor_ArmR  = _G.Net.SimpleToCFrame(Raw[6 ]),
+        Motor_ArmRD = _G.Net.SimpleToCFrame(Raw[7 ]),
+        Motor_ArmLU = _G.Net.SimpleToCFrame(Raw[8 ]),
+        Motor_ArmL  = _G.Net.SimpleToCFrame(Raw[9 ]),
+        Motor_ArmLD = _G.Net.SimpleToCFrame(Raw[10]),
+        Motor_LegRU = _G.Net.SimpleToCFrame(Raw[11]),
+        Motor_LegR  = _G.Net.SimpleToCFrame(Raw[12]),
+        Motor_LegRD = _G.Net.SimpleToCFrame(Raw[13]),
+        Motor_LegLU = _G.Net.SimpleToCFrame(Raw[14]),
+        Motor_LegL  = _G.Net.SimpleToCFrame(Raw[15]),
+        Motor_LegLD = _G.Net.SimpleToCFrame(Raw[16]),
+
+        Player    = Raw[17],
+        Character = Raw[18]
+    }
+end
 
 -- Пакет с информацией об сервере
 type Type_ServerInfo = {
     -- Клиенты
     Clients : {[number] : Type_ClientInfo},
 }
+
+_G.Value.Function_ServerInfo_To_Raw = function(ServerInfo : Type_ServerInfo)
+    local Clients__ = {}
+    for UserID, ClientInfo in pairs(ServerInfo.Clients) do
+        Clients__[UserID] = _G.Value.Function_ClientInfo_To_Raw(ClientInfo)
+    end
+
+    return {
+        [1] = Clients__
+    }
+end
+_G.Value.Function_Raw_To_ServerInfo = function(Raw) : Type_ServerInfo
+    local Clients__ = {}
+    for UserID, ClientInfo in pairs(Raw[1]) do
+        Clients__[UserID] = _G.Value.Function_Raw_To_ClientInfo(ClientInfo)
+    end
+
+    return {
+        Clients = Clients__
+    }
+end
 
 return nil
