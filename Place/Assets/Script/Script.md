@@ -18,6 +18,7 @@
 |Character|_G.Character|Для работы с персонажем|
 |Player|_G.Player|Для работы с игроками|
 |Net|_G.Net|Синхронизация между сервером и клиентом|
+|Other|_G.Other|Остальное...|
 
 ## Server
 

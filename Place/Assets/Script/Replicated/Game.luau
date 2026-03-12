@@ -42,8 +42,13 @@ _G.Game = {
             if _G.Value.Game_ServerInfo then
                 _G.Value.Game_ServerInfo.WorldTime = _G.Value.Game_Time_World
             end
+
+            _G.Value.Game_PhysicStep = _G.Other.Round(DT, 2)
+            _G.Value.Game_ServerInfo.PhysicStep = _G.Value.Game_PhysicStep
         else
             _G.Value.Game_Time_World = _G.Value.Game_ServerInfo.WorldTime or 0
+
+            _G.Value.Game_PhysicStep = _G.Value.Game_ServerInfo.PhysicStep
         end
 
         local MS = tick()
@@ -52,48 +57,13 @@ _G.Game = {
         _G.Value.Game_Time_UTC = os.date("!*t", os.time())
         _G.Value.Game_Time_UTC.ms = MS
 
-        _G.Value.Game_Time_Moscow = _G.Game.TimeOffset(_G.Value.Game_Time_UTC, 3)
+        _G.Value.Game_Time_Moscow = _G.Other.TimeOffset(_G.Value.Game_Time_UTC, 3)
 
         _G.Value.Game_Time_Game = table.clone(_G.Value.Game_Time_Moscow)
         _G.Value.Game_Time_Game.year += 121
 
         _G.Value.Game_Time_Future = table.clone(_G.Value.Game_Time_Moscow)
         _G.Value.Game_Time_Future.year += 1686
-    end,
-
-    -- Сдвигает время
-    TimeOffset = function(Time : {}, Hour : number) : {}
-        local Result = table.clone(Time)
-        Result.hour += Hour
-
-        if Result.hour >= 24 then
-            Result.hour -= 24
-            Result.day += 1
-
-            local DaysInMouth
-            if Result.mouth == 2 then
-                if (Result.year % 4 == 0 and Result.year % 100 ~= 0) or (Result.year % 400 == 0) then
-                    DaysInMouth = 29
-                else
-                    DaysInMouth = 28
-                end
-            elseif Result.mouth == 4 or Result.mouth == 6 or Result.mouth == 9 or Result.mouth == 11 then
-                DaysInMouth = 30
-            else
-                DaysInMouth = 31
-            end
-
-            if Result.day > DaysInMouth then
-                Result.day = 1
-                Result.mouth += 1
-                if Result.mouth > 12 then
-                    Result.mouth = 1
-                    Result.year += 1
-                end
-            end
-        end
-
-        return Result
     end
 
 }

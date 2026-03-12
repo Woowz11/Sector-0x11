@@ -38,6 +38,19 @@ _G.Instance = {
     -- Уничтожает объект если он есть
     Destroy = function(Object : Instance?)
         if Object ~= nil then Object:Destroy() end
+    end,
+
+    -- Выводит доп. информацию об объекте
+    Info = function(Object : Instance) : string
+        if Object == nil then return "nil" end
+
+        if Object:IsA("Player") then
+            return Object.Name .. " (" .. Object.UserId .. ")"
+        elseif Object:IsA("BasePart") then
+            return Object.Name .. " (" .. typeof(Object) .. ") [" .. tostring(Object.Color) .. ", " .. tostring(Object.Material) .. ", " .. tostring(Object.Parent) .. ", " .. tostring(Object.Position) .. "]"
+        else
+            return tostring(Object)
+        end
     end
 
 }

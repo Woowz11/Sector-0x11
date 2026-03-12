@@ -2,6 +2,9 @@
 --!optimize 2
 --!native
 
+local FPS_Frames = 0
+local FPS_Timer  = 0
+
 _G.Client = {
 
     -- Запускает клиент
@@ -129,6 +132,7 @@ _G.Client = {
 
     -- Обновляет каждый кадр
     Update_Render = function(DT : number)
+        _G.Client.CalculateFPS(DT)
         _G.Input.MouseUpdate()
         _G.Interface.Update()
 
@@ -140,6 +144,17 @@ _G.Client = {
     Heartbeat_Render = function(DT : number)
         _G.Moving.Update(DT)
         _G.Character.CharacterAnimation_Player(DT)
+    end,
+
+    -- Посчитать FPS
+    CalculateFPS = function(DT : number)
+        FPS_Frames += 1
+        FPS_Timer  += DT
+        if FPS_Timer >= 1 then
+            _G.Value.Client_FPS = FPS_Frames
+            FPS_Frames = 0
+            FPS_Timer  = 0
+        end
     end,
 
     -- Применяет физику

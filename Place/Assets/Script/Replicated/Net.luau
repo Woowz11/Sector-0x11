@@ -54,30 +54,34 @@ _G.Net = {
 
     -- Запускает синхронизацию
     Launch = function()
-        _G.Net.RemoteEvent_StC = _G.Instance.GetOrCreate("RemoteEvent", "RemoteEvent_StC", _G.Game.Folders.Net)
-        _G.Net.RemoteEvent_CtS = _G.Instance.GetOrCreate("RemoteEvent", "RemoteEvent_CtS", _G.Game.Folders.Net)
+        _G.Other.Try(function()
+            _G.Net.RemoteEvent_StC = _G.Instance.GetOrCreate("RemoteEvent", "RemoteEvent_StC", _G.Game.Folders.Net)
+            _G.Net.RemoteEvent_CtS = _G.Instance.GetOrCreate("RemoteEvent", "RemoteEvent_CtS", _G.Game.Folders.Net)
 
-        if _G.Value.Info_ServerSide then
-            _G.Net.RemoteEvent_CtS.OnServerEvent:Connect(function(Player : Player, PacketID : number, Data : any)
-                if _G.Value.Debug_Log_PacketGet >= (PacketID_CtS_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Получен   пакет S🟧←- C🟦 [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] | " .. Player.Name .. " | " .. tostring(Data)) end
-                local Handler = _G.Net.Handlers_CtS[PacketID]
-                if Handler then
-                    Handler(Player, Data)
-                else
-                    _G.Logger.Error("Вызван ивент CtS [" .. PacketID .. "], но Handler на такой ивент нету!")
-                end
-            end)
-        else
-            _G.Net.RemoteEvent_StC.OnClientEvent:Connect(function(PacketID : number, Data : any)
-                if _G.Value.Debug_Log_PacketGet >= (PacketID_StC_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Получен   пакет C🟦←- S🟧 [" .. Enum_PacketID_StC_Invert[PacketID] .. "] | " .. tostring(Data)) end
-                local Handler = _G.Net.Handlers_StC[PacketID]
-                if Handler then
-                    Handler(Data)
-                else
-                    _G.Logger.Error("Вызван ивент StC [" .. PacketID .. "], но Handler на такой ивент нету!")
-                end
-            end)
-        end
+            if _G.Value.Info_ServerSide then
+                _G.Net.RemoteEvent_CtS.OnServerEvent:Connect(function(Player : Player, PacketID : number, Data : any)
+                    if _G.Value.Debug_Log_PacketGet >= (PacketID_CtS_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Получен   пакет S🟧←- C🟦 [" .. Enum_PacketID_CtS_Invert[PacketID] .. "] | " .. Player.Name .. " | " .. tostring(Data)) end
+                    local Handler = _G.Net.Handlers_CtS[PacketID]
+                    if Handler then
+                        Handler(Player, Data)
+                    else
+                        _G.Logger.Error("Вызван ивент CtS [" .. PacketID .. "], но Handler на такой ивент нету!")
+                    end
+                end)
+            else
+                _G.Net.RemoteEvent_StC.OnClientEvent:Connect(function(PacketID : number, Data : any)
+                    if _G.Value.Debug_Log_PacketGet >= (PacketID_StC_Often[PacketID] and 2 or 1) then _G.Logger.Debug("Получен   пакет C🟦←- S🟧 [" .. Enum_PacketID_StC_Invert[PacketID] .. "] | " .. tostring(Data)) end
+                    local Handler = _G.Net.Handlers_StC[PacketID]
+                    if Handler then
+                        Handler(Data)
+                    else
+                        _G.Logger.Error("Вызван ивент StC [" .. PacketID .. "], но Handler на такой ивент нету!")
+                    end
+                end)
+            end
+        end):Catch(function(e)
+            _G.Logger.Error(e, "Произошла ошибка при синхронизации Net!")
+        end)
     end,
 
     -- Сервер отправляет пакет клиенту
@@ -108,14 +112,18 @@ _G.Net = {
 
     -- Устанавливает владельца для обработки физики объекта
     SetPhysicOwner = function(Object : BasePart | Model, Player : Player?)
-        Object = _G.Physic.ModelPrimaryPartOrPart(Object)
+        _G.Other.Try(function()
+            Object = _G.Physic.ModelPrimaryPartOrPart(Object)
 
-        if _G.Value.Info_ClientSide then _G.Logger.Error("Владельца для обработки физики объекта можно устанавливать только на сервере!") end
-        if Player == nil then
-            Object:SetNetworkOwnershipAuto()
-        else
-            Object:SetNetworkOwner(Player)
-        end
+            if _G.Value.Info_ClientSide then _G.Logger.Error("Владельца для обработки физики объекта можно устанавливать только на сервере!") end
+            if Player == nil then
+                Object:SetNetworkOwnershipAuto()
+            else
+                Object:SetNetworkOwner(Player)
+            end
+        end):Catch(function(e)
+            _G.Logger.Warn(e, "Произошла ошибка в SetPhysicOwner!\nОбъект: " .. _G.Instance.Info(Object) .. "\nИгрок: " .. _G.Instance.Info(Player))
+        end)
     end,
 
     -- ===========================================================================

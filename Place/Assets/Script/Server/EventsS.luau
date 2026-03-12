@@ -42,7 +42,7 @@ _G.Events = {
     Event_PlayerAdded = function(Player : Player)
         _G.Value.Game_Players[Player.UserId] = Player
         _G.Server.SendServerInfoEveryone()
-        _G.Logger.Info(Player.Name .. " пытается зайти!")
+        _G.Logger.Info(_G.Instance.Info(Player) .. " пытается зайти!")
     end,
 
     -- Вызывается когда игрок удаляется
@@ -50,12 +50,12 @@ _G.Events = {
         _G.Value.Game_Players     [Player.UserId] = nil
         _G.Value.Game_ServerInfo.Clients[Player.UserId] = nil
         _G.Server.SendServerInfoEveryone()
-        _G.Logger.Info(Player.Name .. " вышел!")
+        _G.Logger.Info(_G.Instance.Info(Player) .. " вышел!")
     end,
 
     -- Вызывается когда новый игрок добавился (синхронизировано)
     Event_PlayerAdded_Sync = function(Player : Player)
-        _G.Logger.Info(Player.Name .. " зашёл!")
+        _G.Logger.Info(_G.Instance.Info(Player) .. " зашёл!")
 
         _G.Server.PlayerJoin(Player)
     end,

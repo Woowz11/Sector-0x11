@@ -73,13 +73,16 @@ _G.Value.Function_Init = function()
     _G.Value.Game_Characters   = {}
     _G.Value.Game_Character_Count = 0
     _G.Value.Game_ServerInfo   = {
-        Clients = {}
+        Clients = {},
+        WorldTime = 0,
+        PhysicStep = 0
     }
 
     _G.Value.Client_HasCharacter = false
     _G.Value.Client_Alive = false
     _G.Value.Client_Dead  = true
     _G.Value.Client_Info = {}
+    _G.Value.Client_FPS = 0
 
     _G.Value.Interface_ShowCursor = true
     _G.Value.Interface_CursorLock = false
@@ -94,6 +97,7 @@ _G.Value.Function_Init = function()
 
     _G.Value.Game_Time_Life  = 0
     _G.Value.Game_Time_World = 0
+    _G.Value.Game_PhysicStep = 0
 end
 
 _G.Value.Function_UpdateDebug = function()
@@ -217,6 +221,9 @@ type Type_Value = {
         -- Время в будущем
         Game_Time_Future : {},
 
+        -- Скорость работы физики
+        Game_PhysicStep : number,
+
     --#endregion
 
     --#region Ресурсы
@@ -225,7 +232,7 @@ type Type_Value = {
         Resource_Object_Character : Instance,
 
         -- Белая текстура
-        Resurce_Texture_White : string,
+        Resource_Texture_White : string,
 
     --#endregion
 
@@ -289,6 +296,9 @@ type Type_Value = {
 
         -- Выбранный язык
         Client_Language : number,
+
+        -- FPS
+        Client_FPS : number,
 
     --#endregion
 
@@ -375,6 +385,9 @@ type Type_Value = {
 
         -- Игровой оверлей
         Interface_GameOverlay : Frame,
+
+        -- Отладочный оверлей
+        Interface_DebugOverlay : Frame,
 
         -- Отображать курсор?
         Interface_ShowCursor : boolean,
@@ -504,7 +517,10 @@ type Type_ServerInfo = {
     Clients : {[number] : Type_ClientInfo},
 
     -- Сколько секунд существует мир?
-    WorldTime : number
+    WorldTime : number,
+
+    -- Скорость работы сервера
+    PhysicStep : number,
 }
 
 _G.Value.Function_ServerInfo_To_Raw = function(ServerInfo : Type_ServerInfo)
@@ -515,7 +531,8 @@ _G.Value.Function_ServerInfo_To_Raw = function(ServerInfo : Type_ServerInfo)
 
     return {
         [1] = Clients__,
-        [2] = ServerInfo.WorldTime
+        [2] = ServerInfo.WorldTime,
+        [3] = ServerInfo.PhysicStep
     }
 end
 _G.Value.Function_Raw_To_ServerInfo = function(Raw) : Type_ServerInfo
@@ -525,8 +542,9 @@ _G.Value.Function_Raw_To_ServerInfo = function(Raw) : Type_ServerInfo
     end
 
     return {
-        Clients   = Clients__,
-        WorldTime = Raw[2]
+        Clients    = Clients__,
+        WorldTime  = Raw[2],
+        PhysicStep = Raw[3]
     }
 end
 

@@ -5,6 +5,9 @@
 -- Префикс сообщения
 local __Prefix = (_G.Value.Info_ServerSide and "S🟧" or "C🟦") .. " : "
 
+-- Префикс сообщения (предупреждение)
+local __Prefix_Warn = __Prefix .. "⚠ : "
+
 -- Префикс сообщения (отладочного)
 local __Prefix_Debug = __Prefix .. "🟣 : "
 
@@ -41,6 +44,11 @@ _G.Logger = {
     -- Ошибка
     Error = function(... : any)
         error(_G.Logger.__Message(__Prefix, ...))
+    end,
+
+    -- Предупреждение
+    Warn = function(... : any)
+        print(_G.Logger.__Message(__Prefix_Warn, ...))
     end,
 
     -- Отладочное сообщение
