@@ -3,63 +3,99 @@ local Players = game:GetService("Players")
 --!optimize 2
 --!native
 
-_G.Value = {
+_G.Value = {} :: Type_Value
+
+_G.Value.Function_Init = function()
+
+    _G.Value.Serivce_Game = game
+
+    _G.Value.Service_ReplicatedStorage = game:GetService("ReplicatedStorage")
+    _G.Value.Service_Players           = game:GetService("Players"          )
+    _G.Value.Service_Run               = game:GetService("RunService"       )
+    _G.Value.Service_StarterUI         = game:GetService("StarterGui"       )
+    _G.Value.Service_UserInput         = game:GetService("UserInputService" )
+    _G.Value.Service_ServerStorage     = game:GetService("ServerStorage"    )
+    _G.Value.Service_Asset             = game:GetService("AssetService"     )
+    _G.Value.Service_Content           = game:GetService("ContentProvider"  )
 
     --#region Константы
 
-        Info_Version = "0.0.4",
-        Info_Name    = "Sector 0x11",
+        _G.Value.Info_Version = "0.0.5"
+        _G.Value.Info_Name    = "Sector 0x11"
 
-        Debug_Log_ResourceLoading = true,
-        Debug_Log_PacketSend = 1,
-        Debug_Log_PacketGet = 1,
-        Debug_Draw_Raycast = false,
-        Debug_Draw_ServicesWorld = true,
+        _G.Value.Info_StudioSide = _G.Value.Service_Run:IsStudio()
 
-        Character_Rotation_Head_Limit = Vector2.new(-math.rad(70), math.rad(90)),
-        Client_Sensitivity = 0.006,
-        Client_JumpPower = 15,
+        _G.Value.Debug = false
 
-        Client_Language = 0,
+        _G.Value.Debug_TrueDebug = _G.Value.Debug or _G.Value.Info_StudioSide
+
+        _G.Value.Debug_Log_ResourceLoading = _G.Value.Debug_TrueDebug and true
+        _G.Value.Debug_Log_PacketSend      = _G.Value.Debug_TrueDebug and 1 or 0
+        _G.Value.Debug_Log_PacketGet       = _G.Value.Debug_TrueDebug and 1 or 0
+        _G.Value.Debug_Draw_Raycast        = _G.Value.Debug_TrueDebug and false
+        _G.Value.Debug_Draw_ServicesWorld  = _G.Value.Debug_TrueDebug and true
+
+        _G.Value.Character_Rotation_Head_Limit = Vector2.new(-math.rad(70), math.rad(90))
+        _G.Value.Client_Sensitivity = 0.006
+        _G.Value.Client_JumpPower = 15
+
+        _G.Value.Client_Language = 0
+
+        _G.Value.Settings_Keys = {
+            -- Ходьба вперёд
+            [0] = Enum.KeyCode.W,
+            -- Ходьба назад
+            [1] = Enum.KeyCode.S,
+            -- Ходьба вправо
+            [2] = Enum.KeyCode.D,
+            -- Ходьба влево
+            [3] = Enum.KeyCode.A,
+
+            -- Бег
+            [4] = Enum.KeyCode.LeftShift,
+            -- Медленная ходьба
+            [5] = Enum.KeyCode.LeftAlt,
+
+            -- Прыжок
+            [6] = Enum.KeyCode.Space,
+
+            -- Разблокировать/заблокировать мышь
+            [7] = Enum.KeyCode.M,
+
+            -- Поменять перспективу камеры
+            [8] = Enum.KeyCode.F5,
+
+            -- Телепорт в центр
+            [9] = Enum.KeyCode.H
+        }
 
     --#endregion
 
-    Serivce_Game = game,
-
-    Service_ReplicatedStorage = game:GetService("ReplicatedStorage"),
-    Service_Players           = game:GetService("Players"          ),
-    Service_Run               = game:GetService("RunService"       ),
-    Service_StarterUI         = game:GetService("StarterGui"       ),
-    Service_UserInput         = game:GetService("UserInputService" ),
-    Service_ServerStorage     = game:GetService("ServerStorage"    ),
-    Service_Asset             = game:GetService("AssetService"     ),
-    Service_Content           = game:GetService("ContentProvider"  ),
-
-    Game_Players      = {},
-    Game_Characters   = {},
-    Game_ServerInfo   = {
+    _G.Value.Game_Players      = {}
+    _G.Value.Game_Characters   = {}
+    _G.Value.Game_ServerInfo   = {
         Clients = {}
-    },
+    }
 
-    Client_HasCharacter = false,
-    Client_Alive = false,
-    Client_Dead  = true,
-    Client_Info = {},
+    _G.Value.Client_HasCharacter = false
+    _G.Value.Client_Alive = false
+    _G.Value.Client_Dead  = true
+    _G.Value.Client_Info = {}
 
-    Interface_ShowCursor = true,
-    Interface_CursorLock = false,
+    _G.Value.Interface_ShowCursor = true
+    _G.Value.Interface_CursorLock = false
 
-    Other_CursorLock = true,
-    Other_CameraType = 0,
+    _G.Value.Other_CursorLock = true
+    _G.Value.Other_CameraType = 0
 
-    Input_PressedKeys = {},
+    _G.Value.Input_PressedKeys = {}
 
-    Character_Rotation_Head = 0,
-    Character_Rotation = 0,
+    _G.Value.Character_Rotation_Head = 0
+    _G.Value.Character_Rotation = 0
 
-    Game_Time = 0
-
-} :: Type_Value
+    _G.Value.Game_Time = 0
+end
+_G.Value.Function_Init()
 
 type Type_Value = {
 
@@ -75,12 +111,21 @@ type Type_Value = {
         -- Запущено на клиентской стороне?
         Info_ClientSide : boolean,
 
+        -- Запущено в студии?
+        Info_StudioSide : boolean,
+
         -- Время запуска
         Info_StartTime : number,
 
     --#endregion
 
     --#region Отладка
+
+        -- Включена массовая отладка? (так же включает для публики)
+        Debug : boolean,
+
+        -- Отладка включена?
+        Debug_TrueDebug : boolean,
 
         -- Показывает загрузку ресурсов
         Debug_Log_ResourceLoading : boolean,
@@ -281,8 +326,8 @@ type Type_Value = {
         -- Главное меню
         Interface_MainMenu : Frame,
 
-        -- В главном меню?
-        Interface_InMainMenu : boolean,
+        -- Игровой оверлей
+        Interface_GameOverlay : Frame,
 
         -- Отображать курсор?
         Interface_ShowCursor : boolean,
@@ -311,6 +356,13 @@ type Type_Value = {
         Other_CursorLock : boolean,
         -- Вид от камеры, 0 - Первое лицо, 1 - Третье лицо, 2 - Третье лицо спереди
         Other_CameraType : number,
+
+    --#endregion
+
+    --#region Настройки
+
+        -- Клавиши
+        Settings_Keys : {[number] : Enum.KeyCode}
 
     --#endregion
 

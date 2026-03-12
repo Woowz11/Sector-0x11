@@ -13,16 +13,16 @@ _G.Moving = {
         _G.Moving.Raycasts()
         _G.Moving.ApplyGroundChanges(DT)
 
-        local W = _G.Input.KeyPressed(Enum.KeyCode.W)
-        local S = _G.Input.KeyPressed(Enum.KeyCode.S)
-        local D = _G.Input.KeyPressed(Enum.KeyCode.D)
-        local A = _G.Input.KeyPressed(Enum.KeyCode.A)
+        local W = _G.Input.KeyPressed(_G.Value.Settings_Keys[0])
+        local S = _G.Input.KeyPressed(_G.Value.Settings_Keys[1])
+        local D = _G.Input.KeyPressed(_G.Value.Settings_Keys[2])
+        local A = _G.Input.KeyPressed(_G.Value.Settings_Keys[3])
 
         _G.Value.Client_MovingAxis = Vector2.new(((D and A) and 0 or (D and 1 or (A and -1 or 0))), ((W and S) and 0 or (W and -1 or (S and 1 or 0))))
         
         _G.Value.Client_MovingAxisRotated = _G.Transform.RotationPYR(0, _G.Value.Character_Rotation, 0):VectorToWorldSpace(Vector3.new(_G.Value.Client_MovingAxis.X, 0, _G.Value.Client_MovingAxis.Y))
 
-        _G.Value.Client_MovingSpeed = _G.Input.KeyPressed(Enum.KeyCode.LeftShift) and 30 or 10
+        _G.Value.Client_MovingSpeed = _G.Input.KeyPressed(_G.Value.Settings_Keys[4]) and 30 or (_G.Input.KeyPressed(_G.Value.Settings_Keys[5]) and 5 or 10)
 
         _G.Value.Client_MovingDirection = _G.Value.Client_MovingAxisRotated * _G.Value.Client_MovingSpeed
 

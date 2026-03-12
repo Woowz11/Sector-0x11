@@ -9,6 +9,8 @@ _G.Server = {
         -- Отключение автозагрузки игроков
         _G.Value.Service_Players.CharacterAutoLoads = false
 
+        _G.Instance.Get(_G.Value.Service_StarterUI, "UI").Enabled = false -- Отключение интерфейса на сервере
+
         _G.Events.ConnectEvents()
 
         _G.Events.Event_ServerLaunch()
@@ -16,8 +18,11 @@ _G.Server = {
         _G.Logger.Info("Сервер запущен!")
 
         _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.ClientReady, function(Player : Player)
-            _G.Events.Event_PlayerAdded_Sync(Player)
             _G.Server.SendServerInfo(Player)
+        end)
+
+        _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.ClientSpawn, function(Player : Player)
+            _G.Events.Event_PlayerAdded_Sync(Player)
         end)
 
         _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.SendClientInfo, function(Player : Player, ClientInfo)

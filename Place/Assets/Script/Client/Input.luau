@@ -2,18 +2,6 @@
 --!optimize 2
 --!native
 
---[[
-
-Управление:
-
-W,S,A,D - Ходьба
-Space - Прыжок
-M - Разблокировка, блокировка мыши
-F5 - Меняет вид камеры
-H - Телепортирует на центр карты
-
-]]
-
 _G.Input = {
 
     -- Обновляет мышь
@@ -34,11 +22,11 @@ _G.Input = {
     Event_KeyPressDown = function(KeyCode : Enum.KeyCode)
         --#region Нажатие клавиши
 
-            if KeyCode == Enum.KeyCode.M then _G.Value.Other_CursorLock = not _G.Value.Other_CursorLock end
-            if KeyCode == Enum.KeyCode.F5 then _G.Value.Other_CameraType += 1 if _G.Value.Other_CameraType > 2 then _G.Value.Other_CameraType = 0 end end
-            if KeyCode == Enum.KeyCode.H then _G.Moving.Teleport(Vector3.new(0, 10, 100)) end
+            if KeyCode == _G.Value.Settings_Keys[7] then _G.Value.Other_CursorLock = not _G.Value.Other_CursorLock end
+            if KeyCode == _G.Value.Settings_Keys[8] then _G.Value.Other_CameraType += 1 if _G.Value.Other_CameraType > 2 then _G.Value.Other_CameraType = 0 end end
+            if KeyCode == _G.Value.Settings_Keys[9] then _G.Moving.Teleport(Vector3.new(0, 10, 100)) end
 
-            if KeyCode == Enum.KeyCode.Space then _G.Moving.Jump() end
+            if KeyCode == _G.Value.Settings_Keys[6] then _G.Moving.Jump() end
 
         --#endregion
 

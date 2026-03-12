@@ -25,7 +25,7 @@ _G.Client = {
         _G.Logger.Info("Клиент запущен!")
 
         _G.Net.Connect_StC(_G.Enum.PacketID_StC.CharacterCreated, _G.Client.CharacterCreated)
-        _G.Net.Connect_StC(_G.Enum.PacketID_StC.SendServerInfo, _G.Client.GetServerInfo)
+        _G.Net.Connect_StC(_G.Enum.PacketID_StC.SendServerInfo  , _G.Client.GetServerInfo  )
 
         _G.Net.Send_CtS(_G.Enum.PacketID_CtS.ClientReady)
         _G.Client.SendClientInfo()
@@ -34,6 +34,11 @@ _G.Client = {
     -- Удаляет некоторое дефолтное
     RemoveDefault = function()
         _G.Instance.Destroy(_G.Value.Client_PlayerScripts:FindFirstChild("RbxCharacterSounds"))
+    end,
+
+    -- Заспавнить игрока
+    Spawn = function()
+        _G.Net.Send_CtS(_G.Enum.PacketID_CtS.ClientSpawn)
     end,
 
     -- Вызывается при остановке

@@ -11,9 +11,8 @@ _G.Interface = {
         _G.Value.Interface_UI = _G.Instance.Clone(_G.Instance.Get(_G.Value.Service_StarterUI, "UI"), _G.Value.Client_PlayerUI)
         _G.Value.Interface_UI.Enabled = true
 
-        _G.Interface.Translate(_G.Instance.Get(_G.Value.Interface_UI, "Warning"))
-
         _G.Interface.Init_MainMenu()
+        _G.Interface.Init_GameOverlay()
         
         _G.Interface.Open_MainMenu()
     end,
@@ -35,7 +34,7 @@ _G.Interface = {
 
     -- Обновляет интерфейс
     Update = function()
-        _G.Value.Interface_CursorLock = _G.Value.Other_CursorLock and not _G.Value.Interface_InMainMenu
+        _G.Value.Interface_CursorLock = _G.Value.Other_CursorLock and not _G.Value.Interface_MainMenu.Visible
         _G.Value.Interface_ShowCursor = not _G.Value.Interface_CursorLock
 
         _G.Value.Service_UserInput.MouseIconEnabled = _G.Value.Interface_ShowCursor
@@ -57,23 +56,50 @@ _G.Interface = {
 
             _G.Instance.Get(_G.Value.Interface_MainMenu, "PlayButton").Activated:Connect(function()
                 _G.Interface.Close_MainMenu()
+                _G.Interface.Open_GameOverlay()
+
+                _G.Client.Spawn()
             end)
         end,
 
         -- Открывает главное меню
         Open_MainMenu = function()
-            if _G.Value.Interface_InMainMenu then return end
+            if _G.Value.Interface_MainMenu.Visible then return end
 
             _G.Value.Interface_MainMenu.Visible = true
-            _G.Value.Interface_InMainMenu       = true
         end,
 
         -- Закрывает главное меню
         Close_MainMenu = function()
-            if not _G.Value.Interface_InMainMenu then return end
+            if not _G.Value.Interface_MainMenu.Visible then return end
 
             _G.Value.Interface_MainMenu.Visible = false
-            _G.Value.Interface_InMainMenu       = false
+        end,
+
+    --#endregion
+
+    --#region Игровой оверлей
+
+        -- Инициализирует игровой оверлей
+        Init_GameOverlay = function()
+            _G.Value.Interface_GameOverlay = _G.Instance.Get(_G.Value.Interface_UI, "GameOverlay")
+            _G.Value.Interface_GameOverlay.Visible = false
+
+            _G.Interface.Translate(_G.Instance.Get(_G.Value.Interface_GameOverlay, "Warning"))
+        end,
+
+        -- Открывает игровой оверлей
+        Open_GameOverlay = function()
+            if _G.Value.Interface_GameOverlay.Visible then return end
+
+            _G.Value.Interface_GameOverlay.Visible = true
+        end,
+
+        -- Закрывает игровой оверлей
+        Close_GameOverlay = function()
+            if not _G.Value.Interface_InMainMenu then return end
+
+            _G.Value.Interface_GameOverlay.Visible = false
         end
 
     --#endregion
