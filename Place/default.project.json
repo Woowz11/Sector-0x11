@@ -5,13 +5,13 @@
 
 		"Workspace": {
 			"Map": {
-				"$path": "Assets/Object/Server/Map.rbxm"
+				"$path": "Assets/Object/Server/Map.rbxmx"
 			}
 		},
 
 		"StarterGui": {
 			"UI": {
-				"$path": "Assets/Object/Client/UI.rbxm"
+				"$path": "Assets/Object/Client/UI.rbxmx"
 			}
 		},
 
