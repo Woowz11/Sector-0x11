@@ -5,6 +5,6 @@
 -- Запуск сервера (НЕ ИЗМЕНЯТЬ)
 
 local StartTime = os.clock()
-require("@game/ReplicatedStorage/Script/Bootstrap")(true, StartTime, { "EventsS", "World", "Services_World/TransformParts", "Server" })
+require("@game/ReplicatedStorage/Script/Bootstrap")(true, StartTime, { "EventsS", "RestrictedInfo", "World", "Services_World/TransformParts", "Server" })
 
 _G.Server.Launch()

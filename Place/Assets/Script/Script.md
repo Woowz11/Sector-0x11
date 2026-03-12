@@ -8,6 +8,7 @@
 |Value|_G.Value|Различные значения|
 |Enum|_G.Enum|Различные enum|
 |Logger|_G.Logger|Отправляет сообщения в консоль|
+|Info|_G.Info|Разная информация|
 |Resource|_G.Resource|Отвечает за ресурсы|
 |Game|_G.Game|Отвечает за игру|
 |Gizmos|_G.Gizmos|Рисует отладку|
@@ -23,6 +24,7 @@
 |Название|Путь|Информация|
 |-|-|-|
 |Events|_G.Events|Серверные ивенты|
+|RestrictedInfo|_G.Info.Server|Разная информация, секретная, только на сервере|
 |World|_G.World|Для работы с миром и картой|
 |Services_World/TransformParts|_G.World.TransformParts|Двигает, вращает, меняет размер у объектов|
 |Server|_G.Server|Отвечает за сервер|

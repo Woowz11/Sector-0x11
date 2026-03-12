@@ -33,7 +33,9 @@ _G.Logger = {
 
     -- Информационное сообщение
     Info = function(... : any)
-        print(_G.Logger.__Message(__Prefix, ...))
+        if _G.Value.Debug_TrueDebug or _G.Value.Info_ServerSide then
+            print(_G.Logger.__Message(__Prefix, ...))
+        end
     end,
 
     -- Ошибка
@@ -43,7 +45,9 @@ _G.Logger = {
 
     -- Отладочное сообщение
     Debug = function(... : any)
-        print(_G.Logger.__Message(__Prefix_Debug, ...))
+        if _G.Value.Debug_TrueDebug or _G.Value.Info_ServerSide then
+            print(_G.Logger.__Message(__Prefix_Debug, ...))
+        end
     end
 
 }

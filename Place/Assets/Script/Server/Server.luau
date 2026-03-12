@@ -19,6 +19,17 @@ _G.Server = {
 
         _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.ClientReady, function(Player : Player)
             _G.Server.SendServerInfo(Player)
+
+            local PlayerType = _G.Enum.PlayerType.Default
+
+            if Player.UserId == _G.Info.Server.Users.Creator then PlayerType = _G.Enum.PlayerType.Creator end
+            _G.Net.Send_StC(Player, _G.Enum.PacketID_StC.ClientJoined, {
+                -- Профиль
+                [1] = {
+                    -- Тип пользователя
+                    [1] = PlayerType
+                }
+            })
         end)
 
         _G.Net.Connect_CtS(_G.Enum.PacketID_CtS.ClientSpawn, function(Player : Player)

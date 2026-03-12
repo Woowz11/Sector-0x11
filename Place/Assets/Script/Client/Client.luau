@@ -27,6 +27,17 @@ _G.Client = {
         _G.Net.Connect_StC(_G.Enum.PacketID_StC.CharacterCreated, _G.Client.CharacterCreated)
         _G.Net.Connect_StC(_G.Enum.PacketID_StC.SendServerInfo  , _G.Client.GetServerInfo  )
 
+        _G.Net.Connect_StC(_G.Enum.PacketID_StC.ClientJoined, function(Data)
+            local Profile = Data[1]
+
+            _G.Value.Profile_PlayerType = Profile[1]
+
+            _G.Value.Profile_Developer = _G.Value.Profile_PlayerType == _G.Enum.PlayerType.Developer or _G.Value.Profile_PlayerType == _G.Enum.PlayerType.Creator
+        
+            if _G.Value.Profile_Developer then _G.Value.Debug_TrueDebug = true end
+
+            _G.Logger.System("Профиль: " .. _G.Value.Profile_PlayerType)
+        end)
         _G.Net.Send_CtS(_G.Enum.PacketID_CtS.ClientReady)
         _G.Client.SendClientInfo()
     end,

@@ -271,6 +271,16 @@ type Type_Value = {
 
     --#endregion
 
+    --#region Профиль
+
+        -- Тип игрока (_G.Enum.PlayerType)
+        Profile_PlayerType : number,
+
+        -- Аккаунт разработчика?
+        Profile_Developer : boolean,
+
+    --#endregion
+
     --#region Персонаж
 
         -- Тело игрока
