@@ -9,12 +9,15 @@ _G.Enum.PacketID_StC = table.freeze({
     -- Отправляет информацию об сервере
     SendServerInfo = 2,
     -- Клиент зашёл, дополнительная информация с сервера (что за профиль к примеру)
-    ClientJoined = 3
+    ClientJoined = 3,
+    -- Отправляет изменения в физике
+    ApplyPhysic = 4
 })
 
 -- Часто отправляемые пакеты (сервер -> клиент)
 local PacketID_StC_Often = {
-    [_G.Enum.PacketID_StC.SendServerInfo] = true
+    [_G.Enum.PacketID_StC.SendServerInfo] = true,
+    [_G.Enum.PacketID_StC.ApplyPhysic   ] = true
 }
 
 -- Пакеты (клиент -> сервер)

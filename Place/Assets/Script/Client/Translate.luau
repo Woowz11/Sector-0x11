@@ -13,9 +13,9 @@ _G.Translate = {
         if Data == nil then _G.Logger.Error("Не найден язык [" .. Language .. "]!") end
         local Result = Data[Key]
         if Result == nil then
-            Result = _G.Translate.Data[1][Key]
+            Result = _G.Translate.Data[_G.Enum.Language.English][Key]
             if Result == nil then
-                Result = _G.Translate.Data[0][Key]
+                Result = _G.Translate.Data[_G.Enum.Language.Russian][Key]
                 if Result == nil then _G.Logger.Error("Не найден ключ для языка [\"" .. Key .. "\"]") end
             end
         end
@@ -42,14 +42,14 @@ _G.Translate = {
 
     -- Поддерживаемые языки
     Languages = {
-        [0] = {"RU", "🇷🇺", "{Russian}"},
-        [1] = {"EN", "🇺🇸", "{English}"}
+        [_G.Enum.Language.Russian] = {"RU", "🇷🇺", "{Russian}"},
+        [_G.Enum.Language.English] = {"EN", "🇺🇸", "{English}"}
     },
 
     -- Сами переводы
     Data = {
         -- Русский
-        [0] = {
+        [_G.Enum.Language.Russian] = {
             ["Russian"] = "Русский",
             ["English"] = "Английский",
 
@@ -59,9 +59,11 @@ _G.Translate = {
         },
 
         -- Английский
-        [1] = {
+        [_G.Enum.Language.English] = {
             ["Russian"] = "Russian",
-            ["English"] = "English"
+            ["English"] = "English",
+
+            ["Warning_Development"] = "Place is under development!"
         }
     }
 

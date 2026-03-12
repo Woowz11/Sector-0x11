@@ -26,6 +26,7 @@
 |Events|_G.Events|Серверные ивенты|
 |RestrictedInfo|_G.Info.Server|Разная информация, секретная, только на сервере|
 |World|_G.World|Для работы с миром и картой|
+|Services_World/Physic|_G.World.Physic|Взаимодействует с физикой у объектов|
 |Services_World/TransformParts|_G.World.TransformParts|Двигает, вращает, меняет размер у объектов|
 |Server|_G.Server|Отвечает за сервер|
 

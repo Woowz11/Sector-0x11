@@ -37,6 +37,7 @@ _G.World = {
             if Object:IsA("BasePart") then
                 
                 _G.World.TransformParts.TryAdd(Object)
+                _G.World.Physic.TryAdd(Object)
 
             end
         end
@@ -46,12 +47,15 @@ _G.World = {
 
     -- Выгружает мир
     Stop = function()
-        _G.World.TransformParts.Stop()
+        _G.World.TransformParts.ClearAll()
+        _G.World.Physic.ClearAll()
     end,
 
     -- Обновляет мир
     Step = function(DT : number)
         _G.World.TransformParts.Step(DT)
+
+        _G.World.Physic.Step(DT)
     end
 }
 

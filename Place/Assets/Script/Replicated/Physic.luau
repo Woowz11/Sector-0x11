@@ -81,7 +81,33 @@ _G.Physic = {
 
     -- Применяет импульс
     Impulse = function(Object : BasePart, Impulse : Vector3)
-        Object.AssemblyLinearVelocity += Impulse
+        if _G.Value.Info_ClientSide then
+            Object.AssemblyLinearVelocity += Impulse
+        else
+            local Owner = Object:GetNetworkOwner()
+            if Owner then
+                if _G.World.Physic.__PhysicUpdates[Owner.UserId] == nil then _G.World.Physic.__PhysicUpdates[Owner.UserId] = {} end
+                table.insert(_G.World.Physic.__PhysicUpdates[Owner.UserId], {0, Object, Impulse.X, Impulse.Y, Impulse.Z})
+            else
+                Object.AssemblyLinearVelocity += Impulse
+            end
+        end
+    end,
+
+    -- Возвращает объекты внутри коробки
+    BoundsInBox = function(Transform : CFrame, Size : Vector3, Params : OverlapParams?) : {BasePart}
+        return workspace:GetPartBoundsInBox(Transform, Size, Params)
+    end,
+
+    -- Возвращает объекты внутри сферы
+    BoundsInSphere = function(Position : Vector3, Diameter : number, Params : OverlapParams?) : {BasePart}
+        if _G.Value.Debug_Draw_Bounds then _G.Gizmos.Point(Position, Color3.new(1,0,1), 0.875, Diameter, false) end
+        return workspace:GetPartBoundsInRadius(Position, Diameter * 0.5, Params)
+    end,
+
+    -- Возвращает объекты гипотетически пересикаемые с объектом
+    NearestParts = function(Object : BasePart) : {BasePart}
+        return _G.Physic.BoundsInSphere(Object.Position, _G.Transform.BoundingSphereRadius(Object.Size) * 2)
     end,
 
     -- Делает симуляцию вращения (подходит для статичных объектов)
@@ -93,7 +119,26 @@ _G.Physic = {
         local Delta = NewCFrame * OldCFrame:Inverse()
         local Axis, Angle = Delta:ToAxisAngle()
         Object.AssemblyAngularVelocity = Axis * (Angle / DT)
+
+        local Timer = Object:GetAttribute("__SRT") or 0
+        Timer += DT
+
+        if Timer > 1 then
+            for _, Part in ipairs(_G.Physic.NearestParts(Object)) do
+                _G.Physic.WakeUp(Part)
+            end
+
+            Timer = 0
+        end
+
+        Object:SetAttribute("__SRT", Timer)
     end,
+
+    -- Будит объект
+    WakeUp = function(Object : BasePart)
+        if Object.Anchored then return end
+        _G.Physic.Impulse(Object, Vector3.new(0, 0.1, 0))
+    end
 
 }
 

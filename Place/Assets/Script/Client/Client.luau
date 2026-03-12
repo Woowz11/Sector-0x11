@@ -13,6 +13,8 @@ _G.Client = {
         _G.Value.Client_Camera = workspace.CurrentCamera
         _G.Value.Input_Mouse   = _G.Value.Client_Player:GetMouse()
 
+        _G.Client.DetectLanguage()
+
         _G.Value.Client_PlayerScripts = _G.Instance.Get(_G.Value.Client_Player, "PlayerScripts")
         _G.Value.Client_PlayerUI      = _G.Instance.Get(_G.Value.Client_Player, "PlayerGui"    )
 
@@ -27,6 +29,8 @@ _G.Client = {
         _G.Net.Connect_StC(_G.Enum.PacketID_StC.CharacterCreated, _G.Client.CharacterCreated)
         _G.Net.Connect_StC(_G.Enum.PacketID_StC.SendServerInfo  , _G.Client.GetServerInfo  )
 
+        _G.Net.Connect_StC(_G.Enum.PacketID_StC.ApplyPhysic, _G.Client.ApplyPhysic)
+
         _G.Net.Connect_StC(_G.Enum.PacketID_StC.ClientJoined, function(Data)
             local Profile = Data[1]
 
@@ -34,7 +38,7 @@ _G.Client = {
 
             _G.Value.Profile_Developer = _G.Value.Profile_PlayerType == _G.Enum.PlayerType.Developer or _G.Value.Profile_PlayerType == _G.Enum.PlayerType.Creator
         
-            if _G.Value.Profile_Developer then _G.Value.Debug_TrueDebug = true end
+            if _G.Value.Profile_Developer then _G.Value.Debug_TrueDebug = true _G.Value.Function_UpdateDebug() end
 
             _G.Logger.System("Профиль: " .. _G.Value.Profile_PlayerType)
         end)
@@ -45,6 +49,22 @@ _G.Client = {
     -- Удаляет некоторое дефолтное
     RemoveDefault = function()
         _G.Instance.Destroy(_G.Value.Client_PlayerScripts:FindFirstChild("RbxCharacterSounds"))
+    end,
+
+    -- Выбирает нужный язык
+    DetectLanguage = function()
+        local Language = _G.Value.Service_Localization:GetCountryRegionForPlayerAsync(_G.Value.Client_Player)
+        local Result = _G.Enum.Language.English
+
+        local RussianLanguageCountries = {
+            "RU", "BY", "KZ", "KG", "UA", "MD", "LV", "EE", "LT", "UZ", "TJ", "TM", "AM", "AZ", "GE"
+        }
+
+        for _, Country in ipairs(RussianLanguageCountries) do
+            if Language == Country then Result = _G.Enum.Language.Russian end
+        end
+
+        _G.Value.Client_Language = Result
     end,
 
     -- Заспавнить игрока
@@ -120,6 +140,17 @@ _G.Client = {
     Heartbeat_Render = function(DT : number)
         _G.Moving.Update(DT)
         _G.Character.CharacterAnimation_Player(DT)
+    end,
+
+    -- Применяет физику
+    ApplyPhysic = function(Actions : {})
+        for _, Action in ipairs(Actions) do
+            local ID = Action[1]
+            if ID == 0 then
+                local Object : BasePart = Action[2]
+                Object.AssemblyLinearVelocity += Vector3.new(Action[3], Action[4], Action[5])
+            end
+        end
     end
 
 }

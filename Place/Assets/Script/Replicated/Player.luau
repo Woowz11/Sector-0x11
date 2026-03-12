@@ -4,6 +4,11 @@
 
 _G.Player = {
 
+    -- Получает игрока на сервере, возвращает nil если не найден
+    GetPlayerInServer = function(UserID : number) : Player
+        return _G.Value.Game_Players[UserID]
+    end,
+
     -- Получает тело
     GetCharacter = function(Player : Player) : (Model, BasePart)
         local Character = _G.Value.Game_Characters[Player]

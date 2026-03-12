@@ -11,7 +11,15 @@ _G.Enum.PlayerType = table.freeze({
     -- Разработчик
     Developer = 1,
     -- Создатель
-    Creator = 2
+    Creator = 2,
+    -- Друг
+    Friend = 3
+})
+
+-- Языки
+_G.Enum.Language = table.freeze({
+    Russian = 0,
+    English = 1
 })
 
 return nil

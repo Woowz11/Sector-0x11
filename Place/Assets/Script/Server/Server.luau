@@ -23,6 +23,12 @@ _G.Server = {
             local PlayerType = _G.Enum.PlayerType.Default
 
             if Player.UserId == _G.Info.Server.Users.Creator then PlayerType = _G.Enum.PlayerType.Creator end
+
+            if PlayerType == _G.Enum.PlayerType.Default then
+                for _, ID in ipairs(_G.Info.Server.Users.Friends) do
+                    if ID == Player.UserId then PlayerType = _G.Enum.PlayerType.Friend end
+                end
+            end
             _G.Net.Send_StC(Player, _G.Enum.PacketID_StC.ClientJoined, {
                 -- Профиль
                 [1] = {
@@ -63,11 +69,14 @@ _G.Server = {
         local Character = _G.Character.CreateCharacter_Player(Player)
         Character:SetAttribute("User", Player.UserId)
         _G.Value.Game_Characters[Player] = Character
+        _G.Value.Game_Character_Count += 1
         Character.Parent = _G.Game.Folders.Players
 
         _G.Net.SetPhysicOwner(Character, Player)
 
         _G.Net.Send_StC(Player, _G.Enum.PacketID_StC.CharacterCreated, Character)
+
+        _G.World.Physic.UpdatePhysicOwners()
     end
 }
 

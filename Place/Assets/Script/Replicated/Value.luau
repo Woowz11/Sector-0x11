@@ -9,14 +9,16 @@ _G.Value.Function_Init = function()
 
     _G.Value.Serivce_Game = game
 
-    _G.Value.Service_ReplicatedStorage = game:GetService("ReplicatedStorage")
-    _G.Value.Service_Players           = game:GetService("Players"          )
-    _G.Value.Service_Run               = game:GetService("RunService"       )
-    _G.Value.Service_StarterUI         = game:GetService("StarterGui"       )
-    _G.Value.Service_UserInput         = game:GetService("UserInputService" )
-    _G.Value.Service_ServerStorage     = game:GetService("ServerStorage"    )
-    _G.Value.Service_Asset             = game:GetService("AssetService"     )
-    _G.Value.Service_Content           = game:GetService("ContentProvider"  )
+    _G.Value.Service_ReplicatedStorage = game:GetService("ReplicatedStorage"  )
+    _G.Value.Service_Players           = game:GetService("Players"            )
+    _G.Value.Service_Run               = game:GetService("RunService"         )
+    _G.Value.Service_StarterUI         = game:GetService("StarterGui"         )
+    _G.Value.Service_UserInput         = game:GetService("UserInputService"   )
+    _G.Value.Service_ServerStorage     = game:GetService("ServerStorage"      )
+    _G.Value.Service_Asset             = game:GetService("AssetService"       )
+    _G.Value.Service_Content           = game:GetService("ContentProvider"    )
+    _G.Value.Service_Localization      = game:GetService("LocalizationService")
+    _G.Value.Service_Physic            = game:GetService("PhysicsService"     )
 
     --#region Константы
 
@@ -29,11 +31,7 @@ _G.Value.Function_Init = function()
 
         _G.Value.Debug_TrueDebug = _G.Value.Debug or _G.Value.Info_StudioSide
 
-        _G.Value.Debug_Log_ResourceLoading = _G.Value.Debug_TrueDebug and true
-        _G.Value.Debug_Log_PacketSend      = _G.Value.Debug_TrueDebug and 1 or 0
-        _G.Value.Debug_Log_PacketGet       = _G.Value.Debug_TrueDebug and 1 or 0
-        _G.Value.Debug_Draw_Raycast        = _G.Value.Debug_TrueDebug and false
-        _G.Value.Debug_Draw_ServicesWorld  = _G.Value.Debug_TrueDebug and true
+        _G.Value.Function_UpdateDebug()
 
         _G.Value.Character_Rotation_Head_Limit = Vector2.new(-math.rad(70), math.rad(90))
         _G.Value.Client_Sensitivity = 0.006
@@ -73,6 +71,7 @@ _G.Value.Function_Init = function()
 
     _G.Value.Game_Players      = {}
     _G.Value.Game_Characters   = {}
+    _G.Value.Game_Character_Count = 0
     _G.Value.Game_ServerInfo   = {
         Clients = {}
     }
@@ -96,7 +95,16 @@ _G.Value.Function_Init = function()
     _G.Value.Game_Time_Life  = 0
     _G.Value.Game_Time_World = 0
 end
-_G.Value.Function_Init()
+
+_G.Value.Function_UpdateDebug = function()
+    _G.Value.Debug_Log_ResourceLoading = _G.Value.Debug_TrueDebug and true
+    _G.Value.Debug_Log_PacketSend      = _G.Value.Debug_TrueDebug and 1 or 0
+    _G.Value.Debug_Log_PacketGet       = _G.Value.Debug_TrueDebug and 1 or 0
+    _G.Value.Debug_Log_Physic          = _G.Value.Debug_TrueDebug and true
+    _G.Value.Debug_Draw_Raycast        = _G.Value.Debug_TrueDebug and false
+    _G.Value.Debug_Draw_Bounds         = _G.Value.Debug_TrueDebug and true
+    _G.Value.Debug_Draw_ServicesWorld  = _G.Value.Debug_TrueDebug and true
+end
 
 type Type_Value = {
 
@@ -136,8 +144,14 @@ type Type_Value = {
         -- Показывает получение пакетов (0 - Ничего, 1 - Нечастые, 2 - Все)
         Debug_Log_PacketGet : number,
 
+        -- Выводить информацию об физике
+        Debug_Log_Physic : boolean,
+
         -- Отображать лучи
         Debug_Draw_Raycast : boolean,
+
+        -- Отображать пересечения
+        Debug_Draw_Bounds : boolean,
 
         -- Рисует отладку об Services_World
         Debug_Draw_ServicesWorld : boolean,
@@ -162,8 +176,12 @@ type Type_Value = {
         Service_UserInput : UserInputService,
         -- Ассеты
         Service_Asset : AssetService,
-        -- Работа с контентом
+        -- Контент
         Service_Content : ContentProvider,
+        -- Перевод
+        Service_Localization : LocalizationService,
+        -- Физика
+        Service_Physic : PhysicsService,
 
     --#endregion
 
@@ -174,6 +192,9 @@ type Type_Value = {
 
         -- Персонажы игроков
         Game_Characters : {[Player] : Model},
+
+        -- Кол-во персонажей игроков
+        Game_Character_Count : number,
 
         -- Информация об сервере
         Game_Server : Type_ServerInfo,
@@ -508,5 +529,7 @@ _G.Value.Function_Raw_To_ServerInfo = function(Raw) : Type_ServerInfo
         WorldTime = Raw[2]
     }
 end
+
+_G.Value.Function_Init()
 
 return nil

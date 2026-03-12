@@ -87,8 +87,13 @@ _G.Gizmos = {
 
     -- ===========================================================================
 
+    -- Можно рисовать?
+    NotCanDraw =_G.Value.Info_ServerSide and not _G.Value.Info_StudioSide,
+
     -- Рисует линию
     Line = function(Start : Vector3, End : Vector3, Color : Color3?, Transparent : number?, Thickness : number?, CameraAutoSize : boolean?) : LineHandleAdornment
+        if _G.Gizmos.NotCanDraw then return end
+        
         local Line = _G.Gizmos.__GetLine()
         Line.Parent = _G.Game.Folders.GizmosU
         table.insert(_G.Gizmos.__LineActive, Line)
@@ -116,6 +121,8 @@ _G.Gizmos = {
 
     -- Рисует точку
     Point = function(Position : Vector3, Color : Color3?, Transparent : number?, Diameter : number?, CameraAutoSize : boolean?) : SphereHandleAdornment
+        if _G.Gizmos.NotCanDraw then return end
+
         local Point = _G.Gizmos.__GetPoint()
         Point.Parent = _G.Game.Folders.GizmosU
         table.insert(_G.Gizmos.__PointActive, Point)
@@ -141,12 +148,16 @@ _G.Gizmos = {
 
     -- Рисует парт
     Part = function(Original : BasePart, Position : Vector3?, Color : Color3?)
+        if _G.Gizmos.NotCanDraw then return end
+
         local P, Y, R = Original.CFrame:ToEulerAnglesXYZ()
         _G.Gizmos.Model(Position or Original.Position, Vector3.new(P, Y, R), Original.Size, Color or Original.Color)
     end,
 
     -- Рисует модель
     Model = function(Position : Vector3, Rotation : Vector3, Size : Vector3, Color : Color3) : MeshPart
+        if _G.Gizmos.NotCanDraw then return end
+
         local Model = _G.Gizmos.__GetModel()
         Model.Parent = _G.Game.Folders.GizmosU
         table.insert(_G.Gizmos.__ModelActive, Model)
@@ -161,6 +172,8 @@ _G.Gizmos = {
 
     -- Рисует RaycastResult
     CastResult = function(CastResult : RaycastResult?, Color : Color3?, Transparent : number?, Size : number?, NormalColor : Color3?, NormalLength : number?, CameraAutoSize : boolean?)
+        if _G.Gizmos.NotCanDraw then return end
+        
         if CastResult == nil then return end
 
         if CameraAutoSize == nil then CameraAutoSize = false end
@@ -179,6 +192,8 @@ _G.Gizmos = {
 
     -- Уничтожает всё нарисованное
     ClearAll = function()
+        if _G.Gizmos.NotCanDraw then return end
+
         for i = 1, #_G.Gizmos.__LineActive do
             local Line = _G.Gizmos.__LineActive[i]
             Line.Visible = false
