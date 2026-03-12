@@ -4,90 +4,82 @@
 --!optimize 2
 --!native
 
-local __Terrain = workspace.Terrain
-local __Camera  = workspace.CurrentCamera
+local Terrain = workspace.Terrain
+local Camera  = workspace.CurrentCamera
+
+-- Создано элементов
+local Created = 0
+
+local LinePool   = {}
+local LineActive = {}
+
+local PointPool   = {}
+local PointActive = {}
+
+local ModelPool   = {}
+local ModelActive = {}
+
+-- Получить линию из пула
+local GetLine = function() : LineHandleAdornment
+    local Line : LineHandleAdornment = table.remove(LinePool)
+
+    if Line then return Line end
+
+    Line = _G.Instance.Create("LineHandleAdornment", _G.Game.Folders.Gizmos, "Line " .. Created)
+    Created += 1
+
+    Line.AlwaysOnTop = true
+    Line.AdornCullingMode = Enum.AdornCullingMode.Automatic
+    Line.Visible = false
+    Line.Adornee = Terrain
+    Line.ZIndex = -1
+
+    return Line
+end
+
+-- Получить линию из пула
+local GetPoint = function() : SphereHandleAdornment
+    local Point : SphereHandleAdornment = table.remove(PointPool)
+
+    if Point then return Point end
+
+    Point = _G.Instance.Create("SphereHandleAdornment", _G.Game.Folders.Gizmos, "Point " .. Created)
+    Created += 1
+
+    Point.AlwaysOnTop = true
+    Point.AdornCullingMode = Enum.AdornCullingMode.Automatic
+    Point.Visible = false
+    Point.Adornee = Terrain
+    Point.ZIndex = -1
+
+    return Point
+end
+
+-- Получить модель из пула
+local GetModel = function() : Part
+    local Model : Part = table.remove(ModelPool)
+
+    if Model then return Model end
+
+    Model = _G.Instance.Create("Part", _G.Game.Folders.Gizmos, "Model " .. Created)
+    Created += 1
+
+    Model.CastShadow = false
+    Model.Material = Enum.Material.Neon
+    Model.Anchored = true
+    Model.CanCollide = false
+    Model.CanTouch = false
+    Model.AudioCanCollide = false
+    Model.CanQuery = false
+    Model.EnableFluidForces = false
+    Model.Massless = true
+    Model.Locked = true
+    Model.Transparency = 1
+
+    return Model
+end
 
 _G.Gizmos = {
-
-    -- Создано элементов
-    __Created = 0,
-
-    -- Пул линий
-    __LinePool   = {},
-    -- Пул активных линий
-    __LineActive = {},
-
-    -- Получить линию из пула
-    __GetLine = function() : LineHandleAdornment
-        local Line : LineHandleAdornment = table.remove(_G.Gizmos.__LinePool)
-
-        if Line then return Line end
-
-        Line = _G.Instance.Create("LineHandleAdornment", _G.Game.Folders.Gizmos, "Line " .. _G.Gizmos.__Created)
-        _G.Gizmos.__Created += 1
-
-        Line.AlwaysOnTop = true
-        Line.AdornCullingMode = Enum.AdornCullingMode.Automatic
-        Line.Visible = false
-        Line.Adornee = __Terrain
-        Line.ZIndex = -1
-
-        return Line
-    end,
-
-    -- Пул линий
-    __PointPool   = {},
-    -- Пул активных линий
-    __PointActive = {},
-
-    -- Получить линию из пула
-    __GetPoint = function() : SphereHandleAdornment
-        local Point : SphereHandleAdornment = table.remove(_G.Gizmos.__PointPool)
-
-        if Point then return Point end
-
-        Point = _G.Instance.Create("SphereHandleAdornment", _G.Game.Folders.Gizmos, "Point " .. _G.Gizmos.__Created)
-        _G.Gizmos.__Created += 1
-
-        Point.AlwaysOnTop = true
-        Point.AdornCullingMode = Enum.AdornCullingMode.Automatic
-        Point.Visible = false
-        Point.Adornee = __Terrain
-        Point.ZIndex = -1
-
-        return Point
-    end,
-
-    -- Пул моделей
-    __ModelPool   = {},
-    -- Пул активных моделей
-    __ModelActive = {},
-
-    -- Получить модель из пула
-    __GetModel = function() : Part
-        local Model : Part = table.remove(_G.Gizmos.__ModelPool)
-
-        if Model then return Model end
-
-        Model = _G.Instance.Create("Part", _G.Game.Folders.Gizmos, "Model " .. _G.Gizmos.__Created)
-        _G.Gizmos.__Created += 1
-
-        Model.CastShadow = false
-        Model.Material = Enum.Material.Neon
-        Model.Anchored = true
-        Model.CanCollide = false
-        Model.CanTouch = false
-        Model.AudioCanCollide = false
-        Model.CanQuery = false
-        Model.EnableFluidForces = false
-        Model.Massless = true
-        Model.Locked = true
-        Model.Transparency = 1
-
-        return Model
-    end,
-
-    -- ===========================================================================
 
     -- Можно рисовать?
     NotCanDraw =_G.Value.Info_ServerSide and not _G.Value.Info_StudioSide,
@@ -96,9 +88,9 @@ _G.Gizmos = {
     Line = function(Start : Vector3, End : Vector3, Color : Color3?, Transparent : number?, Thickness : number?, CameraAutoSize : boolean?) : LineHandleAdornment
         if _G.Gizmos.NotCanDraw then return end
         
-        local Line = _G.Gizmos.__GetLine()
+        local Line = GetLine()
         Line.Parent = _G.Game.Folders.GizmosU
-        table.insert(_G.Gizmos.__LineActive, Line)
+        table.insert(LineActive, Line)
 
         Thickness = Thickness or 10
 
@@ -106,7 +98,7 @@ _G.Gizmos = {
 
         if CameraAutoSize then
             Thickness *= 0.075
-            Thickness *= (__Camera.CFrame.Position - ((Start + End) * 0.5)).Magnitude
+            Thickness *= (Camera.CFrame.Position - ((Start + End) * 0.5)).Magnitude
         end
 
         Line.Visible = true
@@ -125,9 +117,9 @@ _G.Gizmos = {
     Point = function(Position : Vector3, Color : Color3?, Transparent : number?, Diameter : number?, CameraAutoSize : boolean?) : SphereHandleAdornment
         if _G.Gizmos.NotCanDraw then return end
 
-        local Point = _G.Gizmos.__GetPoint()
+        local Point = GetPoint()
         Point.Parent = _G.Game.Folders.GizmosU
-        table.insert(_G.Gizmos.__PointActive, Point)
+        table.insert(PointActive, Point)
 
         Diameter = Diameter or 10
 
@@ -135,7 +127,7 @@ _G.Gizmos = {
         
         if CameraAutoSize then
             Diameter *= 0.001
-            Diameter *=(__Camera.CFrame.Position - Position).Magnitude
+            Diameter *=(Camera.CFrame.Position - Position).Magnitude
         end
 
         Point.Visible = true
@@ -160,9 +152,9 @@ _G.Gizmos = {
     Model = function(Position : Vector3, Rotation : Vector3, Size : Vector3, Color : Color3) : MeshPart
         if _G.Gizmos.NotCanDraw then return end
 
-        local Model = _G.Gizmos.__GetModel()
+        local Model = GetModel()
         Model.Parent = _G.Game.Folders.GizmosU
-        table.insert(_G.Gizmos.__ModelActive, Model)
+        table.insert(ModelActive, Model)
 
         Model.Transparency = 0
         Model.CFrame = CFrame.new(Position) * CFrame.Angles(Rotation.X, Rotation.Y, Rotation.Z)
@@ -196,29 +188,29 @@ _G.Gizmos = {
     ClearAll = function()
         if _G.Gizmos.NotCanDraw then return end
 
-        for i = 1, #_G.Gizmos.__LineActive do
-            local Line = _G.Gizmos.__LineActive[i]
+        for i = 1, #LineActive do
+            local Line = LineActive[i]
             Line.Visible = false
             Line.Parent = _G.Game.Folders.Gizmos
-            table.insert(_G.Gizmos.__LinePool, Line)
+            table.insert(LinePool, Line)
         end
-        table.clear(_G.Gizmos.__LineActive)
+        table.clear(LineActive)
 
-        for i = 1, #_G.Gizmos.__PointActive do
-            local Point = _G.Gizmos.__PointActive[i]
+        for i = 1, #PointActive do
+            local Point = PointActive[i]
             Point.Visible = false
             Point.Parent = _G.Game.Folders.Gizmos
-            table.insert(_G.Gizmos.__PointPool, Point)
+            table.insert(PointPool, Point)
         end
-        table.clear(_G.Gizmos.__PointActive)
+        table.clear(PointActive)
 
-        for i = 1, #_G.Gizmos.__ModelActive do
-            local Model = _G.Gizmos.__ModelActive[i]
+        for i = 1, #ModelActive do
+            local Model = ModelActive[i]
             Model.Transparency = 1
             Model.Parent = _G.Game.Folders.Gizmos
-            table.insert(_G.Gizmos.__ModelPool, Model)
+            table.insert(ModelPool, Model)
         end
-        table.clear(_G.Gizmos.__ModelActive)
+        table.clear(ModelActive)
     end
 
 }

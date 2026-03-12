@@ -14,6 +14,10 @@ local DebugOverlay_LUA         : TextLabel = nil
 local DebugOverlay_Ping        : TextLabel = nil
 local DebugOverlay_Coordinates : TextLabel = nil
 
+local Notification_ShowTween     = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local Notification_HideTween     = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In )
+local Notification_Notifications = {}
+
 _G.Interface = {
 
     -- Запускает интерфейс
@@ -23,9 +27,10 @@ _G.Interface = {
         _G.Value.Interface_UI = _G.Instance.Clone(_G.Instance.Get(_G.Value.Service_StarterUI, "UI"), _G.Value.Client_PlayerUI)
         _G.Value.Interface_UI.Enabled = true
 
-        _G.Interface.Init_MainMenu()
-        _G.Interface.Init_GameOverlay()
-        _G.Interface.Init_DebugOverlay()
+        _G.Interface.Init_MainMenu     ()
+        _G.Interface.Init_GameOverlay  ()
+        _G.Interface.Init_DebugOverlay ()
+        _G.Interface.Init_Notifications()
         
         _G.Interface.Open_MainMenu()
     end,
@@ -64,6 +69,37 @@ _G.Interface = {
         _G.Interface.Update_DebugOverlay()
     end,
 
+    -- Уведомить (_G.Enum.NotifyType)
+    Notify = function(Message : string, Type : number)
+        table.insert(Notification_Notifications, {Message, Type})
+
+        local Notification : Frame = _G.Instance.Clone(_G.Value.Resource_UI_Notification, _G.Value.Interface_Notifications:FindFirstChild("List"))
+        local Background = Notification:FindFirstChild("Background")
+        Background:FindFirstChild("Text").Text = Message
+
+        local Size = Notification.Size
+
+        Notification.Size = UDim2.new(Size.Width.Scale, Size.Width.Offset, Size.Height.Scale, 1)
+
+        local ShowTween = _G.Value.Service_Tween:Create(Notification, Notification_ShowTween, { Size = UDim2.new(Size.Width.Scale, Size.Width.Offset, Size.Height.Scale, Size.Height.Offset) })
+
+        ShowTween.Completed:Connect(function()
+            task.delay(2, function()
+                local HideTween = _G.Value.Service_Tween:Create(Notification, Notification_HideTween, { Size = UDim2.new(Size.Width.Scale, Size.Width.Offset, Size.Height.Scale, 1) })
+
+                HideTween.Completed:Connect(function()
+                    Notification:Destroy()
+                end)
+
+                HideTween:Play()
+            end)
+        end)
+
+        ShowTween:Play()
+
+        _G.Sound.PlayClient(_G.Value.Resource_Sound_Notification)
+    end,
+
     -- Переводит содержимое TextLabel
     Translate = function(TextLabel : TextLabel)
         TextLabel.Text = _G.Translate.Translate(TextLabel.Text)
@@ -71,7 +107,7 @@ _G.Interface = {
 
     --#region Главное меню
 
-        -- Инициализирует главное меню
+        -- Инициализирует
         Init_MainMenu = function()
             _G.Value.Interface_MainMenu = _G.Instance.Get(_G.Value.Interface_UI, "MainMenu")
 
@@ -85,14 +121,14 @@ _G.Interface = {
             end)
         end,
 
-        -- Открывает главное меню
+        -- Открывает
         Open_MainMenu = function()
             if _G.Value.Interface_MainMenu.Visible then return end
 
             _G.Value.Interface_MainMenu.Visible = true
         end,
 
-        -- Закрывает главное меню
+        -- Закрывает
         Close_MainMenu = function()
             if not _G.Value.Interface_MainMenu.Visible then return end
 
@@ -103,7 +139,7 @@ _G.Interface = {
 
     --#region Игровой оверлей
 
-        -- Инициализирует игровой оверлей
+        -- Инициализирует
         Init_GameOverlay = function()
             _G.Value.Interface_GameOverlay = _G.Instance.Get(_G.Value.Interface_UI, "GameOverlay")
             _G.Value.Interface_GameOverlay.Visible = false
@@ -113,14 +149,14 @@ _G.Interface = {
             GameOverlay_Date = _G.Instance.Get(_G.Value.Interface_GameOverlay, "Date")
         end,
 
-        -- Открывает игровой оверлей
+        -- Открывает
         Open_GameOverlay = function()
             if _G.Value.Interface_GameOverlay.Visible then return end
 
             _G.Value.Interface_GameOverlay.Visible = true
         end,
 
-        -- Закрывает игровой оверлей
+        -- Закрывает
         Close_GameOverlay = function()
             if not _G.Value.Interface_GameOverlay.Visible then return end
 
@@ -140,7 +176,7 @@ _G.Interface = {
 
     --#region Отладочный оверлей
 
-        -- Инициализирует отладочный оверлей
+        -- Инициализирует
         Init_DebugOverlay = function()
             _G.Value.Interface_DebugOverlay = _G.Instance.Get(_G.Value.Interface_UI, "DebugOverlay")
             _G.Value.Interface_DebugOverlay.Visible = true
@@ -154,21 +190,21 @@ _G.Interface = {
             DebugOverlay_Coordinates = _G.Instance.Get(_G.Value.Interface_DebugOverlay, "Coordinates")
         end,
 
-        -- Открывает отладочный оверлей
+        -- Открывает
         Open_DebugOverlay = function()
             if _G.Value.Interface_DebugOverlay.Visible then return end
 
             _G.Value.Interface_DebugOverlay.Visible = true
         end,
 
-        -- Закрывает отладочный оверлей
+        -- Закрывает
         Close_DebugOverlay = function()
             if not _G.Value.Interface_DebugOverlay.Visible then return end
 
             _G.Value.Interface_DebugOverlay.Visible = false
         end,
 
-        -- Обновляет отладочный оверлей
+        -- Обновляет
         Update_DebugOverlay = function()
             if _G.Value.Interface_DebugOverlay == nil or not _G.Value.Interface_DebugOverlay.Visible then return end
 
@@ -201,6 +237,35 @@ _G.Interface = {
             -- Координаты
             local Position = _G.Value.Character_ColD and _G.Value.Character_ColD.Position or Vector3.zero
             DebugOverlay_Coordinates.Text = "Pos: " .. _G.Other.Round(Position.X, 1) .. ", " .. _G.Other.Round(Position.Y, 1) .. ", " .. _G.Other.Round(Position.Z, 1)
+        end,
+
+    --#endregion
+
+    --#region Уведомления
+
+        -- Инициализирует
+        Init_Notifications = function()
+            _G.Value.Interface_Notifications = _G.Instance.Get(_G.Value.Interface_UI, "Notifications")
+            _G.Value.Interface_Notifications.Visible = true
+        end,
+
+        -- Открывает
+        Open_Notifications = function()
+            if _G.Value.Interface_Notifications.Visible then return end
+
+            _G.Value.Interface_Notifications.Visible = true
+        end,
+
+        -- Закрывает
+        Close_Notifications = function()
+            if not _G.Value.Interface_Notifications.Visible then return end
+
+            _G.Value.Interface_Notifications.Visible = false
+        end,
+
+        -- Обновляет
+        UpdateNotifications = function()
+            if not _G.Value.Interface_Notifications.Visible then return end
         end
 
     --#endregion

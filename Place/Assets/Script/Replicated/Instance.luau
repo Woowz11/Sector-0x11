@@ -49,7 +49,7 @@ _G.Instance = {
         if Object:IsA("Player") then
             return Object.Name .. " (" .. Object.UserId .. ")"
         elseif Object:IsA("BasePart") then
-            return Object.Name .. " (" .. typeof(Object) .. ") [" .. tostring(Object.Color) .. ", " .. tostring(Object.Material) .. ", " .. tostring(Object.Parent) .. ", " .. tostring(Object.Position) .. "]"
+            return Object.Name .. " (" .. typeof(Object) .. ") [" .. tostring(Object.Color) .. ", " .. tostring(Object.Material) .. ", " .. tostring(Object.Parent) .. ", (" .. tostring(Object.Position) .. ")]"
         else
             return tostring(Object)
         end

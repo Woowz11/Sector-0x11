@@ -15,6 +15,7 @@
 |Transform|_G.Transform|Работа с поворотами, позициями, размерами|
 |Instance|_G.Instance|Работа с Instance объектами|
 |Physic|_G.Physic|Работа с физикой и партами|
+|Sound|_G.Sound|Работа со звуком|
 |Character|_G.Character|Для работы с персонажем|
 |Player|_G.Player|Для работы с игроками|
 |Net|_G.Net|Синхронизация между сервером и клиентом|

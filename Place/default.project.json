@@ -10,6 +10,10 @@
 		},
 
 		"StarterGui": {
+			"Storage": {
+				"$path": "Assets/Object/Client/Storage"
+			},
+
 			"UI": {
 				"$path": "Assets/Object/Client/UI.rbxmx"
 			}

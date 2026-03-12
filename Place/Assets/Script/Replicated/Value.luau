@@ -21,6 +21,7 @@ _G.Value.Function_Init = function()
     _G.Value.Service_Content           = game:GetService("ContentProvider"    )
     _G.Value.Service_Localization      = game:GetService("LocalizationService")
     _G.Value.Service_Physic            = game:GetService("PhysicsService"     )
+    _G.Value.Service_Tween             = game:GetService("TweenService"       )
 
     --#region Константы
 
@@ -188,6 +189,8 @@ type Type_Value = {
         Service_Localization : LocalizationService,
         -- Физика
         Service_Physic : PhysicsService,
+        -- Анимации
+        Service_Tween : TweenService,
 
     --#endregion
 
@@ -235,6 +238,12 @@ type Type_Value = {
 
         -- Белая текстура
         Resource_Texture_White : string,
+
+        -- Уведомление
+        Resource_Sound_Notification : string,
+
+        -- Уведомление
+        Resource_UI_Notification : Frame,
 
     --#endregion
 
@@ -390,6 +399,9 @@ type Type_Value = {
 
         -- Отладочный оверлей
         Interface_DebugOverlay : Frame,
+
+        -- Уведомления
+        Interface_Notifications : Frame,
 
         -- Отображать курсор?
         Interface_ShowCursor : boolean,

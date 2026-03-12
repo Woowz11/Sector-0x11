@@ -30,6 +30,8 @@ _G.Input = {
 
             if KeyCode == _G.Value.Settings_Keys[6] then _G.Moving.Jump() end
 
+            if KeyCode == Enum.KeyCode.N then _G.Interface.Notify("HELLO " .. _G.Value.Game_Time_Life, 0) end
+
         --#endregion
 
         if KeyCode == Enum.KeyCode.Unknown then return end

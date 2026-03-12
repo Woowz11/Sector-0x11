@@ -22,6 +22,8 @@ _G.Events = {
 
         _G.Client.Update_Render(DeltaTime)
         _G.Render.       Render(DeltaTime)
+
+        _G.Sound.Update()
     end,
 
     -- Вызывается каждый раз при заканчивании симуляции физики

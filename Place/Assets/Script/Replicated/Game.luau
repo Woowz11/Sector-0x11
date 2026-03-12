@@ -24,6 +24,11 @@ _G.Game = {
             _G.Game.Folders.StorageS = _G.Instance.GetOrCreate("Folder", "Storage" , _G.Value.Service_ServerStorage    )
             _G.Game.Folders.Gizmos   = _G.Instance.GetOrCreate("Folder", "__Gizmos", workspace.CurrentCamera           )
             _G.Game.Folders.GizmosU  = _G.Instance.GetOrCreate("Folder", "Used"    , _G.Game.Folders.Gizmos            )
+            _G.Game.Folders.StorageU = _G.Instance.GetOrCreate("Folder", "Storage" , _G.Value.Service_StarterUI        )
+            _G.Game.Folders.Sound    = _G.Instance.GetOrCreate("Folder", "Sound"   , _G.Game.Folders.Data              )
+            _G.Game.Folders.SoundU   = _G.Instance.GetOrCreate("Folder", "Used"    , _G.Game.Folders.Sound             )
+            _G.Game.Folders.SoundC   = _G.Instance.GetOrCreate("Folder", "Client"  , _G.Game.Folders.Sound             )
+            _G.Game.Folders.SoundCU  = _G.Instance.GetOrCreate("Folder", "Used"    , _G.Game.Folders.SoundC            )
 
         --#endregion
 

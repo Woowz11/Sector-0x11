@@ -24,4 +24,10 @@ _G.Enum.Language = table.freeze({
     English = 1
 })
 
+-- Тип уведомления
+_G.Enum.NotifyType = table.freeze({
+    -- Обычное уведомление
+    Default = 0
+})
+
 return nil

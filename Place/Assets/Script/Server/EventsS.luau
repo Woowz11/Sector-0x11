@@ -27,6 +27,7 @@ _G.Events = {
         end
 
         _G.World.Step(DeltaTime)
+        _G.Sound.Update()
         
         Send_ServerInfo_Time += DeltaTime
         if Send_ServerInfo_Time > 0.1 then
