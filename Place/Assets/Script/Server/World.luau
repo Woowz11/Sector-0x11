@@ -6,6 +6,8 @@
 
 -- * - значит самогенерируемое
 
+User [number] - Персонаж пользователя, UserID
+
 ThatPlayer [string] - Это коллайдер игрока?
 
 Rotate       [bool]   - Вращает объект каждый тик
@@ -28,6 +30,8 @@ _G.World = {
     Launch = function()
         -- Рост игрока 5 stud = 2 метра
         workspace.Gravity = 24.5
+
+        _G.Value.Game_Time_World = 0
 
         for _, Object in ipairs(workspace:GetDescendants()) do
             if Object:IsA("BasePart") then

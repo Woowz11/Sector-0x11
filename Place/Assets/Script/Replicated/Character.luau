@@ -79,7 +79,7 @@ _G.Character = {
     CharacterAnimation_Player_Arm = function(Motor_ArmU : Motor6D, Motor_Arm : Motor6D, Motor_ArmD : Motor6D, Right : boolean, DT : number)
         local AnimationSpeed = 0.01
 
-        local Time = Right and _G.Value.Game_Time or (_G.Value.Game_Time + 10)
+        local Time = Right and _G.Value.Game_Time_Life or (_G.Value.Game_Time_Life + 10)
 
         local Time1 = Time * (Right and 1.1 or 1)
         local Time2 = Time * (Right and 1 or 1.1)

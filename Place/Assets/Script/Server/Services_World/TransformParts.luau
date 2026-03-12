@@ -40,7 +40,7 @@ _G.World.TransformParts = {
 
                 local Offset = Object:GetAttribute("Move_Offset") or 0
 
-                local T = (math.sin(_G.Value.Game_Time * (Object:GetAttribute("Move_Speed") or 1) + Offset * math.pi) + 1) * 0.5
+                local T = (math.sin(_G.Value.Game_Time_World * (Object:GetAttribute("Move_Speed") or 1) + Offset * math.pi) + 1) * 0.5
 
                 Object.CFrame = _G.Transform.SetPosition(Object.CFrame, Start:Lerp(End, T))
                 if _G.Value.Debug_Draw_ServicesWorld then

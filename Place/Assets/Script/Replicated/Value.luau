@@ -93,7 +93,8 @@ _G.Value.Function_Init = function()
     _G.Value.Character_Rotation_Head = 0
     _G.Value.Character_Rotation = 0
 
-    _G.Value.Game_Time = 0
+    _G.Value.Game_Time_Life  = 0
+    _G.Value.Game_Time_World = 0
 end
 _G.Value.Function_Init()
 
@@ -174,11 +175,26 @@ type Type_Value = {
         -- Персонажы игроков
         Game_Characters : {[Player] : Model},
 
-        -- Сколько секунд уже существует?
-        Game_Time : number,
-
         -- Информация об сервере
         Game_Server : Type_ServerInfo,
+
+        -- Сколько секунд уже существует?
+        Game_Time_Life : number,
+
+        -- Сколько секунд уже существует мир?
+        Game_Time_World : number,
+
+        -- UTC время
+        Game_Time_UTC : {},
+
+        -- Московское время
+        Game_Time_Moscow : {},
+
+        -- Игровое время
+        Game_Time_Game : {},
+
+        -- Время в будущем
+        Game_Time_Future : {},
 
     --#endregion
 
@@ -455,6 +471,9 @@ end
 type Type_ServerInfo = {
     -- Клиенты
     Clients : {[number] : Type_ClientInfo},
+
+    -- Сколько секунд существует мир?
+    WorldTime : number
 }
 
 _G.Value.Function_ServerInfo_To_Raw = function(ServerInfo : Type_ServerInfo)
@@ -464,7 +483,8 @@ _G.Value.Function_ServerInfo_To_Raw = function(ServerInfo : Type_ServerInfo)
     end
 
     return {
-        [1] = Clients__
+        [1] = Clients__,
+        [2] = ServerInfo.WorldTime
     }
 end
 _G.Value.Function_Raw_To_ServerInfo = function(Raw) : Type_ServerInfo
@@ -474,7 +494,8 @@ _G.Value.Function_Raw_To_ServerInfo = function(Raw) : Type_ServerInfo
     end
 
     return {
-        Clients = Clients__
+        Clients   = Clients__,
+        WorldTime = Raw[2]
     }
 end
 

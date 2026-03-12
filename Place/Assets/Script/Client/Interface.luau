@@ -2,6 +2,8 @@
 --!optimize 2
 --!native
 
+local GameOverlay_Date : TextLabel = nil
+
 _G.Interface = {
 
     -- Запускает интерфейс
@@ -39,6 +41,14 @@ _G.Interface = {
 
         _G.Value.Service_UserInput.MouseIconEnabled = _G.Value.Interface_ShowCursor
         _G.Value.Service_UserInput.MouseBehavior = _G.Value.Interface_CursorLock and Enum.MouseBehavior.LockCenter or Enum.MouseBehavior.Default
+
+        if _G.Value.Interface_GameOverlay.Visible then
+            GameOverlay_Date.Text = string.format(
+            "%02d:%02d:%02d.%03d %02d.%02d.%04d",
+            _G.Value.Game_Time_Game.hour, _G.Value.Game_Time_Game.min, _G.Value.Game_Time_Game.sec, _G.Value.Game_Time_Game.ms,
+            _G.Value.Game_Time_Game.day, _G.Value.Game_Time_Game.month, _G.Value.Game_Time_Game.year
+        )
+        end
     end,
 
     -- Переводит содержимое TextLabel
@@ -86,6 +96,8 @@ _G.Interface = {
             _G.Value.Interface_GameOverlay.Visible = false
 
             _G.Interface.Translate(_G.Instance.Get(_G.Value.Interface_GameOverlay, "Warning"))
+
+            GameOverlay_Date = _G.Instance.Get(_G.Value.Interface_GameOverlay, "Date")
         end,
 
         -- Открывает игровой оверлей

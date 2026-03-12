@@ -18,7 +18,7 @@ _G.Events = {
 
     -- Вызывается каждый раз при заканчивании симуляции физики
     Event_Update = function(DeltaTime : number)
-        _G.Value.Game_Time += DeltaTime
+        _G.Game.Update(DeltaTime)
 
         for UserID, ClientInfo in pairs(_G.Value.Game_ServerInfo.Clients) do
             _G.Character.CharacterAnimation_Player_Apply(ClientInfo.Character,  ClientInfo.Motor_Head, ClientInfo.Motor_Neck, ClientInfo.Motor_BodyU, ClientInfo.Motor_BodyD, ClientInfo.Motor_ArmRU, ClientInfo.Motor_ArmR, ClientInfo.Motor_ArmRD, ClientInfo.Motor_ArmLU, ClientInfo.Motor_ArmL, ClientInfo.Motor_ArmLD, ClientInfo.Motor_LegRU, ClientInfo.Motor_LegR, ClientInfo.Motor_LegRD, ClientInfo.Motor_LegLU, ClientInfo.Motor_LegL, ClientInfo.Motor_LegLD)
