@@ -1,3 +1,5 @@
+-- By Woowz11
+
 --!strict
 --!optimize 2
 --!native
@@ -192,7 +194,7 @@ _G.Interface = {
             DebugOverlay_LUA.Text = "LUA: " .. collectgarbage("count")
 
             -- Пинг
-            local Ping = _G.Value.Client_Player:GetNetworkPing()
+            local Ping = math.round(_G.Value.Client_Player:GetNetworkPing() * 100)
             DebugOverlay_Ping.Text = "Ping: " .. Ping
             DebugOverlay_Ping.TextColor3 = _G.Interface.DebugColorLerp(Ping, 16, 1000, 0)
 
