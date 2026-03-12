@@ -6,12 +6,15 @@ _G.Client = {
 
     -- Запускает клиент
     Launch = function()
-        _G.Value.Client_Player = _G.Value.Service_Players.LocalPlayer
+        _G.Value.Client_Player      = _G.Value.Service_Players.LocalPlayer
         _G.Value.Client_Info.Player = _G.Value.Client_Player
 
         _G.Value.Client_UserID = tostring(_G.Value.Client_Player.UserId)
         _G.Value.Client_Camera = workspace.CurrentCamera
         _G.Value.Input_Mouse   = _G.Value.Client_Player:GetMouse()
+
+        _G.Value.Client_PlayerScripts = _G.Instance.Get(_G.Value.Client_Player, "PlayerScripts")
+        _G.Value.Client_PlayerUI      = _G.Instance.Get(_G.Value.Client_Player, "PlayerGui"    )
 
         _G.Client.RemoveDefault()
 
@@ -30,9 +33,7 @@ _G.Client = {
 
     -- Удаляет некоторое дефолтное
     RemoveDefault = function()
-        local PlayerScripts = _G.Instance.Get(_G.Value.Client_Player, "PlayerScripts")
-
-        _G.Instance.Destroy(PlayerScripts:FindFirstChild("RbxCharacterSounds"))
+        _G.Instance.Destroy(_G.Value.Client_PlayerScripts:FindFirstChild("RbxCharacterSounds"))
     end,
 
     -- Вызывается при остановке

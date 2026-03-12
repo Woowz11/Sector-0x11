@@ -20,6 +20,8 @@ _G.Value = {
         Client_Sensitivity = 0.006,
         Client_JumpPower = 15,
 
+        Client_Language = 0,
+
     --#endregion
 
     Serivce_Game = game,
@@ -197,6 +199,15 @@ type Type_Value = {
         -- Информация об клиенте
         Client_Info : Type_ClientInfo,
 
+        -- Папка со скриптами игрока
+        Client_PlayerScripts : PlayerScripts,
+
+        -- Папка с интерфейсом игрока
+        Client_PlayerUI : PlayerGui,
+
+        -- Выбранный язык
+        Client_Language : number,
+
     --#endregion
 
     --#region Персонаж
@@ -263,6 +274,15 @@ type Type_Value = {
     --#endregion
 
     --#region Интерфейс
+
+        -- Интерфейс
+        Interface_UI : ScreenGui,
+
+        -- Главное меню
+        Interface_MainMenu : Frame,
+
+        -- В главном меню?
+        Interface_InMainMenu : boolean,
 
         -- Отображать курсор?
         Interface_ShowCursor : boolean,
