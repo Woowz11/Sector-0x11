@@ -38,7 +38,7 @@ _G.Sound = {
     end,
 
     -- Проиграть звук на указанной позиции
-    PlayAt = function(Sound : string, Position : Vector3 | Instance, Volume : number?, RollOfMode : Enum.RollOffMode?, MaxDistance : Vector2?)
+    PlayAt = function(Sound : string, Position : Vector3 | Instance, Volume : number?, RollOfMode : Enum.RollOffMode?, MaxDistance : Vector2?) : Sound
         if Position == nil then return end
 
         Volume = Volume or 1
@@ -56,6 +56,10 @@ _G.Sound = {
         end
 
         Sound__.SoundId = Sound
+        Sound__.Volume = Volume
+        Sound__.RollOffMode = RollOfMode
+        Sound__.RollOffMinDistance = MaxDistance.X
+        Sound__.RollOffMaxDistance = MaxDistance.Y
         
         Sound__.Ended:Connect(function()
             local Index = table.find(SoundActive, Sound__)
@@ -73,18 +77,20 @@ _G.Sound = {
         end)
         
         Sound__:Play()
+
+        return Sound
     end,
 
     -- Проигрывает звук по всей карте
-    PlayAmbient = function(Sound : string)
-        _G.Sound.PlayAt(Sound, Vector3.zero, 1, Enum.RollOffMode.Linear, Vector2.new(100000, 100000))
+    PlayAmbient = function(Sound : string) : Sound
+        return _G.Sound.PlayAt(Sound, Vector3.zero, 1, Enum.RollOffMode.Linear, Vector2.new(100000, 100000))
     end,
 
     -- Проиграть звук на клиенте
-    PlayClient = function(Sound : string)
+    PlayClient = function(Sound : string) : Sound
         if _G.Value.Info_ServerSide then return end
 
-        _G.Sound.PlayAt(Sound, _G.Value.Client_Camera)
+        return _G.Sound.PlayAt(Sound, _G.Value.Client_Camera)
     end
 
 }
