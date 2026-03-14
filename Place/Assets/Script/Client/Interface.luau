@@ -13,6 +13,7 @@ local DebugOverlay_AwakeParts  : TextLabel = nil
 local DebugOverlay_LUA         : TextLabel = nil
 local DebugOverlay_Ping        : TextLabel = nil
 local DebugOverlay_Coordinates : TextLabel = nil
+local DebugOverlay_Speed       : TextLabel = nil
 
 local Notification_ShowTween     = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local Notification_HideTween     = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In )
@@ -188,6 +189,7 @@ _G.Interface = {
             DebugOverlay_LUA         = _G.Instance.Get(_G.Value.Interface_DebugOverlay, "LUA"        )
             DebugOverlay_Ping        = _G.Instance.Get(_G.Value.Interface_DebugOverlay, "Ping"       )
             DebugOverlay_Coordinates = _G.Instance.Get(_G.Value.Interface_DebugOverlay, "Coordinates")
+            DebugOverlay_Speed       = _G.Instance.Get(_G.Value.Interface_DebugOverlay, "Speed"      )
         end,
 
         -- Открывает
@@ -230,13 +232,17 @@ _G.Interface = {
             DebugOverlay_LUA.Text = "LUA: " .. collectgarbage("count")
 
             -- Пинг
-            local Ping = math.round(_G.Value.Client_Player:GetNetworkPing() * 100)
+            local Ping = math.round(_G.Value.Client_Player:GetNetworkPing() * 1000)
             DebugOverlay_Ping.Text = "Ping: " .. Ping
-            DebugOverlay_Ping.TextColor3 = _G.Interface.DebugColorLerp(Ping, 16, 1000, 0)
+            DebugOverlay_Ping.TextColor3 = _G.Interface.DebugColorLerp(Ping, 160, 360, 0)
 
             -- Координаты
             local Position = _G.Value.Character_ColD and _G.Value.Character_ColD.Position or Vector3.zero
             DebugOverlay_Coordinates.Text = "Pos: " .. _G.Other.Round(Position.X, 1) .. ", " .. _G.Other.Round(Position.Y, 1) .. ", " .. _G.Other.Round(Position.Z, 1)
+
+            -- Скорость
+            local Speed = _G.Value.Character_ColD and _G.Value.Character_ColD.AssemblyLinearVelocity.Magnitude or 0
+            DebugOverlay_Speed.Text = "Spd.: " .. _G.Other.Round(Speed, 2)
         end,
 
     --#endregion

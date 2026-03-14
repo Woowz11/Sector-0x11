@@ -89,7 +89,7 @@ _G.Physic = {
             local Owner = Object:GetNetworkOwner()
             if Owner then
                 if _G.World.Physic.__PhysicUpdates[Owner.UserId] == nil then _G.World.Physic.__PhysicUpdates[Owner.UserId] = {} end
-                table.insert(_G.World.Physic.__PhysicUpdates[Owner.UserId], {0, Object, Impulse.X, Impulse.Y, Impulse.Z})
+                table.insert(_G.World.Physic.__PhysicUpdates[Owner.UserId], _G.Buffer.Write.Physic_Action_Impulse(Object, Impulse))
             else
                 Object.AssemblyLinearVelocity += Impulse
             end

@@ -22,6 +22,7 @@ _G.Value.Function_Init = function()
     _G.Value.Service_Localization      = game:GetService("LocalizationService")
     _G.Value.Service_Physic            = game:GetService("PhysicsService"     )
     _G.Value.Service_Tween             = game:GetService("TweenService"       )
+    _G.Value.Service_StarterPlayer     = game:GetService("StarterPlayer"      )
 
     --#region Константы
 
@@ -191,6 +192,8 @@ type Type_Value = {
         Service_Physic : PhysicsService,
         -- Анимации
         Service_Tween : TweenService,
+        -- Папка "StartPlayer"
+        Service_StarterPlayer : StarterPlayer,
 
     --#endregion
 

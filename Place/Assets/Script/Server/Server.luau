@@ -10,6 +10,7 @@ _G.Server = {
     Launch = function()
         -- Отключение автозагрузки игроков
         _G.Value.Service_Players.CharacterAutoLoads = false
+        _G.Value.Service_StarterPlayer.EnableMouseLockOption = false
 
         _G.Instance.Get(_G.Value.Service_StarterUI, "UI").Enabled = false -- Отключение интерфейса на сервере
 

@@ -44,7 +44,7 @@ _G.World = {
             end
         end
 
-        _G.Sound.PlayAmbient("rbxassetid://140733404109810")
+        --_G.Sound.PlayAmbient("rbxassetid://140733404109810")
 
         _G.Logger.Info("Мир загружен!")
     end,
