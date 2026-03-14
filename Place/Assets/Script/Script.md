@@ -18,7 +18,6 @@
 |Sound|_G.Sound|Работа со звуком|
 |Character|_G.Character|Для работы с персонажем|
 |Player|_G.Player|Для работы с игроками|
-|Buffer|_G.Buffer|Для работы с буферами|
 |Net|_G.Net|Синхронизация между сервером и клиентом|
 |Other|_G.Other|Остальное...|
 
