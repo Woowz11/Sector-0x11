@@ -2,7 +2,7 @@
 	<Meta name="ExplicitAutoJoints">true</Meta>
 	<External>null</External>
 	<External>nil</External>
-	<Item class="ScreenGui" referent="RBX22130A60157541618948BAB371FC8804">
+	<Item class="ScreenGui" referent="RBXEF56463C90C24E488FF676DCEEF3657E">
 		<Properties>
 			<bool name="ClipToDeviceSafeArea">false</bool>
 			<int name="DisplayOrder">1</int>
@@ -25,7 +25,7 @@
 			<int64 name="SourceAssetId">-1</int64>
 			<BinaryString name="Tags"></BinaryString>
 		</Properties>
-		<Item class="Frame" referent="RBXFCCCC8269C274D4DA24730248988684E">
+		<Item class="Frame" referent="RBX491D59F8B88048E7943FB8B4430C4DE6">
 			<Properties>
 				<token name="Style">0</token>
 				<bool name="Active">false</bool>
@@ -89,7 +89,7 @@
 				<int64 name="SourceAssetId">-1</int64>
 				<BinaryString name="Tags"></BinaryString>
 			</Properties>
-			<Item class="TextLabel" referent="RBXCCF854C7B330498CB70534B1A94C6C72">
+			<Item class="TextLabel" referent="RBX95EE5676F0B1440BB803F4718A18A355">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/SourceSansPro.json</url></Family>
@@ -185,7 +185,7 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
-			<Item class="TextButton" referent="RBX661B0C2AD3BE44F0B77C77E26CB549C8">
+			<Item class="TextButton" referent="RBX21050DBB5A774A3FAC768B35B2B06EB5">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/SourceSansPro.json</url></Family>
@@ -288,7 +288,7 @@
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Frame" referent="RBXFEEA63E344654CE0BF2A22561BE93E8C">
+		<Item class="Frame" referent="RBXF36D64BB1B3A4B45AF65608A7D5AAFAB">
 			<Properties>
 				<token name="Style">0</token>
 				<bool name="Active">false</bool>
@@ -352,7 +352,7 @@
 				<int64 name="SourceAssetId">-1</int64>
 				<BinaryString name="Tags"></BinaryString>
 			</Properties>
-			<Item class="TextLabel" referent="RBX62C6CC1EF9B9468FB45A8AF2DE1DD1EA">
+			<Item class="TextLabel" referent="RBX26EEF4032B154DCB8B693C7B5CE7E2F4">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/SourceSansPro.json</url></Family>
@@ -447,7 +447,7 @@
 					<int64 name="SourceAssetId">-1</int64>
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
-				<Item class="UIStroke" referent="RBX9C2E422FF6A94FBCBEAA3155C2425BC3">
+				<Item class="UIStroke" referent="RBXA4DF9C4E28144BE28EB07545ACD9C3D2">
 					<Properties>
 						<token name="ApplyStrokeMode">0</token>
 						<UDim name="BorderOffset">
@@ -475,7 +475,7 @@
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="TextLabel" referent="RBX98AD3467005342DC84EB3EA9851F3280">
+			<Item class="TextLabel" referent="RBX460BADF465EB4529BCD2EC0CD991F820">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/SourceSansPro.json</url></Family>
@@ -570,7 +570,7 @@
 					<int64 name="SourceAssetId">-1</int64>
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
-				<Item class="UIStroke" referent="RBXF0C784F8382546C1971F26972784059D">
+				<Item class="UIStroke" referent="RBX8A01EFE1C1454683B19CEFA11BBB1410">
 					<Properties>
 						<token name="ApplyStrokeMode">0</token>
 						<UDim name="BorderOffset">
@@ -599,7 +599,7 @@
 				</Item>
 			</Item>
 		</Item>
-		<Item class="Frame" referent="RBX38A6AAD8150D4C8783894A053D9AEC74">
+		<Item class="Frame" referent="RBX4C9E499C497341FAA96939DE605A87C5">
 			<Properties>
 				<token name="Style">0</token>
 				<bool name="Active">false</bool>
@@ -663,7 +663,7 @@
 				<int64 name="SourceAssetId">-1</int64>
 				<BinaryString name="Tags"></BinaryString>
 			</Properties>
-			<Item class="TextLabel" referent="RBXA435F461681541909DB777C41BC7C34F">
+			<Item class="TextLabel" referent="RBX9ECA65BCBABC4DC0B08D5BF0ABC2333A">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
@@ -758,7 +758,7 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
-			<Item class="TextLabel" referent="RBX67ED6917911A4A959E2E26068C089538">
+			<Item class="TextLabel" referent="RBX5CD8E506820D4C2799AA57F2119AB0C3">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
@@ -853,7 +853,7 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
-			<Item class="TextLabel" referent="RBXBFEE332D4AA942208D81524F6A6608F0">
+			<Item class="TextLabel" referent="RBXE8E7AC0DEA29442496FA70A3563EB7DA">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
@@ -948,7 +948,7 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
-			<Item class="TextLabel" referent="RBXB9C38272AB1C4AA694A9145054F263D1">
+			<Item class="TextLabel" referent="RBX52B0017DF24847A2A673676FEC5700EA">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
@@ -1043,7 +1043,7 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
-			<Item class="TextLabel" referent="RBX8DCD7CC0CB544F0F8BCCCDADDE39C053">
+			<Item class="TextLabel" referent="RBXD844DE3973204DD99CD3777B32FD9B4B">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
@@ -1138,7 +1138,7 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
-			<Item class="TextLabel" referent="RBXB6176782F509400ABB385C0C8F9794E0">
+			<Item class="TextLabel" referent="RBX0B51AC49D0964BB081840B77AD6AAE20">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
@@ -1233,7 +1233,7 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
-			<Item class="TextLabel" referent="RBXD5625A6183804441A7C44E7F3C62EC0D">
+			<Item class="TextLabel" referent="RBX9DF6D654E6BF4905B509CEA1485CC935">
 				<Properties>
 					<Font name="FontFace">
 						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
@@ -1328,8 +1328,103 @@
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
 			</Item>
+			<Item class="TextLabel" referent="RBX7846FF8BD7B849089DC38A9840A67FE5">
+				<Properties>
+					<Font name="FontFace">
+						<Family><url>rbxasset://fonts/families/Roboto.json</url></Family>
+						<Weight>400</Weight>
+						<Style>Normal</Style>
+					</Font>
+					<float name="LineHeight">1</float>
+					<string name="LocalizationMatchIdentifier"></string>
+					<string name="LocalizationMatchedSourceText"></string>
+					<int name="MaxVisibleGraphemes">-1</int>
+					<string name="OpenTypeFeatures"></string>
+					<bool name="RichText">false</bool>
+					<string name="Text">Spd.: ?</string>
+					<Color3 name="TextColor3">
+						<R>1</R>
+						<G>1</G>
+						<B>1</B>
+					</Color3>
+					<token name="TextDirection">0</token>
+					<bool name="TextScaled">true</bool>
+					<float name="TextSize">14</float>
+					<Color3 name="TextStrokeColor3">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<float name="TextStrokeTransparency">1</float>
+					<float name="TextTransparency">0</float>
+					<token name="TextTruncate">0</token>
+					<bool name="TextWrapped">true</bool>
+					<token name="TextXAlignment">0</token>
+					<token name="TextYAlignment">1</token>
+					<bool name="Active">false</bool>
+					<Vector2 name="AnchorPoint">
+						<X>0</X>
+						<Y>0</Y>
+					</Vector2>
+					<token name="AutomaticSize">0</token>
+					<Color3 name="BackgroundColor3">
+						<R>1</R>
+						<G>1</G>
+						<B>1</B>
+					</Color3>
+					<float name="BackgroundTransparency">1</float>
+					<Color3 name="BorderColor3">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<token name="BorderMode">0</token>
+					<int name="BorderSizePixel">0</int>
+					<bool name="ClipsDescendants">false</bool>
+					<bool name="Draggable">false</bool>
+					<token name="InputSink">0</token>
+					<bool name="Interactable">true</bool>
+					<int name="LayoutOrder">0</int>
+					<Ref name="NextSelectionDown">null</Ref>
+					<Ref name="NextSelectionLeft">null</Ref>
+					<Ref name="NextSelectionRight">null</Ref>
+					<Ref name="NextSelectionUp">null</Ref>
+					<UDim2 name="Position">
+						<XS>0</XS>
+						<XO>100</XO>
+						<YS>0</YS>
+						<YO>20</YO>
+					</UDim2>
+					<float name="Rotation">0</float>
+					<bool name="Selectable">false</bool>
+					<Ref name="SelectionImageObject">null</Ref>
+					<int name="SelectionOrder">0</int>
+					<UDim2 name="Size">
+						<XS>0</XS>
+						<XO>50</XO>
+						<YS>0</YS>
+						<YO>10</YO>
+					</UDim2>
+					<token name="SizeConstraint">0</token>
+					<bool name="Visible">true</bool>
+					<int name="ZIndex">1</int>
+					<bool name="AutoLocalize">true</bool>
+					<Ref name="RootLocalizationTable">null</Ref>
+					<token name="SelectionBehaviorDown">0</token>
+					<token name="SelectionBehaviorLeft">0</token>
+					<token name="SelectionBehaviorRight">0</token>
+					<token name="SelectionBehaviorUp">0</token>
+					<bool name="SelectionGroup">false</bool>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<string name="Name">Speed</string>
+					<int64 name="SourceAssetId">-1</int64>
+					<BinaryString name="Tags"></BinaryString>
+				</Properties>
+			</Item>
 		</Item>
-		<Item class="Frame" referent="RBX8173CDE938B4490EAC2AF0FE32E684FE">
+		<Item class="Frame" referent="RBX511DE523AD884952981322FE270848A9">
 			<Properties>
 				<token name="Style">0</token>
 				<bool name="Active">false</bool>
@@ -1393,7 +1488,7 @@
 				<int64 name="SourceAssetId">-1</int64>
 				<BinaryString name="Tags"></BinaryString>
 			</Properties>
-			<Item class="Frame" referent="RBXA5DB6CAA337B439D88B22D203B65FC70">
+			<Item class="Frame" referent="RBX0C0E2674B4504F9D8C97F9AFB9B53850">
 				<Properties>
 					<token name="Style">0</token>
 					<bool name="Active">false</bool>
@@ -1457,7 +1552,7 @@
 					<int64 name="SourceAssetId">-1</int64>
 					<BinaryString name="Tags"></BinaryString>
 				</Properties>
-				<Item class="UIListLayout" referent="RBX9008DE806B9C4672B110797DCBA19545">
+				<Item class="UIListLayout" referent="RBX0D594063AE3F4F299C6F863983765B18">
 					<Properties>
 						<token name="HorizontalFlex">0</token>
 						<token name="ItemLineAlignment">0</token>
